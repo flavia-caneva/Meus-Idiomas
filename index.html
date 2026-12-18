@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meus Idiomas</title>
+<meta name="app-version" content="1.1">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="Meus Idiomas — inglês e coreano para a Fānghuá, no mesmo jeitinho do Meu Chinês">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--teal:#0f766e;--teal2:#115e59;--gold:#d97706;--bg:#f0fdfa;--card:#fff;--ink:#1c1917;--mu:#78716c;--line:#99f6e4;--en:#1d4ed8;--ko:#be123c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:88px}
+header{background:linear-gradient(135deg,var(--teal),#155e75);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.92;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin:0 0 8px;font-size:19px}.mu{color:var(--mu);font-size:14px}
+button{font:inherit;border:0;border-radius:12px;padding:11px 15px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+button.s{background:#ccfbf1;color:var(--teal2)}button.ghost{background:transparent;color:var(--teal);border:1px solid var(--line)}
+button.en{background:var(--en)}button.ko{background:var(--ko)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pron{font-size:23px;font-weight:800;color:var(--teal2)}
+.phrase{font-size:20px;font-weight:700}
+.word{border-top:1px solid #ccfbf1;padding:12px 0}.word:first-of-type{border-top:0}
+input,select,textarea{font:inherit;width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:10}
+nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:9px 1px;font-size:12px}
+nav button.on{color:var(--teal);font-weight:800}
+.chip{display:inline-block;background:#ccfbf1;color:var(--teal2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px}
+.langpick{display:flex;gap:8px;margin-bottom:12px}
+.langpick button{flex:1;padding:14px 6px;font-size:16px;background:#fff;color:var(--mu);border:2px solid var(--line)}
+.langpick button.on-en{background:#dbeafe;color:var(--en);border-color:var(--en)}
+.langpick button.on-ko{background:#ffe4e6;color:var(--ko);border-color:var(--ko)}
+.bar{height:10px;background:#e7e5e4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.big{font-size:40px;text-align:center;margin:8px 0}.center{text-align:center}
+.flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#f0fdfa;color:var(--ink);border:1px solid var(--line)}
+.opt.right{background:#dcfce7;border-color:#16a34a}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid #f0fdfa;text-align:left}
+.hangul{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.hangul div{background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:8px 2px}
+.hangul b{font-size:22px;display:block}.hangul span{font-size:12px;color:var(--mu)}
+a{color:var(--teal);font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>🌍 Meus Idiomas</h1><p>Inglês e coreano, no jeitinho do Meu Chinês — ouvir, repetir, sem cobrança 🌸</p></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=JSON.parse(localStorage.getItem('meus-idiomas-v1')||'{}');
+S.lang=S.lang||'en';S.done=S.done||{};S.known=S.known||{};S.fav=S.fav||{};S.srs=S.srs||{};S.quiz=S.quiz||[];S.myTips=S.myTips||[];S.days=S.days||{};S.unlocked=S.unlocked||{};S.opened=S.opened||{};S.pendingCelebration=S.pendingCelebration||[];S.examPlan=S.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};
+function save(){localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
+function touchDay(){const d=new Date().toISOString().slice(0,10);if(!S.days[d]){S.days[d]=1;save()}}
+let tab='inicio',lessonOpen=null,dictQ='',dictStage=0,flashIdx=0,flashShow=false,quiz=null;
+</script>
+<script>
+const LANGS={
+en:{flag:'🇺🇸',name:'Inglês',voice:'en-US',color:'en',hello:'Hello, Flávia!',
+intro:'Falar sem travar: frases inteiras primeiro, gramática depois — igualzinho ao chinês. A pronúncia em destaque é um truque pra brasileira ler e falar junto.',
+lessons:[
+{t:'1 · Saudações',items:[['Hello!','relôu','Olá!','O h tem um soprinho, como um suspiro antes do e.'],['Good morning','gud mórnin','Bom dia','Good = bom, morning = manhã. O g final de morning quase some.'],['Good night','gud náit','Boa noite','Night = noite; o gh é mudo, só enfeita.'],['Thank you very much','thénk iú véri mâtch','Muito obrigada','O th é a língua entre os dentes, soprando.'],['See you later','sí iú lêiter','Até mais','Literal: te vejo depois.']]},
+{t:'2 · Apresentações',items:[['My name is Flávia','mái nêim is Flávia','Meu nome é Flávia','My = meu, name = nome.'],['I am a nurse','ái ém a nârs','Eu sou enfermeira','Nurse = enfermeira, sua profissão!'],['I am from Brazil','ái ém fróm Brazil','Eu sou do Brasil','From = de, vindo de.'],['Nice to meet you','náis tu mít iú','Prazer em conhecer você','Frase pronta de apresentação.'],['I am learning English','ái ém lârning ínglish','Estou aprendendo inglês','Learning = aprendendo, com -ing de agora.']]},
+{t:'3 · Números',items:[['one, two, three','uân, tú, thrí','um, dois, três','Three tem o th soprado.'],['four, five, six','fór, fáiv, siks','quatro, cinco, seis','Five termina com v vibrando.'],['seven, eight, nine, ten','séven, êit, náin, tén','sete, oito, nove, dez','Eight: o gh é mudo de novo.'],['How much is it?','ráu mâtch is it','Quanto custa?','Sua frase de loja, em inglês.'],['It is ten dollars','it is tén dólars','São dez dólares','Dollars = dólares.']]},
+{t:'4 · Família',items:[['my mother','mái mâder','minha mãe','Mother, com th macio vibrando.'],['my father','mái fáder','meu pai','Father rima com mother.'],['my brother','mái brâder','meu irmão','Brother: o th macio de novo.'],['my sister','mái sister','minha irmã','Sister é fácil, quase como se lê.'],['I love my family','ái lâv mái fémili','Eu amo minha família','Love = amar; o o soa â.']]},
+{t:'5 · Comida',items:[['I am hungry','ái ém rângri','Estou com fome','Hungry = faminta; o h sopra.'],['I want water, please','ái uónt uóter, plíz','Quero água, por favor','Water: o t vira quase um r rapidinho.'],['This is delicious','dis is delíshas','Isso está delicioso','Delicious, primo do nosso delicioso.'],['I want coffee','ái uónt cófi','Quero café','Coffee quase igual ao nosso café.'],['Thank you, I am full','thénk iú, ái ém ful','Obrigada, estou cheia','Full = cheia, satisfeita.']]},
+{t:'6 · Tempo',items:[['Today is Monday','tudêi is mândei','Hoje é segunda-feira','Os dias terminam em -day = dia.'],['What time is it?','uót táim is it','Que horas são?','Time = tempo/hora.'],['It is seven o’clock','it is séven oclók','São sete horas','O’clock = em ponto.'],['I am busy today','ái ém bízi tudêi','Estou ocupada hoje','Busy = ocupada, seu máng em inglês.'],['Tomorrow I rest','tumórou ái rést','Amanhã eu descanso','Rest = descansar, seu xiūxi.']]},
+{t:'7 · Lugares',items:[['Where is the hospital?','uér is da róspital','Onde fica o hospital?','Where = onde. Hospital quase igual.'],['I work at the hospital','ái uârk ét da róspital','Trabalho no hospital','Work = trabalhar.'],['I go home','ái gôu rôum','Vou para casa','Home = casa, lar.'],['Where is the bathroom?','uér is da béthrum','Onde fica o banheiro?','Bathroom: bath = banho + room = cômodo.'],['I am here','ái ém rír','Estou aqui','Here = aqui, com h soprado.']]},
+{t:'8 · Loja, trabalho e saúde',items:[['How much is this?','ráu mâtch is dis','Quanto custa isso?','Sua frase da loja chinesa, em inglês.'],['It is too expensive','it is tú ekspénsiv','Está muito caro','Too = demais; expensive = caro.'],['Cheaper, please','tchíper, plíz','Mais barato, por favor','Cheap = barato; -er = mais.'],['I feel sick','ái fíl sik','Estou me sentindo mal','Sick = doente/enjoada.'],['I need to rest','ái níd tu rést','Preciso descansar','Need = precisar, seu xūyào.']]}],
+dict:[['hello','relôu','olá','Soprinho do h + elo.','saudações'],['thank you','thénk iú','obrigada','Th soprado, língua nos dentes.','saudações'],['please','plíz','por favor','Termina com z vibrando.','saudações'],['yes','iés','sim','','saudações'],['no','nôu','não','','saudações'],['name','nêim','nome','Primo distante do nosso nome.','pessoas'],['nurse','nârs','enfermeira','Sua profissão!','trabalho'],['hospital','róspital','hospital','Quase igual, h soprado.','trabalho'],['work','uârk','trabalho/trabalhar','','trabalho'],['patient','pêishent','paciente','Mesma palavra, outro som.','trabalho'],['water','uóter','água','O t vira r rapidinho.','comida'],['coffee','cófi','café','','comida'],['food','fúd','comida','','comida'],['rice','ráis','arroz','','comida'],['delicious','delíshas','delicioso','Primo do delicioso.','comida'],['house','ráus','casa','','lugares'],['home','rôum','lar/casa','','lugares'],['school','skúl','escola','Sch soa sk.','lugares'],['store','stór','loja','','loja'],['money','mâni','dinheiro','','loja'],['expensive','ekspénsiv','caro','','loja'],['cheap','tchíp','barato','Cheap soa tchíp.','loja'],['today','tudêi','hoje','To + day = este dia.','tempo'],['tomorrow','tumórou','amanhã','','tempo'],['morning','mórnin','manhã','','tempo'],['night','náit','noite','Gh mudo.','tempo'],['busy','bízi','ocupada','Seu máng em inglês.','tempo'],['tired','táierd','cansada','Seu lèi em inglês.','saúde'],['sick','sik','doente','','saúde'],['rest','rést','descansar','Seu xiūxi.','saúde'],['happy','répi','feliz','H soprado.','sentimentos'],['love','lâv','amor/amar','','sentimentos'],['friend','frénd','amiga/o','','pessoas'],['family','fémili','família','Primo da família.','pessoas'],['mother','mâder','mãe','Th macio vibrando.','família'],['father','fáder','pai','','família'],['sister','sister','irmã','','família'],['brother','brâder','irmão','','família'],['one','uân','um','','números'],['two','tú','dois','W mudo.','números'],['three','thrí','três','Th soprado.','números'],['ten','tén','dez','','números'],['want','uónt','querer','Seu yào em inglês.','verbos'],['need','níd','precisar','Seu xūyào.','verbos'],['go','gôu','ir','Seu qù.','verbos'],['learn','lârn','aprender','Seu xué.','verbos'],['speak','spík','falar','','verbos'],['understand','andersténd','entender','Under = embaixo + stand = ficar de pé.','verbos']],
+kit:[['How much is this?','ráu mâtch is dis','Quanto custa isso?'],['Too expensive!','tú ekspénsiv','Muito caro!'],['Cheaper, please','tchíper, plíz','Mais barato, por favor'],['I want this one','ái uónt dis uân','Quero este'],['I am a nurse','ái ém a nârs','Eu sou enfermeira'],['I feel sick','ái fíl sik','Estou me sentindo mal'],['I need help','ái níd rélp','Preciso de ajuda'],['Thank you very much','thénk iú véri mâtch','Muito obrigada']],
+tips:[
+{t:'O TH: língua entre os dentes',body:'O som que mais confunde brasileira: põe a pontinha da língua entre os dentes e sopra — thank you, three. O outro th vibra, como em mother, brother. Não é t, não é d, não é f: é língua nos dentes.',say:'Thank you. Three. Mother. Brother.',tr:'thank you · three · mother · brother'},
+{t:'O H é um soprinho',body:'Hello, hospital, happy: o h sopra, como um suspiro antes da vogal. Sem o sopro, a palavra muda — e é ele que faz hello não virar “elo”.',say:'Hello. Hospital. Happy. Home.',tr:'hello · hospital · happy · home'},
+{t:'Frase inteira, gramática depois',body:'Você trava na gramática, então aqui a regra é igual ao chinês: decora a frase pronta pelo ouvido — I am a nurse, I need to rest — e a gramática vai aparecendo sozinha dentro das frases que você já fala.',say:'I am a nurse. I need to rest. I am learning English.',tr:'I am a nurse · I need to rest · I am learning English'},
+{t:'Palavras primas do português',body:'Muita palavra é prima da nossa: hospital, delicious, family, patient, coffee. Quando reconhecer a prima, só ajusta o som — metade do caminho já está feita.',say:'Hospital. Delicious. Family. Patient.',tr:'hospital · delicious · family · patient'}]},
+ko:{flag:'🇰🇷',name:'Coreano',voice:'ko-KR',color:'ko',hello:'안녕하세요, Flávia!',
+intro:'Hangul devagarinho, romanização em destaque pra ler e falar junto — e muita palavra emprestada do chinês, que você já conhece. Frases de dorama entram desde o começo.',
+lessons:[
+{t:'1 · Saudações',items:[['안녕하세요','annyeonghaseyo','Olá (educado)','A saudação dos doramas; annyeong = paz/bem-estar.'],['감사합니다','gamsahamnida','Obrigada (formal)','Gam-sa vem do chinês 感謝 gǎnxiè, agradecer!'],['죄송합니다','joesonghamnida','Desculpe','Educado, pra pedir desculpa.'],['안녕히 가세요','annyeonghi gaseyo','Vá bem (tchau pra quem sai)','Ga-seyo = vá.'],['잘 자요','jal jayo','Boa noite / durma bem','Jal = bem, jayo = durma.']]},
+{t:'2 · Apresentações',items:[['저는 플라비아예요','jeoneun Peullabia-yeyo','Eu sou a Flávia','Jeoneun = eu; seu nome pelo som, 플라비아.'],['저는 간호사예요','jeoneun ganhosa-yeyo','Eu sou enfermeira','Ganhosa vem do chinês 看護師: cuidar + profissional, igual ao seu hùshi 护士!'],['저는 브라질 사람이에요','jeoneun Beurajil saram-ieyo','Sou brasileira','Saram = pessoa.'],['만나서 반가워요','mannaseo bangawoyo','Prazer em conhecer','Frase pronta de apresentação.'],['한국어를 공부해요','hangugeoreul gongbuhaeyo','Estudo coreano','Gongbu vem do chinês 工夫 gōngfu, esforço/estudo.']]},
+{t:'3 · Números',items:[['하나, 둘, 셋','hana, dul, set','um, dois, três','Números coreanos de contar coisas.'],['넷, 다섯, 여섯','net, daseot, yeoseot','quatro, cinco, seis',''],['일, 이, 삼','il, i, sam','um, dois, três (do chinês)','Il-i-sam é o seu yī-èr-sān 一二三 emprestado!'],['사, 오, 육','sa, o, yuk','quatro, cinco, seis (do chinês)','Sa-o-yuk = sì-wǔ-liù 四五六.'],['얼마예요?','eolma-yeyo','Quanto custa?','Sua frase de loja em coreano.']]},
+{t:'4 · Família',items:[['엄마','eomma','mãe','A palavra mais ouvida nos doramas.'],['아빠','appa','pai',''],['언니','eonni','irmã mais velha (quem fala é mulher)','Coreano separa por idade: eonni é a sua gēge/jiějie.'],['오빠','oppa','irmão mais velho (quem fala é mulher)','O oppa dos doramas!'],['가족을 사랑해요','gajogeul saranghaeyo','Amo minha família','Gajok vem do chinês 家族 jiāzú, família — o jiā 家 que você conhece!']]},
+{t:'5 · Comida',items:[['배고파요','baegopayo','Estou com fome','Bae = barriga, gopayo = vazia/faminta.'],['물 주세요','mul juseyo','Água, por favor','Mul = água, seu shuǐ 水; juseyo = me dá, por favor.'],['맛있어요','masisseoyo','Está delicioso','Mas = gosto, isseoyo = tem: tem gosto bom.'],['커피 주세요','keopi juseyo','Café, por favor','Keopi é coffee emprestado do inglês.'],['잘 먹었습니다','jal meogeotseumnida','Obrigada pela comida (comi bem)','Frase educada depois de comer, puro dorama.']]},
+{t:'6 · Tempo',items:[['오늘','oneul','hoje','Seu jīntiān em coreano.'],['지금 몇 시예요?','jigeum myeot si-yeyo','Que horas são agora?','Si = hora, do chinês 時 shí.'],['일곱 시예요','ilgop si-yeyo','São sete horas','Ilgop = sete.'],['오늘 바빠요','oneul bappayo','Hoje estou ocupada','Bappayo = seu máng 忙!'],['내일 쉬어요','naeil swieoyo','Amanhã descanso','Swieoyo = seu xiūxi 休息.']]},
+{t:'7 · Lugares',items:[['병원이 어디예요?','byeongwoni eodi-yeyo','Onde fica o hospital?','Byeongwon vem do chinês 病院 bìngyuàn — o yuàn 院 do seu yīyuàn 医院!'],['병원에서 일해요','byeongwoneseo ilhaeyo','Trabalho no hospital','Ilhaeyo = trabalho.'],['집에 가요','jibe gayo','Vou para casa','Jip = casa, seu jiā 家.'],['화장실이 어디예요?','hwajangsiri eodi-yeyo','Onde fica o banheiro?','Hwajangsil, palavra útil em viagem.'],['학교','hakgyo','escola','Hakgyo vem do chinês 學校 xuéxiào — sua escola!']]},
+{t:'8 · Loja, dorama e saúde',items:[['이거 얼마예요?','igeo eolma-yeyo','Quanto custa isso?','Igeo = isso aqui.'],['너무 비싸요','neomu bissayo','Muito caro','Neomu = demais, bissayo = caro: seu tài guì le!'],['싸게 해 주세요','ssage hae juseyo','Faz mais barato, por favor','Seu piányi yìdiǎn coreano.'],['사랑해요','saranghaeyo','Eu te amo','Sarang = amor, a palavra mais famosa dos doramas.'],['몸이 안 좋아요','momi an joayo','Não estou me sentindo bem','Momi = corpo, an joayo = não está bom: seu wǒ bù shūfu.']]}],
+dict:[['안녕하세요','annyeonghaseyo','olá (educado)','Saudação dos doramas.','saudações'],['감사합니다','gamsahamnida','obrigada','Do chinês 感謝 gǎnxiè.','saudações'],['네','ne','sim','','saudações'],['아니요','aniyo','não','O aniyo que você perguntou vendo dorama!','saudações'],['간호사','ganhosa','enfermeira','Do chinês 看護師, cuidar + profissional.','trabalho'],['병원','byeongwon','hospital','Do chinês 病院 bìngyuàn.','trabalho'],['의사','uisa','médico','Do chinês 醫師 yīshī.','trabalho'],['환자','hwanja','paciente','Do chinês 患者 huànzhě.','trabalho'],['물','mul','água','Seu shuǐ 水.','comida'],['밥','bap','arroz/comida','Arroz cozido, base da refeição.','comida'],['커피','keopi','café','Emprestado do inglês coffee.','comida'],['맛있어요','masisseoyo','delicioso','Tem gosto bom.','comida'],['집','jip','casa','Seu jiā 家.','lugares'],['학교','hakgyo','escola','Do chinês 學校 xuéxiào.','lugares'],['시장','sijang','mercado','Do chinês 市場 shìchǎng.','loja'],['돈','don','dinheiro','','loja'],['비싸요','bissayo','caro','Seu guì 贵.','loja'],['싸요','ssayo','barato','Seu piányi 便宜.','loja'],['오늘','oneul','hoje','Seu jīntiān 今天.','tempo'],['내일','naeil','amanhã','Seu míngtiān 明天.','tempo'],['아침','achim','manhã','','tempo'],['밤','bam','noite','','tempo'],['바빠요','bappayo','ocupada','Seu máng 忙.','tempo'],['피곤해요','pigonhaeyo','cansada','Seu lèi 累.','saúde'],['아파요','apayo','dói / estou doente','Seu téng 疼.','saúde'],['쉬어요','swieoyo','descanso','Seu xiūxi 休息.','saúde'],['행복해요','haengbokhaeyo','feliz','Haengbok do chinês 幸福 xìngfú.','sentimentos'],['사랑','sarang','amor','A palavra dos doramas.','sentimentos'],['친구','chingu','amiga/o','Do chinês 親故 qīngù.','pessoas'],['가족','gajok','família','Do chinês 家族 jiāzú.','família'],['엄마','eomma','mãe','','família'],['아빠','appa','pai','','família'],['언니','eonni','irmã mais velha','','família'],['오빠','oppa','irmão mais velho','','família'],['하나','hana','um','','números'],['둘','dul','dois','','números'],['셋','set','três','','números'],['열','yeol','dez','','números'],['주세요','juseyo','me dá, por favor','Frase mágica de loja e restaurante.','verbos'],['가요','gayo','vou/ir','Seu qù 去.','verbos'],['공부해요','gongbuhaeyo','estudo','Do chinês 工夫 gōngfu.','verbos'],['말해요','malhaeyo','falo','','verbos'],['알아요','arayo','sei/entendo','','verbos'],['몰라요','mollayo','não sei','','verbos']],
+kit:[['이거 얼마예요?','igeo eolma-yeyo','Quanto custa isso?'],['너무 비싸요','neomu bissayo','Muito caro'],['싸게 해 주세요','ssage hae juseyo','Mais barato, por favor'],['이거 주세요','igeo juseyo','Este, por favor'],['저는 간호사예요','jeoneun ganhosa-yeyo','Eu sou enfermeira'],['몸이 안 좋아요','momi an joayo','Não estou me sentindo bem'],['도와주세요','dowajuseyo','Me ajuda, por favor'],['감사합니다','gamsahamnida','Muito obrigada']],
+tips:[
+{t:'Hangul: pecinhas que se montam',body:'Igual ao chinês, hangul é pecinha + pecinha: consoante + vogal montam um bloquinho, um som só. ㅁ+ㅜ+ㄹ = 물 mul, água. Você já sabe montar pecinha — aqui elas têm som fixo, sempre igual.',say:'물. 집. 밥. 사랑.',tr:'mul 물 · jip 집 · bap 밥 · sarang 사랑'},
+{t:'Palavras emprestadas do chinês',body:'Metade do coreano veio do chinês: 학교 hakgyo é seu xuéxiào 学校, 병원 byeongwon é primo do yīyuàn 医院, 가족 gajok é jiāzú 家族. Quando travar, pergunta: isso parece com alguma palavra chinesa que eu sei?',say:'학교. 병원. 가족. 감사합니다.',tr:'hakgyo 학교 · byeongwon 병원 · gajok 가족 · gamsahamnida 감사합니다'},
+{t:'Frases de dorama pra começar',body:'사랑해요 saranghaeyo (eu te amo), 보고 싶어요 bogo sipeoyo (estou com saudade), 괜찮아요 gwaenchanayo (está tudo bem). Você já ouviu todas mil vezes — agora é só falar junto.',say:'사랑해요. 보고 싶어요. 괜찮아요.',tr:'saranghaeyo 사랑해요 · bogo sipeoyo 보고 싶어요 · gwaenchanayo 괜찮아요'},
+{t:'Educado sem complicar',body:'Terminar a frase em -요 yo já deixa tudo educado: 가요 gayo, 쉬어요 swieoyo, 맛있어요 masisseoyo. Um finalzinho só e você fala com qualquer pessoa sem medo.',say:'가요. 쉬어요. 맛있어요. 감사합니다.',tr:'gayo 가요 · swieoyo 쉬어요 · masisseoyo 맛있어요'}]}};
+const HANGUL=[['ㄱ','g'],['ㄴ','n'],['ㄷ','d'],['ㄹ','r/l'],['ㅁ','m'],['ㅂ','b'],['ㅅ','s'],['ㅇ','ng/-'],['ㅈ','j'],['ㅊ','ch'],['ㅋ','k'],['ㅌ','t'],['ㅍ','p'],['ㅎ','h'],['ㅏ','a'],['ㅓ','eo'],['ㅗ','o'],['ㅜ','u'],['ㅡ','eu'],['ㅣ','i']];
+const STAGES=[
+{n:1,t:'Etapa 1 · Sobrevivência',desc:'Saudações, apresentações e números — o essencial pra começar a falar.',lessons:[0,1,2],cats:['saudações','pessoas','números']},
+{n:2,t:'Etapa 2 · Base do dia a dia',desc:'Família, comida e tempo — sua vida de todo dia em frases prontas.',lessons:[3,4,5],cats:['família','comida','tempo','sentimentos']},
+{n:3,t:'Etapa 3 · Conversa e rua',desc:'Lugares, loja, trabalho e saúde — se virar fora de casa e no hospital.',lessons:[6,7],cats:['lugares','loja','trabalho','saúde','verbos']}];
+function wordStage(w){const st=STAGES.find(x=>x.cats.includes(w[4]));return st?st.n:1}
+function lessonStage(i){const st=STAGES.find(x=>x.lessons.includes(i));return st?st.n:1}
+function stageWords(lang,n){return LANGS[lang].dict.filter(w=>wordStage(w)===n)}
+function stageKnown(lang,n){return stageWords(lang,n).filter(w=>S.known[lang+w[0]]).length}
+function stageNeed(lang,n){return Math.ceil(stageWords(lang,n).length*0.8)}
+function finalBest(lang,n){const qs=S.quiz.filter(q=>q.lang===lang&&q.final&&q.stage===n);return qs.length?Math.max(...qs.map(q=>q.nota)):null}
+function isOpen(lang,n){return n===1||!!S.unlocked[lang+n]}
+function checkUnlocks(){let changed=false;
+ for(const lang of ['en','ko'])for(const n of [2,3]){
+  if(S.unlocked[lang+n]||!isOpen(lang,n-1))continue;
+  const best=finalBest(lang,n-1);
+  if(stageKnown(lang,n-1)>=stageNeed(lang,n-1)&&best!==null&&best>=7){
+   S.unlocked[lang+n]=true;S.opened[lang+n]=new Date().toLocaleDateString('pt-BR');
+   S.pendingCelebration.push({lang,stage:n});changed=true}}
+ if(changed){localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
+ return changed}
+function missingText(lang,n){const prev=n-1;const falta=Math.max(0,stageNeed(lang,prev)-stageKnown(lang,prev));
+ const best=finalBest(lang,prev);const parts=[];
+ if(falta>0)parts.push(`faltam <b>${falta} palavrinha(s)</b> marcadas “já sei” na Etapa ${prev} (${stageKnown(lang,prev)} de ${stageNeed(lang,prev)})`);
+ if(best===null||best<7)parts.push(`provinha final da Etapa ${prev} com nota <b>7,0 ou mais</b>${best!==null?` (sua melhor até agora: ${best.toFixed(1).replace('.',',')})`:''}`);
+ return parts.length?`Pra abrir: ${parts.join(' e ')}. Pode refazer a provinha quantas vezes quiser, vale a melhor, sem punição.`:'Tudo cumprido! 🎉'}
+function stageProgressBar(lang,n){const tot=stageWords(lang,n).length;const k=stageKnown(lang,n);
+ return `<div class="bar" style="margin:8px 0"><i style="width:${tot?k/tot*100:0}%"></i></div><p class="mu">✅ ${k} de ${tot} palavrinhas “já sei” na etapa atual (meta pra abrir a próxima: ${stageNeed(lang,n)})</p>`}
+function lockedStageCard(lang,st){const words=stageWords(lang,st.n);
+ return `<div class="card" style="opacity:.92"><h2>🔒 ${esc(st.t)}</h2><p class="mu">${esc(st.desc)}</p>
+ <p class="mu">📚 ${st.lessons.length} lições · 📖 ${words.length} palavrinhas no dicionário</p>
+ ${stageProgressBar(lang,st.n-1)}
+ <p class="mu">${missingText(lang,st.n)}</p>
+ <p class="mu">👀 Espiadinha: ${st.lessons.map(i=>esc(LANGS[lang].lessons[i].t.replace(/^\d+ · /,''))).join(' · ')} — e palavrinhas como <b>${words.slice(0,3).map(w=>esc(w[1])).join(', ')}</b>…</p>
+ <div class="row"><button onclick="startQuiz(${st.n-1})">📝 Provinha final da Etapa ${st.n-1}</button></div></div>`}
+
+const WEEKDAYS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+function startOfDay(d){const x=new Date(d);x.setHours(0,0,0,0);return x}
+function nextWeekly(lang){const today=startOfDay(new Date());const target=(S.examPlan[lang]||{weeklyDay:0}).weeklyDay;
+ const d=new Date(today);let add=(target-d.getDay()+7)%7;d.setDate(d.getDate()+add);return d}
+function lastWeekdayOfMonth(year,month,wd){const d=new Date(year,month+1,0);while(d.getDay()!==wd)d.setDate(d.getDate()-1);return startOfDay(d)}
+function nextMonthly(lang){const today=startOfDay(new Date());const wd=(S.examPlan[lang]||{weeklyDay:0}).weeklyDay;
+ let d=lastWeekdayOfMonth(today.getFullYear(),today.getMonth(),wd);
+ if(d<today)d=lastWeekdayOfMonth(today.getFullYear(),today.getMonth()+1,wd);return d}
+function daysUntil(d){return Math.round((startOfDay(d)-startOfDay(new Date()))/864e5)}
+function fmtExamDate(d){return WEEKDAYS[d.getDay()]+', '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+function countdownText(d,label){const n=daysUntil(d);
+ if(n===0)return `É hoje a ${label}! Sem pressa: ouve, respira e faz quando estiver pronta. 🌸`;
+ if(n===1)return `Falta 1 dia pra ${label} — que tal revisar um pouquinho hoje?`;
+ return `Faltam ${n} dias pra ${label}.`}
+function examCalendarCard(){const lang=S.lang;const w=nextWeekly(lang),m=nextMonthly(lang);
+ const soon=daysUntil(w)<=3||daysUntil(m)<=3;
+ return `<div class="card"><h2>📅 Calendário de provas · ${L().name}</h2>
+ <p class="mu">Tipo escola mesmo, mas sem cobrança: as datas são um convite pra estudar um pouquinho mais, nunca obrigação. Como seu mandarim é o foco agora, elas ficam aqui prontinhas pra quando você começar de verdade.</p>
+ ${soon?`<p><b>🔔 Lembrete gentil:</b> ${daysUntil(w)<=3?countdownText(w,'provinha semanal'):countdownText(m,'prova maior do mês')} Revisar 5 minutinhos já ajuda — e pular também pode, sem punição.</p>`:''}
+ <div class="word row" style="justify-content:space-between"><div><b>📝 Provinha semanal</b><div class="mu">${fmtExamDate(w)} · 10 perguntinhas das etapas abertas</div></div><span class="chip">${daysUntil(w)===0?'hoje':'em '+daysUntil(w)+' dia(s)'}</span></div>
+ <div class="word row" style="justify-content:space-between"><div><b>🎓 Prova maior do mês</b><div class="mu">${fmtExamDate(m)} · revisão maior e, se a meta de palavrinhas estiver cumprida, a provinha final da etapa pra destrancar a próxima</div></div><span class="chip">${daysUntil(m)===0?'hoje':'em '+daysUntil(m)+' dia(s)'}</span></div>
+ <p class="mu">${countdownText(w,'provinha semanal')} ${countdownText(m,'prova maior do mês')}</p>
+ <label class="mu">Dia da provinha semanal
+ <select onchange="S.examPlan['${lang}'].weeklyDay=Number(this.value);save();render()">${WEEKDAYS.map((d,i)=>`<option value="${i}" ${(S.examPlan[lang]||{weeklyDay:0}).weeklyDay===i?'selected':''}>${d}</option>`).join('')}</select></label>
+ <div class="row"><button onclick="tab='revisao';render()">🔁 Estudar um pouquinho agora</button></div></div>`}
+function celebrationCard(){if(!S.pendingCelebration.length)return '';
+ const c=S.pendingCelebration[0];const st=STAGES[c.stage-1];
+ return `<div class="card center" style="border:2px solid var(--gold)"><div class="big">🎉</div><h2>${esc(st.t)} de ${LANGS[c.lang].name} abriu!</h2>
+ <p class="mu">Você destrancou com seu esforço, Fānghuá — e aberta ela fica pra sempre. 🌸</p>
+ <button onclick="S.pendingCelebration.shift();save();render()">Que alegria! Ver a etapa nova</button></div>`}
+
+</script>
+<script>
+function L(){return LANGS[S.lang]}
+function pickVoice(lang){const vs=speechSynthesis.getVoices();if(!vs.length)return null;
+ const score=v=>{const l=(v.lang||'').toLowerCase().replace('_','-');let s=0;
+  if(lang==='en-US'){if(l==='en-us')s+=10;else if(l.startsWith('en'))s+=4}
+  if(lang==='ko-KR'){if(l==='ko-kr')s+=10;else if(l.startsWith('ko'))s+=4}
+  return s};
+ const best=vs.map(v=>[score(v),v]).sort((a,b)=>b[0]-a[0])[0];
+ return best&&best[0]>0?best[1]:null}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+function speak(text,slow){touchDay();if(!('speechSynthesis' in window)){alert('Seu aparelho não tem voz instalada pra ler.');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=L().voice;u.rate=slow?0.62:0.85;
+ const v=pickVoice(L().voice);if(v)u.voice=v;
+ else{u.onstart=()=>{};const w=$('#voiceWarn');if(w)w.style.display='block'}
+ speechSynthesis.speak(u)}
+let rec=null,recUrl=null;
+async function toggleRec(btn){if(rec){rec.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);const ch=[];
+  rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());recUrl=URL.createObjectURL(new Blob(ch));rec=null;btn.textContent='🎙️ Gravar minha voz';const p=btn.parentElement.querySelector('.playrec');if(p)p.style.display='inline-block'};
+  rec.start();btn.textContent='⏹️ Parar gravação'}catch(e){alert('Não consegui usar o microfone. Confira a permissão do navegador.')}}
+function playRec(){if(recUrl)new Audio(recUrl).play()}
+function phraseCard(p){return `<div class="word"><div class="pron">${esc(p[1])}</div><div class="phrase">${esc(p[0])}</div><div class="mu">${esc(p[2])}</div>${p[3]?`<div class="mu">💡 ${esc(p[3])}</div>`:''}
+ <div class="row" style="margin-top:8px"><button class="${L().color}" onclick="speak('${esc(p[0]).replace(/'/g,"\\'")}')">🔊 Ouvir e repetir</button><button class="s" onclick="speak('${esc(p[0]).replace(/'/g,"\\'")}',true)">Devagar</button><button class="ghost" onclick="toggleRec(this)">🎙️ Gravar minha voz</button><button class="ghost playrec" style="display:none" onclick="playRec()">▶️ Minha voz</button></div></div>`}
+function langPick(){return `<div class="langpick"><button class="${S.lang==='en'?'on-en':''}" onclick="setLang('en')">🇺🇸 Inglês</button><button class="${S.lang==='ko'?'on-ko':''}" onclick="setLang('ko')">🇰🇷 Coreano</button></div>`}
+function setLang(l){S.lang=l;lessonOpen=null;flashIdx=0;save();render()}
+function streak(){let n=0;const d=new Date();while(S.days[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n}
+function wordOfDay(){const dict=L().dict.filter(w=>isOpen(S.lang,wordStage(w)));const day=Math.floor(Date.now()/864e5);return dict[day%dict.length]}
+function vInicio(){const w=wordOfDay();const doneN=L().lessons.filter((_,i)=>S.done[S.lang+i]).length;
+ return `${langPick()}${celebrationCard()}
+ <div class="card"><h2>${esc(L().hello)} 🌸</h2><p class="mu">Seu mandarim é o foco agora, Fānghuá — este app fica prontinho te esperando, sem pressa nenhuma. Quando quiser começar ${L().name.toLowerCase()}, é só abrir a Lição 1 e ouvir e repetir, igual ao chinês.</p>
+ <p class="mu">${esc(L().intro)}</p><div class="row"><span class="chip">📚 ${doneN} de ${L().lessons.length} lições</span><span class="chip">🌸 ${streak()} dia(s) seguidos</span></div>
+ <div class="bar" style="margin-top:10px"><i style="width:${doneN/L().lessons.length*100}%"></i></div></div>
+ <div class="card"><h2>✨ Palavra do dia</h2>${phraseCard([w[0],w[1],w[2],w[3]])}</div>
+ <div class="card"><h2>🧰 Kit de frases úteis</h2>${L().kit.map(phraseCard).join('')}</div>
+ <div class="card"><h2>🪜 Suas etapas de ${L().name}</h2><p class="mu">Uma etapa de cada vez, igual ao Meu Chinês: a próxima abre quando você marcar “já sei” em 80% das palavrinhas da etapa atual e tirar 7,0 ou mais na provinha final dela. Abriu, fica aberta pra sempre. 🌸</p>
+ ${STAGES.map(st=>isOpen(S.lang,st.n)
+  ?`<div class="word"><b>${st.n===1?'🌱':'🎉'} ${esc(st.t)}</b> <span class="chip">aberta${S.opened[S.lang+st.n]?' em '+esc(S.opened[S.lang+st.n]):''}</span>${stageProgressBar(S.lang,st.n)}</div>`
+  :`<div class="word"><b>🔒 ${esc(st.t)}</b><p class="mu">${missingText(S.lang,st.n)}</p></div>`).join('')}
+ <div class="row"><button onclick="tab='aulas';render()">📚 Ver as etapas nas Aulas</button></div></div>
+ ${examCalendarCard()}
+ <div class="card"><h2>📱 Instalar no celular</h2><p class="mu">Quando quiser, sem pressa: abre o link deste app no <b>Chrome</b> do seu Redmi, toca nos <b>três pontinhos ⋮</b> no canto de cima e escolhe <b>“Adicionar à tela inicial”</b> (ou “Instalar app”). Aí ele vira um ícone igual aos outros, prontinho te esperando.</p><div class="row"><button onclick="installApp()">📲 Instalar agora</button></div><p class="mu" id="installMsg"></p></div>
+ <div class="card"><h2>☁️ Sua conta</h2><p class="mu">Sem login funciona salvando no aparelho. Entrando com a mesma conta dos seus outros apps, seu progresso sincroniza.</p><div id="fbBox"><p class="mu">Carregando login…</p></div></div>
+ <p class="mu center" id="voiceWarn" style="display:none">⚠️ Não achei voz em ${L().name.toLowerCase()} no aparelho. No Redmi: Configurações → Configurações adicionais → Idiomas e entrada → Saída de texto para voz → mecanismo do Google → Instalar dados de voz → ${S.lang==='en'?'Inglês (EUA)':'Coreano'}.</p>`}
+function vAulas(){if(lessonOpen!==null&&!isOpen(S.lang,lessonStage(lessonOpen)))lessonOpen=null;
+ if(lessonOpen!==null){const les=L().lessons[lessonOpen];const key=S.lang+lessonOpen;
+  return `${langPick()}<div class="card"><button class="ghost" onclick="lessonOpen=null;render()">← Todas as lições</button><h2 style="margin-top:10px">${esc(les.t)}</h2><p class="mu">Ouve primeiro, lê a pronúncia em destaque e repete junto. Pouquinho por dia, sem cobrança.</p>${les.items.map(phraseCard).join('')}
+  <button onclick="S.done['${key}']=!S.done['${key}'];touchDay();save();render()">${S.done[key]?'✅ Lição feita (tocar pra desmarcar)':'Marcar lição como feita'}</button></div>
+  ${S.lang==='ko'?`<div class="card"><h2>🧩 Pecinhas do hangul</h2><p class="mu">Consoantes e vogais que se montam em bloquinhos, um som só por bloquinho.</p><div class="hangul">${HANGUL.map(h=>`<div><b>${h[0]}</b><span>${h[1]}</span></div>`).join('')}</div></div>`:''}`}
+ return `${langPick()}${celebrationCard()}<div class="card"><h2>📚 Lições de ${L().name}</h2><p class="mu">8 lições curtinhas em 3 etapas, no mesmo molde do chinês. A etapa seguinte destranca conforme você aprende: 80% das palavrinhas “já sei” + provinha final com nota 7,0 ou mais.</p></div>
+ ${STAGES.map(st=>{if(!isOpen(S.lang,st.n))return lockedStageCard(S.lang,st);
+  const best=finalBest(S.lang,st.n);
+  return `<div class="card"><h2>${st.n===1?'🌱':'🎉'} ${esc(st.t)}</h2><p class="mu">${esc(st.desc)}</p>${stageProgressBar(S.lang,st.n)}
+  ${st.lessons.map(i=>{const les=L().lessons[i];return `<div class="word row" style="justify-content:space-between"><div><b>${esc(les.t)}</b><div class="mu">${les.items.length} frases pra ouvir e repetir</div></div><button class="${S.done[S.lang+i]?'s':L().color}" onclick="lessonOpen=${i};render()">${S.done[S.lang+i]?'✅ Rever':'Abrir'}</button></div>`}).join('')}
+  <div class="row" style="margin-top:10px"><button onclick="startQuiz(${st.n})">📝 Provinha final da Etapa ${st.n}</button>${best!==null?`<span class="chip">melhor nota: ${best.toFixed(1).replace('.',',')}</span>`:''}</div>
+  <p class="mu">${st.n<3?missingText(S.lang,st.n+1):'Última etapa — provinha final é só pra comemorar no boletim. 🎓'}</p></div>`}).join('')}`}
+function vDict(){const q=dictQ.toLowerCase();const openWords=L().dict.filter(w=>isOpen(S.lang,wordStage(w)));
+ const list=openWords.filter(w=>(!dictStage||wordStage(w)===dictStage)&&(!q||w.join(' ').toLowerCase().includes(q)));
+ return `${langPick()}<div class="card"><h2>📖 Dicionário de ${L().name}</h2><p class="mu">${openWords.length} de ${L().dict.length} palavrinhas abertas, com pronúncia em destaque e o porquê de cada uma. As das etapas travadas aparecem quando você destrancar — a busca também respeita a trava.</p>
+ <div class="row"><button class="${dictStage===0?'':'s'}" onclick="dictStage=0;render()">Todas abertas</button>${STAGES.map(st=>isOpen(S.lang,st.n)
+  ?`<button class="${dictStage===st.n?'':'s'}" onclick="dictStage=${st.n};render()">Etapa ${st.n}</button>`
+  :`<button class="ghost" disabled>🔒 Etapa ${st.n}</button>`).join('')}</div>
+ <input placeholder="Buscar em português, pronúncia ou palavra…" value="${esc(dictQ)}" oninput="dictQ=this.value;render();const i=document.querySelector('input');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+ ${list.map(w=>{const k=S.lang+w[0];return `<div class="word"><div class="row" style="justify-content:space-between"><div><span class="pron">${esc(w[1])}</span> <span class="phrase">${esc(w[0])}</span></div><span class="chip">${esc(w[4])}</span></div><div class="mu">${esc(w[2])}</div>${w[3]?`<div class="mu">💡 ${esc(w[3])}</div>`:''}
+ <div class="row" style="margin-top:6px"><button class="s" onclick="speak('${esc(w[0]).replace(/'/g,"\\'")}')">🔊 Ouvir</button><button class="ghost" onclick="S.fav['${k}']=!S.fav['${k}'];save();render()">${S.fav[k]?'⭐ Favorita':'☆ Favoritar'}</button><button class="ghost" onclick="S.known['${k}']=!S.known['${k}'];save();render()">${S.known[k]?'✅ Já sei':'Marcar já sei'}</button></div></div>`}).join('')||'<p class="mu">Nada encontrado, tenta outra palavra.</p>'}</div>${STAGES.filter(st=>!isOpen(S.lang,st.n)).map(st=>lockedStageCard(S.lang,st)).join('')}`}
+function dueWords(){const now=Date.now();return L().dict.filter(w=>isOpen(S.lang,wordStage(w))).filter(w=>{const s=S.srs[S.lang+w[0]];return !s||s.due<=now})}
+function vRevisao(){const due=dueWords();if(!due.length)return `${langPick()}<div class="card center"><div class="big">🌸</div><h2>Tudo revisado por hoje!</h2><p class="mu">A revisão espaçada traz as palavras de volta em 1, 3, 7 e 30 dias. Volta amanhã, sem cobrança.</p></div>`;
+ const w=due[flashIdx%due.length];
+ return `${langPick()}<div class="card"><h2>🔁 Revisão espaçada</h2><p class="mu">${due.length} palavrinha(s) pra rever hoje, no máximo um pouquinho por vez.</p>
+ <div class="flash"><div class="pron" style="font-size:34px">${esc(w[1])}</div><div class="phrase">${esc(w[0])}</div>
+ ${flashShow?`<div>${esc(w[2])}</div>${w[3]?`<div class="mu">💡 ${esc(w[3])}</div>`:''}`:'<div class="mu">Fala em voz alta e tenta lembrar o significado…</div>'}</div>
+ <div class="row" style="justify-content:center"><button class="${L().color}" onclick="speak('${esc(w[0]).replace(/'/g,"\\'")}')">🔊 Ouvir</button>
+ ${flashShow?`<button onclick="answerSrs('${esc(w[0]).replace(/'/g,"\\'")}',true)">✅ Lembrei</button><button class="s" onclick="answerSrs('${esc(w[0]).replace(/'/g,"\\'")}',false)">🌱 Ainda não</button>`:`<button onclick="flashShow=true;render()">Virar o cartão</button>`}</div></div>
+ <div class="card"><h2>📝 Provinha</h2><p class="mu">10 perguntinhas das etapas abertas, nota de 0 a 10 no boletim com a data. Próxima provinha semanal: <b>${fmtExamDate(nextWeekly(S.lang))}</b> — ${countdownText(nextWeekly(S.lang),'provinha semanal')} Pode fazer em outro dia também, refazer é livre e vale a melhor, sem punição.</p><div class="row"><button onclick="startQuiz()">Começar a provinha</button>${STAGES.filter(st=>isOpen(S.lang,st.n)).map(st=>`<button class="s" onclick="startQuiz(${st.n})">📝 Final da Etapa ${st.n}</button>`).join('')}</div></div>`}
+function answerSrs(word,ok){const k=S.lang+word;const cur=S.srs[k]||{step:0};const steps=[1,3,7,30];
+ cur.step=ok?Math.min(cur.step+1,3):0;cur.due=Date.now()+steps[cur.step]*864e5;S.srs[k]=cur;flashShow=false;touchDay();save();render()}
+function startQuiz(stage){const pool=stage?stageWords(S.lang,stage):L().dict.filter(w=>isOpen(S.lang,wordStage(w)));
+ const n=stage?Math.min(20,pool.length):Math.min(10,pool.length);
+ const dict=[...pool].sort(()=>Math.random()-.5).slice(0,n);
+ quiz={i:0,score:0,final:stage||null,lang:S.lang,qs:dict.map(w=>{const others=pool.filter(x=>x!==w);const opts=[w,...others.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return{w,opts,picked:null}})};tab='revisao';render()}
+function vQuiz(){const q=quiz.qs[quiz.i];
+ if(quiz.i>=quiz.qs.length){const nota=quiz.score/quiz.qs.length*10;return `${langPick()}<div class="card center"><div class="big">🎓</div><h2>Nota ${nota.toFixed(1).replace('.',',')} de 10</h2><p class="mu">${quiz.final?`Provinha final da Etapa ${quiz.final} de ${LANGS[quiz.lang].name}. `:''}${nota>=7?'Muito bem, Fānghuá! 🌸':'Bom começo — refazer é livre e vale a melhor nota.'}${quiz.final&&quiz.final<3&&nota>=7?' Se as palavrinhas “já sei” também estiverem na meta, a próxima etapa abre!':''}</p>${celebrationCard()}<button onclick="quiz=null;tab='boletim';render()">Ver no boletim</button></div>`}
+ return `${langPick()}<div class="card"><h2>📝 ${quiz.final?'Provinha final da Etapa '+quiz.final:'Provinha'} · ${quiz.i+1} de ${quiz.qs.length}</h2><p class="mu">O que significa?</p>
+ <div class="flash" style="min-height:130px"><div class="pron" style="font-size:32px">${esc(q.w[1])}</div><div class="phrase">${esc(q.w[0])}</div><button class="s" onclick="speak('${esc(q.w[0]).replace(/'/g,"\\'")}')">🔊 Ouvir</button></div>
+ ${q.opts.map(o=>`<button class="opt ${q.picked?(o===q.w?'right':o===q.picked?'wrong':''):''}" ${q.picked?'disabled':''} onclick="pickOpt('${esc(o[0]).replace(/'/g,"\\'")}')">${esc(o[2])}</button>`).join('')}
+ ${q.picked?`<button style="margin-top:10px" onclick="nextQ()">Próxima →</button>`:''}</div>`}
+function pickOpt(word){const q=quiz.qs[quiz.i];q.picked=q.opts.find(o=>o[0]===word);if(q.picked===q.w)quiz.score++;render()}
+function nextQ(){quiz.i++;if(quiz.i>=quiz.qs.length){S.quiz.push({lang:quiz.lang,nota:quiz.score/quiz.qs.length*10,data:new Date().toLocaleDateString('pt-BR'),final:!!quiz.final,stage:quiz.final});touchDay();save();checkUnlocks()}render()}
+function vDicas(){const tips=[...L().tips,...S.myTips.filter(t=>t.lang===S.lang)];
+ return `${langPick()}<div class="card"><h2>💡 Dicas guardadas · ${L().name}</h2><p class="mu">Índice</p>${tips.map((t,i)=>`<div><a href="#" onclick="document.getElementById('tip${i}').scrollIntoView({behavior:'smooth'});return false">${i+1}. ${esc(t.t)}</a></div>`).join('')}</div>
+ ${tips.map((t,i)=>`<div class="card" id="tip${i}"><h2>${esc(t.t)}</h2><p>${esc(t.body)}</p>${t.say?`<div class="row"><button class="${L().color}" onclick="speak('${esc(t.say).replace(/'/g,"\\'")}')">🔊 Ouvir e repetir</button><button class="s" onclick="speak('${esc(t.say).replace(/'/g,"\\'")}',true)">Devagar</button></div><p class="mu">O áudio fala, nesta ordem: ${esc(t.tr||t.say)}</p>`:''}</div>`).join('')}
+ <div class="card"><h2>✏️ Guardar uma dica minha</h2><input id="tipTitle" placeholder="Título da dica"><textarea id="tipBody" rows="3" placeholder="Escreve do seu jeito…"></textarea><button onclick="addTip()">Guardar dica</button></div>`}
+function addTip(){const t=$('#tipTitle').value.trim(),b=$('#tipBody').value.trim();if(!t||!b)return;S.myTips.push({lang:S.lang,t,body:b});save();render()}
+function vBoletim(){const rows=['en','ko'].map(l=>{const done=L2(l).lessons.filter((_,i)=>S.done[l+i]).length;const known=L2(l).dict.filter(w=>S.known[l+w[0]]).length;const qs=S.quiz.filter(q=>q.lang===l);const best=qs.length?Math.max(...qs.map(q=>q.nota)):null;
+ return `<tr><td>${L2(l).flag} ${L2(l).name}</td><td>${done}/${L2(l).lessons.length} lições</td><td>${known} já sei</td><td>${best===null?'—':best.toFixed(1).replace('.',',')}</td></tr>`}).join('');
+ const stageRows=['en','ko'].map(l=>`<h3>${L2(l).flag} ${L2(l).name}</h3><table><tr><th>Etapa</th><th>“Já sei”</th><th>Final</th><th>Abriu</th></tr>${STAGES.map(st=>{const best=finalBest(l,st.n);const tot=stageWords(l,st.n).length;const k=stageKnown(l,st.n);
+  return `<tr><td>${isOpen(l,st.n)?'🌱':'🔒'} ${esc(st.t)}</td><td>${k}/${tot} (${tot?Math.round(k/tot*100):0}%)</td><td>${best===null?'—':best.toFixed(1).replace('.',',')}</td><td>${st.n===1?'desde o começo':(S.opened[l+st.n]||'—')}</td></tr>`}).join('')}</table>`).join('');
+ return `${langPick()}<div class="card"><h2>🎓 Meu boletim</h2><p class="mu">Como ano letivo: nota é incentivo, nunca cobrança. Vale a melhor provinha. A etapa seguinte abre com 80% das palavrinhas “já sei” + provinha final com 7,0 ou mais.</p>
+ <table><tr><th>Idioma</th><th>Lições</th><th>Palavras</th><th>Melhor nota</th></tr>${rows}</table>
+ ${stageRows}
+ <p class="mu">🌸 Sequência atual: ${streak()} dia(s)</p></div>
+ <div class="card"><h2>📅 Próximas provas</h2>${['en','ko'].map(l=>`<div class="word"><b>${L2(l).flag} ${L2(l).name}</b><div class="mu">📝 Provinha semanal: ${fmtExamDate(nextWeekly(l))} (${daysUntil(nextWeekly(l))===0?'hoje':'em '+daysUntil(nextWeekly(l))+' dia(s)'})</div><div class="mu">🎓 Prova maior do mês: ${fmtExamDate(nextMonthly(l))} (${daysUntil(nextMonthly(l))===0?'hoje':'em '+daysUntil(nextMonthly(l))+' dia(s)'})</div></div>`).join('')}<p class="mu">Datas tipo escola, pra se preparar estudando um pouquinho mais — sem cobrança, e pular pode.</p></div>
+ <div class="card"><h2>📝 Provinhas feitas</h2>${S.quiz.length?S.quiz.slice().reverse().map(q=>`<div class="word row" style="justify-content:space-between"><span>${L2(q.lang).flag} ${L2(q.lang).name}${q.final?' · final da Etapa '+q.stage:''} · ${esc(q.data)}</span><b>${q.nota.toFixed(1).replace('.',',')}</b></div>`).join(''):'<p class="mu">Nenhuma ainda — quando quiser, na aba Revisão.</p>'}</div>`}
+function L2(l){return LANGS[l]}
+const TABS=[['inicio','🏠 Início'],['aulas','📚 Aulas'],['dict','📖 Dicionário'],['revisao','🔁 Revisão'],['dicas','💡 Dicas'],['boletim','🎓 Boletim']];
+function render(){checkUnlocks();$('#nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';quiz=null;render()">${t[1]}</button>`).join('');
+ $('#app').innerHTML=quiz?vQuiz():tab==='inicio'?vInicio():tab==='aulas'?vAulas():tab==='dict'?vDict():tab==='revisao'?vRevisao():tab==='dicas'?vDicas():vBoletim();
+ if(tab==='inicio'&&window.fbRender)window.fbRender()}
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+async function installApp(){const m=$('#installMsg');
+ if(window.matchMedia('(display-mode: standalone)').matches){if(m)m.textContent='✅ Já está instalado neste aparelho!';return}
+ if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;deferredInstall=null;if(m)m.textContent=r.outcome==='accepted'?'🎉 Instalando! O ícone vai aparecer na tela inicial.':'Sem problema — instala quando quiser pelos três pontinhos do Chrome.';return}
+ if(m)m.textContent='Neste navegador o botão direto não apareceu. Abre o link no Chrome do celular, toca nos três pontinhos ⋮ e escolhe “Adicionar à tela inicial”.'}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script>
+window.applyCloudState=function(cloud){S=Object.assign(S,cloud);localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));render()};
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const firebaseConfig={apiKey:"AIzaSyC1LC72HxyFa3RTHy1D8IzL_hfCCd7a6us",authDomain:"meu-projeto-de-saude.firebaseapp.com",projectId:"meu-projeto-de-saude",storageBucket:"meu-projeto-de-saude.firebasestorage.app",messagingSenderId:"638848839267",appId:"1:638848839267:web:3eb054f47b772bffa55256"};
+const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
+let uid=null,saveTimer=null,userEmail=null;
+window.fbSave=function(state){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(function(){setDoc(doc(db,'users',uid,'idiomas','data'),{state:JSON.stringify(state),t:Date.now()}).catch(function(){})},800)};
+window.fbIn=async function(){var e=document.getElementById('fbEmail').value.trim(),p=document.getElementById('fbPass').value;var m=document.getElementById('fbMsg');try{await signInWithEmailAndPassword(auth,e,p)}catch(err){m.textContent='E-mail ou senha incorretos.'}};
+window.fbReset=async function(){var e=document.getElementById('fbEmail').value.trim();var m=document.getElementById('fbMsg');if(!e){m.textContent='Escreva seu e-mail primeiro.';return}try{await sendPasswordResetEmail(auth,e);m.textContent='Enviamos um link para redefinir a senha.'}catch(err){m.textContent='Não foi possível enviar agora.'}};
+window.fbOut=function(){signOut(auth)};
+window.fbRender=function(){var box=document.getElementById('fbBox');if(!box)return;
+ if(userEmail){box.innerHTML='<p>✅ Entrada feita como <b>'+userEmail+'</b>. Suas coisas salvam na nuvem.</p><button class="s" onclick="fbOut()">Sair</button>'}
+ else{box.innerHTML='<input id="fbEmail" type="email" placeholder="Seu e-mail"><input id="fbPass" type="password" placeholder="Sua senha"><div class="row"><button onclick="fbIn()">Entrar</button><button class="ghost" onclick="fbReset()">Esqueci a senha</button></div><p class="mu" id="fbMsg"></p>'}};
+onAuthStateChanged(auth,async function(user){
+ uid=user?user.uid:null;userEmail=user?user.email:null;window.fbRender();
+ if(user){try{var snap=await getDoc(doc(db,'users',uid,'idiomas','data'));if(snap.exists()&&snap.data().state){window.applyCloudState(JSON.parse(snap.data().state))}}catch(e){}}
+});
+</script>
+</body>
+</html>
