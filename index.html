@@ -4,53 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="1.1">
-<meta name="theme-color" content="#0f766e">
+<meta name="app-version" content="1.3">
+<meta name="theme-color" content="#1d4ed8">
 <meta name="description" content="Meus Idiomas — inglês e coreano para a Fānghuá, no mesmo jeitinho do Meu Chinês">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--teal:#0f766e;--teal2:#115e59;--gold:#d97706;--bg:#f0fdfa;--card:#fff;--ink:#1c1917;--mu:#78716c;--line:#99f6e4;--en:#1d4ed8;--ko:#be123c}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:88px}
-header{background:linear-gradient(135deg,var(--teal),#155e75);color:#fff;padding:18px 16px 14px}
-header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.92;font-size:14px}
+:root{--blue:#1d4ed8;--blue2:#1e40af;--gold:#d97706;--bg:#eff6ff;--card:#fff;--ink:#1c1917;--mu:#78716c;--line:#bfdbfe;--en:#1d4ed8;--ko:#be123c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body.menu-open{overflow:hidden}
+header{background:linear-gradient(135deg,var(--blue),#1e3a8a);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;gap:12px;align-items:center}
+header h1{margin:0;font-size:24px}header p{margin:3px 0 0;opacity:.92;font-size:13.5px}
+#btnMenu{flex:0 0 auto;width:54px;min-height:54px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:14px;color:#fff}
+#btnMenu .ico{font-size:24px;line-height:1;font-weight:400}
+#btnMenu .rot{font-size:11px;font-weight:700;line-height:1}
+#btnMenu:focus-visible,#btnFecharMenu:focus-visible,.drawer-item:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{max-width:640px;margin:0 auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .card h2{margin:0 0 8px;font-size:19px}.mu{color:var(--mu);font-size:14px}
-button{font:inherit;border:0;border-radius:12px;padding:11px 15px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
-button.s{background:#ccfbf1;color:var(--teal2)}button.ghost{background:transparent;color:var(--teal);border:1px solid var(--line)}
+button{font:inherit;border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+button.s{background:#dbeafe;color:var(--blue2)}button.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
 button.en{background:var(--en)}button.ko{background:var(--ko)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pron{font-size:23px;font-weight:800;color:var(--teal2)}
+.pron{font-size:23px;font-weight:800;color:var(--blue2)}
 .phrase{font-size:20px;font-weight:700}
-.word{border-top:1px solid #ccfbf1;padding:12px 0}.word:first-of-type{border-top:0}
+.word{border-top:1px solid #dbeafe;padding:12px 0}.word:first-of-type{border-top:0}
 input,select,textarea{font:inherit;width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:10}
-nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:9px 1px;font-size:12px}
-nav button.on{color:var(--teal);font-weight:800}
-.chip{display:inline-block;background:#ccfbf1;color:var(--teal2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px}
+.scrim{position:fixed;inset:0;background:rgba(28,25,23,.48);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:40}
+body.menu-open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(78vw,300px);background:#fff;z-index:50;box-shadow:4px 0 24px rgba(0,0,0,.22);transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+body.menu-open .drawer{transform:translateX(0);visibility:visible;transition:transform .28s ease}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 12px;border-bottom:1px solid #dbeafe;margin-bottom:10px}
+.drawer-head b{font-size:18px;color:var(--blue2)}
+#btnFecharMenu{flex:0 0 auto;width:48px;height:48px;padding:0;background:#eff6ff;color:var(--blue2);border:1px solid var(--line);border-radius:14px;font-size:20px;line-height:1}
+.drawer-item{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;background:none;color:var(--ink);font-size:17px;font-weight:600;padding:13px 14px;border-radius:14px;margin:2px 0}
+.drawer-item.on{background:#dbeafe;color:var(--blue2);font-weight:800;box-shadow:inset 4px 0 0 var(--blue)}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+.chip{display:inline-block;background:#dbeafe;color:var(--blue2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px}
 .langpick{display:flex;gap:8px;margin-bottom:12px}
 .langpick button{flex:1;padding:14px 6px;font-size:16px;background:#fff;color:var(--mu);border:2px solid var(--line)}
 .langpick button.on-en{background:#dbeafe;color:var(--en);border-color:var(--en)}
 .langpick button.on-ko{background:#ffe4e6;color:var(--ko);border-color:var(--ko)}
-.bar{height:10px;background:#e7e5e4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar{height:10px;background:#e7e5e4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
 .big{font-size:40px;text-align:center;margin:8px 0}.center{text-align:center}
 .flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px}
-.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#f0fdfa;color:var(--ink);border:1px solid var(--line)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#eff6ff;color:var(--ink);border:1px solid var(--line)}
 .opt.right{background:#dcfce7;border-color:#16a34a}.opt.wrong{background:#fee2e2;border-color:#dc2626}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid #f0fdfa;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid #eff6ff;text-align:left}
 .hangul{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
 .hangul div{background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:8px 2px}
 .hangul b{font-size:22px;display:block}.hangul span{font-size:12px;color:var(--mu)}
-a{color:var(--teal);font-weight:700}
+a{color:var(--blue);font-weight:700}
 </style>
 </head>
 <body>
-<header><h1>🌍 Meus Idiomas</h1><p>Inglês e coreano, no jeitinho do Meu Chinês — ouvir, repetir, sem cobrança 🌸</p></header>
+<header><button id="btnMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLateral" onclick="openMenu()"><span class="ico" aria-hidden="true">☰</span><span class="rot">Menu</span></button><div><h1>🌍 Meus Idiomas</h1><p>Inglês e coreano, no jeitinho do Meu Chinês — ouvir, repetir, sem cobrança 🌸</p></div></header>
+<div class="scrim" id="menuScrim" aria-hidden="true" onclick="closeMenu()"></div>
+<nav class="drawer" id="menuLateral" aria-label="Menu principal" aria-hidden="true" inert>
+<div class="drawer-head"><b>🌍 Meus Idiomas</b><button id="btnFecharMenu" type="button" aria-label="Fechar menu" onclick="closeMenu()">✕</button></div>
+<div id="drawerItems"></div>
+</nav>
 <main id="app"></main>
-<nav id="nav"></nav>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -267,10 +283,18 @@ function vBoletim(){const rows=['en','ko'].map(l=>{const done=L2(l).lessons.filt
  ${stageRows}
  <p class="mu">🌸 Sequência atual: ${streak()} dia(s)</p></div>
  <div class="card"><h2>📅 Próximas provas</h2>${['en','ko'].map(l=>`<div class="word"><b>${L2(l).flag} ${L2(l).name}</b><div class="mu">📝 Provinha semanal: ${fmtExamDate(nextWeekly(l))} (${daysUntil(nextWeekly(l))===0?'hoje':'em '+daysUntil(nextWeekly(l))+' dia(s)'})</div><div class="mu">🎓 Prova maior do mês: ${fmtExamDate(nextMonthly(l))} (${daysUntil(nextMonthly(l))===0?'hoje':'em '+daysUntil(nextMonthly(l))+' dia(s)'})</div></div>`).join('')}<p class="mu">Datas tipo escola, pra se preparar estudando um pouquinho mais — sem cobrança, e pular pode.</p></div>
- <div class="card"><h2>📝 Provinhas feitas</h2>${S.quiz.length?S.quiz.slice().reverse().map(q=>`<div class="word row" style="justify-content:space-between"><span>${L2(q.lang).flag} ${L2(q.lang).name}${q.final?' · final da Etapa '+q.stage:''} · ${esc(q.data)}</span><b>${q.nota.toFixed(1).replace('.',',')}</b></div>`).join(''):'<p class="mu">Nenhuma ainda — quando quiser, na aba Revisão.</p>'}</div>`}
+ <div class="card"><h2>📝 Provinhas feitas</h2>${S.quiz.length?S.quiz.slice().reverse().map(q=>`<div class="word row" style="justify-content:space-between"><span>${L2(q.lang).flag} ${L2(q.lang).name}${q.final?' · final da Etapa '+q.stage:''} · ${esc(q.data)}</span><b>${q.nota.toFixed(1).replace('.',',')}</b></div>`).join(''):'<p class="mu">Nenhuma ainda — quando quiser, em ☰ Menu → 🔁 Revisão.</p>'}</div>`}
 function L2(l){return LANGS[l]}
 const TABS=[['inicio','🏠 Início'],['aulas','📚 Aulas'],['dict','📖 Dicionário'],['revisao','🔁 Revisão'],['dicas','💡 Dicas'],['boletim','🎓 Boletim']];
-function render(){checkUnlocks();$('#nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';quiz=null;render()">${t[1]}</button>`).join('');
+function openMenu(){document.body.classList.add('menu-open');const d=$('#menuLateral');d.removeAttribute('inert');d.setAttribute('aria-hidden','false');$('#btnMenu').setAttribute('aria-expanded','true');$('#btnFecharMenu').focus()}
+function closeMenu(){if(!document.body.classList.contains('menu-open'))return;document.body.classList.remove('menu-open');const d=$('#menuLateral');d.setAttribute('inert','');d.setAttribute('aria-hidden','true');$('#btnMenu').setAttribute('aria-expanded','false');$('#btnMenu').focus()}
+function goTab(t){tab=t;quiz=null;closeMenu();render();window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('menu-open'))return;
+ if(e.key==='Escape'){closeMenu();return}
+ if(e.key==='Tab'){const f=[...$('#menuLateral').querySelectorAll('button')];if(!f.length)return;const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+function render(){checkUnlocks();$('#drawerItems').innerHTML=TABS.map(t=>`<button type="button" class="drawer-item ${tab===t[0]?'on':''}" ${tab===t[0]?'aria-current="page"':''} onclick="goTab('${t[0]}')">${t[1]}</button>`).join('');
  $('#app').innerHTML=quiz?vQuiz():tab==='inicio'?vInicio():tab==='aulas'?vAulas():tab==='dict'?vDict():tab==='revisao'?vRevisao():tab==='dicas'?vDicas():vBoletim();
  if(tab==='inicio'&&window.fbRender)window.fbRender()}
 let deferredInstall=null;
