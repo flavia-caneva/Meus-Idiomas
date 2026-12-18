@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="1.3">
+<meta name="app-version" content="1.5">
 <meta name="theme-color" content="#1d4ed8">
 <meta name="description" content="Meus Idiomas — inglês e coreano para a Fānghuá, no mesmo jeitinho do Meu Chinês">
 <meta name="mobile-web-app-capable" content="yes">
@@ -66,6 +66,7 @@ a{color:var(--blue);font-weight:700}
 <div class="drawer-head"><b>🌍 Meus Idiomas</b><button id="btnFecharMenu" type="button" aria-label="Fechar menu" onclick="closeMenu()">✕</button></div>
 <div id="drawerItems"></div>
 </nav>
+<div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês e coreano, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
 <main id="app"></main>
 <script>
 const $=s=>document.querySelector(s);
@@ -223,7 +224,7 @@ function vInicio(){const w=wordOfDay();const doneN=L().lessons.filter((_,i)=>S.d
  <div class="row"><button onclick="tab='aulas';render()">📚 Ver as etapas nas Aulas</button></div></div>
  ${examCalendarCard()}
  <div class="card"><h2>📱 Instalar no celular</h2><p class="mu">Quando quiser, sem pressa: abre o link deste app no <b>Chrome</b> do seu Redmi, toca nos <b>três pontinhos ⋮</b> no canto de cima e escolhe <b>“Adicionar à tela inicial”</b> (ou “Instalar app”). Aí ele vira um ícone igual aos outros, prontinho te esperando.</p><div class="row"><button onclick="installApp()">📲 Instalar agora</button></div><p class="mu" id="installMsg"></p></div>
- <div class="card"><h2>☁️ Sua conta</h2><p class="mu">Sem login funciona salvando no aparelho. Entrando com a mesma conta dos seus outros apps, seu progresso sincroniza.</p><div id="fbBox"><p class="mu">Carregando login…</p></div></div>
+ <div class="card"><h2>☁️ Sua conta</h2><p class="mu">Sem login funciona salvando no aparelho, inclusive sem internet. Entrando com a mesma conta dos seus outros apps, seu progresso sincroniza quando houver internet.</p><div id="fbBox"><p class="mu">Carregando login…</p></div></div>
  <p class="mu center" id="voiceWarn" style="display:none">⚠️ Não achei voz em ${L().name.toLowerCase()} no aparelho. No Redmi: Configurações → Configurações adicionais → Idiomas e entrada → Saída de texto para voz → mecanismo do Google → Instalar dados de voz → ${S.lang==='en'?'Inglês (EUA)':'Coreano'}.</p>`}
 function vAulas(){if(lessonOpen!==null&&!isOpen(S.lang,lessonStage(lessonOpen)))lessonOpen=null;
  if(lessonOpen!==null){const les=L().lessons[lessonOpen];const key=S.lang+lessonOpen;
@@ -304,6 +305,10 @@ async function installApp(){const m=$('#installMsg');
  if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;deferredInstall=null;if(m)m.textContent=r.outcome==='accepted'?'🎉 Instalando! O ícone vai aparecer na tela inicial.':'Sem problema — instala quando quiser pelos três pontinhos do Chrome.';return}
  if(m)m.textContent='Neste navegador o botão direto não apareceu. Abre o link no Chrome do celular, toca nos três pontinhos ⋮ e escolhe “Adicionar à tela inicial”.'}
 render();
+function atualizarAvisoOffline(){var e=document.getElementById('avisoOffline');if(e)e.style.display=navigator.onLine?'none':'block'}
+window.addEventListener('online',function(){atualizarAvisoOffline();if(window.fbSave)window.fbSave(S)});
+window.addEventListener('offline',atualizarAvisoOffline);
+atualizarAvisoOffline();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script>
