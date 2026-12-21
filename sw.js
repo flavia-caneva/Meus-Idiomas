@@ -1,8 +1,8 @@
-/* Meus Idiomas 1.5 — offline de verdade (base: v1.3 azul, menu lateral).
+/* Meus Idiomas 1.6 — offline de verdade (base: v1.3 azul, menu lateral).
    Guarda o app inteiro no aparelho na primeira visita com internet.
    Depois, aulas, dicionário, dicas e progresso abrem sem internet;
    só a nuvem espera a internet voltar. */
-const CACHE='meus-idiomas-v6';
+const CACHE='meus-idiomas-v7';
 const ARQUIVOS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(

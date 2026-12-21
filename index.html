@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="1.5">
+<meta name="app-version" content="1.6">
 <meta name="theme-color" content="#1d4ed8">
 <meta name="description" content="Meus Idiomas — inglês e coreano para a Fānghuá, no mesmo jeitinho do Meu Chinês">
 <meta name="mobile-web-app-capable" content="yes">
@@ -64,7 +64,7 @@ a{color:var(--blue);font-weight:700}
 <div class="scrim" id="menuScrim" aria-hidden="true" onclick="closeMenu()"></div>
 <nav class="drawer" id="menuLateral" aria-label="Menu principal" aria-hidden="true" inert>
 <div class="drawer-head"><b>🌍 Meus Idiomas</b><button id="btnFecharMenu" type="button" aria-label="Fechar menu" onclick="closeMenu()">✕</button></div>
-<div id="drawerItems"></div>
+<div id="drawerItems"></div><p class="mu" style="padding:10px 14px">Versão 1.6 · 🎯 Estudos + plano vivo</p>
 </nav>
 <div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês e coreano, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
 <main id="app"></main>
@@ -72,9 +72,52 @@ a{color:var(--blue);font-weight:700}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S=JSON.parse(localStorage.getItem('meus-idiomas-v1')||'{}');
-S.lang=S.lang||'en';S.done=S.done||{};S.known=S.known||{};S.fav=S.fav||{};S.srs=S.srs||{};S.quiz=S.quiz||[];S.myTips=S.myTips||[];S.days=S.days||{};S.unlocked=S.unlocked||{};S.opened=S.opened||{};S.pendingCelebration=S.pendingCelebration||[];S.examPlan=S.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};
+S.lang=S.lang||'en';S.done=S.done||{};S.known=S.known||{};S.fav=S.fav||{};S.srs=S.srs||{};S.quiz=S.quiz||[];S.myTips=S.myTips||[];S.days=S.days||{};S.unlocked=S.unlocked||{};S.opened=S.opened||{};S.pendingCelebration=S.pendingCelebration||[];S.examPlan=S.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};S.planChecks=Array.isArray(S.planChecks)?S.planChecks:[];S.planStart=S.planStart||{};S.planItems=S.planItems||{};S.planTravas=Array.isArray(S.planTravas)?S.planTravas:[];S.examCycles=S.examCycles||{};
 function save(){localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
 function touchDay(){const d=new Date().toISOString().slice(0,10);if(!S.days[d]){S.days[d]=1;save()}}
+
+/* ===== Sincronização por UNIÃO (1.6, espelhado do Meu Chinês) =====
+   Regra permanente da Flávia (21/12/2026): melhoria num app de
+   línguas vai pro outro se necessário. Aqui: unir, nunca sobrescrever
+   perdendo marcação; listas unidas sem duplicar; notas pelo maior;
+   campo desconhecido passa intacto. Desmarcar algo que o outro lado
+   ainda tem pode fazer a marcação voltar: nada some. */
+function unirClonar(v){return v==null?v:JSON.parse(JSON.stringify(v))}
+function unirEhObj(v){return !!v&&typeof v==='object'&&!Array.isArray(v)}
+function unirVazio(v){return v==null||v===''||v===false||v===0||(Array.isArray(v)&&!v.length)||(unirEhObj(v)&&!Object.keys(v).length)}
+function unirChaveItem(item,caminho){
+ if(!unirEhObj(item))return 'v:'+JSON.stringify(item);
+ if(caminho==='quiz')return 'prova:'+[item.lang||'',item.tipo||(item.final?'final':''),item.stage||'',item.chave||item.data||'',item.tentativa||'',item.nota].join('|');
+ if(caminho==='myTips')return 'dica:'+[(item.lang||''),(item.t||''),(item.body||'')].join('|');
+ if(caminho==='pendingCelebration')return 'festa:'+[(item.lang||''),(item.stage||'')].join('|');
+ if(item.id!=null)return 'id:'+item.id;
+ return 'j:'+JSON.stringify(item)}
+function unirArrays(a,b,caminho){var out=a.map(unirClonar),usados={},i,j;
+ for(i=0;i<b.length;i++){var chave=unirChaveItem(b[i],caminho),achou=-1;
+  for(j=0;j<out.length;j++){if(usados[j])continue;if(unirChaveItem(out[j],caminho)===chave){achou=j;break}}
+  if(achou>=0){usados[achou]=1;out[achou]=unirValores(out[achou],b[i],caminho+'[]')}
+  else out.push(unirClonar(b[i]))}
+ return out}
+function unirValores(a,b,caminho){caminho=caminho||'';
+ if(JSON.stringify(a)===JSON.stringify(b))return unirClonar(a);
+ if(a==null)return unirClonar(b);if(b==null)return unirClonar(a);
+ if(Array.isArray(a)&&Array.isArray(b))return unirArrays(a,b,caminho);
+ if(unirEhObj(a)&&unirEhObj(b)){var out={},k;
+  for(k in a)out[k]=(k in b)?unirValores(a[k],b[k],caminho?caminho+'.'+k:k):unirClonar(a[k]);
+  for(k in b)if(!(k in a))out[k]=unirClonar(b[k]);
+  return out}
+ if(typeof a==='boolean'&&typeof b==='boolean')return a||b;
+ if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);
+ if(typeof a==='string'&&typeof b==='string'){if(!a)return b;if(!b)return a;
+  if(/\.resultado$/.test(caminho)){var rank={aprovada:3,recuperacao:2,encerrada:1};return (rank[a]||0)>=(rank[b]||0)?a:b}
+  if(/^\d{4}-\d{2}-\d{2}/.test(a)&&/^\d{4}-\d{2}-\d{2}/.test(b))return a<b?a:b;
+  return a.length>=b.length?a:b}
+ if(unirVazio(a))return unirClonar(b);if(unirVazio(b))return unirClonar(a);
+ return unirClonar(a)}
+function unirEstados(local,nuvem){return unirValores(unirEhObj(local)?local:{},unirEhObj(nuvem)?nuvem:{},'')}
+window.unirEstados=unirEstados;
+function garantirCampos(s){s.lang=s.lang||'en';s.done=s.done||{};s.known=s.known||{};s.fav=s.fav||{};s.srs=s.srs||{};s.quiz=Array.isArray(s.quiz)?s.quiz:[];s.myTips=Array.isArray(s.myTips)?s.myTips:[];s.days=s.days||{};s.unlocked=s.unlocked||{};s.opened=s.opened||{};s.pendingCelebration=Array.isArray(s.pendingCelebration)?s.pendingCelebration:[];s.examPlan=s.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};s.planChecks=Array.isArray(s.planChecks)?s.planChecks:[];s.planStart=s.planStart||{};s.planItems=s.planItems||{};s.planTravas=Array.isArray(s.planTravas)?s.planTravas:[];s.examCycles=s.examCycles||{};return s}
+
 let tab='inicio',lessonOpen=null,dictQ='',dictStage=0,flashIdx=0,flashShow=false,quiz=null;
 </script>
 <script>
@@ -140,7 +183,7 @@ function missingText(lang,n){const prev=n-1;const falta=Math.max(0,stageNeed(lan
  const best=finalBest(lang,prev);const parts=[];
  if(falta>0)parts.push(`faltam <b>${falta} palavrinha(s)</b> marcadas “já sei” na Etapa ${prev} (${stageKnown(lang,prev)} de ${stageNeed(lang,prev)})`);
  if(best===null||best<7)parts.push(`provinha final da Etapa ${prev} com nota <b>7,0 ou mais</b>${best!==null?` (sua melhor até agora: ${best.toFixed(1).replace('.',',')})`:''}`);
- return parts.length?`Pra abrir: ${parts.join(' e ')}. Pode refazer a provinha quantas vezes quiser, vale a melhor, sem punição.`:'Tudo cumprido! 🎉'}
+ return parts.length?`Pra abrir: ${parts.join(' e ')}. Prova igual escola: passou encerra; não passou, só uma recuperação.`:'Tudo cumprido! 🎉'}
 function stageProgressBar(lang,n){const tot=stageWords(lang,n).length;const k=stageKnown(lang,n);
  return `<div class="bar" style="margin:8px 0"><i style="width:${tot?k/tot*100:0}%"></i></div><p class="mu">✅ ${k} de ${tot} palavrinhas “já sei” na etapa atual (meta pra abrir a próxima: ${stageNeed(lang,n)})</p>`}
 function lockedStageCard(lang,st){const words=stageWords(lang,st.n);
@@ -149,7 +192,7 @@ function lockedStageCard(lang,st){const words=stageWords(lang,st.n);
  ${stageProgressBar(lang,st.n-1)}
  <p class="mu">${missingText(lang,st.n)}</p>
  <p class="mu">👀 Espiadinha: ${st.lessons.map(i=>esc(LANGS[lang].lessons[i].t.replace(/^\d+ · /,''))).join(' · ')} — e palavrinhas como <b>${words.slice(0,3).map(w=>esc(w[1])).join(', ')}</b>…</p>
- <div class="row"><button onclick="startQuiz(${st.n-1})">📝 Provinha final da Etapa ${st.n-1}</button></div></div>`}
+ <div class="row">${provaBotao(lang,'final',st.n-1,'📝 Provinha final da Etapa '+(st.n-1))}</div></div>`}
 
 const WEEKDAYS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 function startOfDay(d){const x=new Date(d);x.setHours(0,0,0,0);return x}
@@ -166,16 +209,42 @@ function countdownText(d,label){const n=daysUntil(d);
  if(n===1)return `Falta 1 dia pra ${label} — que tal revisar um pouquinho hoje?`;
  return `Faltam ${n} dias pra ${label}.`}
 function examCalendarCard(){const lang=S.lang;const w=nextWeekly(lang),m=nextMonthly(lang);
- const soon=daysUntil(w)<=3||daysUntil(m)<=3;
+ const soon=daysUntil(w)<=3||daysUntil(m)<=3;const infW=provaInfo(lang,'semanal'),infM=provaInfo(lang,'mensal');
  return `<div class="card"><h2>📅 Calendário de provas · ${L().name}</h2>
- <p class="mu">Tipo escola mesmo, mas sem cobrança: as datas são um convite pra estudar um pouquinho mais, nunca obrigação. Como seu mandarim é o foco agora, elas ficam aqui prontinhas pra quando você começar de verdade.</p>
+ <p class="mu">Prova igual escola, do seu jeitinho: nota 7,0 pra passar; passou, encerra; não passou, só mais uma vez, a recuperação; na final da etapa, se reprovar nas duas, repete o ano letivo sem perder palavrinha nenhuma e tenta de novo depois de 7 dias de estudo. As datas são convite, nunca obrigação. Como seu mandarim é o foco agora, elas ficam aqui prontinhas pra quando você começar de verdade.</p>
  ${soon?`<p><b>🔔 Lembrete gentil:</b> ${daysUntil(w)<=3?countdownText(w,'provinha semanal'):countdownText(m,'prova maior do mês')} Revisar 5 minutinhos já ajuda — e pular também pode, sem punição.</p>`:''}
- <div class="word row" style="justify-content:space-between"><div><b>📝 Provinha semanal</b><div class="mu">${fmtExamDate(w)} · 10 perguntinhas das etapas abertas</div></div><span class="chip">${daysUntil(w)===0?'hoje':'em '+daysUntil(w)+' dia(s)'}</span></div>
- <div class="word row" style="justify-content:space-between"><div><b>🎓 Prova maior do mês</b><div class="mu">${fmtExamDate(m)} · revisão maior e, se a meta de palavrinhas estiver cumprida, a provinha final da etapa pra destrancar a próxima</div></div><span class="chip">${daysUntil(m)===0?'hoje':'em '+daysUntil(m)+' dia(s)'}</span></div>
+ <div class="word row" style="justify-content:space-between"><div><b>📝 Provinha semanal</b><div class="mu">${fmtExamDate(w)} · 10 perguntinhas das etapas abertas</div></div><span class="chip">${infW.encerrada?'✅ encerrada':infW.recuperacao?'🔁 recuperação':(daysUntil(w)===0?'hoje':'em '+daysUntil(w)+' dia(s)')}</span></div>
+ <div class="word row" style="justify-content:space-between"><div><b>🎓 Prova maior do mês</b><div class="mu">${fmtExamDate(m)} · revisão maior e, se a meta de palavrinhas estiver cumprida, a provinha final da etapa pra destrancar a próxima</div></div><span class="chip">${infM.encerrada?'✅ encerrada':infM.recuperacao?'🔁 recuperação':(daysUntil(m)===0?'hoje':'em '+daysUntil(m)+' dia(s)')}</span></div>
  <p class="mu">${countdownText(w,'provinha semanal')} ${countdownText(m,'prova maior do mês')}</p>
  <label class="mu">Dia da provinha semanal
  <select onchange="S.examPlan['${lang}'].weeklyDay=Number(this.value);save();render()">${WEEKDAYS.map((d,i)=>`<option value="${i}" ${(S.examPlan[lang]||{weeklyDay:0}).weeklyDay===i?'selected':''}>${d}</option>`).join('')}</select></label>
  <div class="row"><button onclick="tab='revisao';render()">🔁 Estudar um pouquinho agora</button></div></div>`}
+
+/* ===== Provas igual escola (espelhado do Meu Chinês 3.1) ===== */
+function hojeISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function semanaChave(){const d=startOfDay(new Date());const seg=new Date(d);seg.setDate(d.getDate()-((d.getDay()+6)%7));return seg.getFullYear()+'-'+String(seg.getMonth()+1).padStart(2,'0')+'-'+String(seg.getDate()).padStart(2,'0')}
+function provaInfo(lang,tipo,stage){
+ const chave=tipo==='semanal'?semanaChave():tipo==='mensal'?hojeISO().slice(0,7):'final'+stage;
+ let regs=S.quiz.filter(q=>q.lang===lang&&(q.tipo||(q.final?'final':'semanal'))===tipo&&(tipo!=='final'||q.stage===stage)&&(tipo==='final'||!q.chave||q.chave===chave));
+ if(tipo==='final'){
+  const cyc=S.examCycles[lang+stage]||{ciclo:1,desde:''};
+  regs=regs.filter(q=>(q.ciclo||1)===cyc.ciclo);
+  if(regs.some(q=>q.nota>=7))return{pode:false,encerrada:true,aprovada:true,chave,tentativas:regs.length,ciclo:cyc.ciclo};
+  if(regs.length>=2){
+   const espera=cyc.desde||'';
+   if(espera&&hojeISO()<espera)return{pode:false,encerrada:true,repete:true,desde:espera,chave,tentativas:regs.length,ciclo:cyc.ciclo};
+   return{pode:true,recuperacao:false,chave,tentativas:0,ciclo:cyc.ciclo+1,novoAno:true};
+  }
+  return{pode:true,recuperacao:regs.length===1,chave,tentativas:regs.length,ciclo:cyc.ciclo};
+ }
+ if(regs.some(q=>q.nota>=7))return{pode:false,encerrada:true,aprovada:true,chave,tentativas:regs.length};
+ if(regs.length>=2)return{pode:false,encerrada:true,chave,tentativas:regs.length};
+ return{pode:true,recuperacao:regs.length===1,chave,tentativas:regs.length}}
+function provaBotao(lang,tipo,stage,label){
+ const inf=provaInfo(lang,tipo,stage);
+ if(!inf.pode)return `<button class="ghost" disabled>${inf.aprovada?'✅':inf.repete?'🌿':''} ${label}${inf.repete?' · repete o ano, tenta de novo em '+inf.desde.split('-').reverse().join('/'):' · encerrada'}</button>`;
+ return `<button class="${inf.recuperacao?'s':''}" onclick="startQuiz(${stage||'null'},'${tipo}')">${inf.recuperacao?'🔁 Recuperação · ':''}${label}</button>`}
+
 function celebrationCard(){if(!S.pendingCelebration.length)return '';
  const c=S.pendingCelebration[0];const st=STAGES[c.stage-1];
  return `<div class="card center" style="border:2px solid var(--gold)"><div class="big">🎉</div><h2>${esc(st.t)} de ${LANGS[c.lang].name} abriu!</h2>
@@ -215,6 +284,7 @@ function vInicio(){const w=wordOfDay();const doneN=L().lessons.filter((_,i)=>S.d
  <div class="card"><h2>${esc(L().hello)} 🌸</h2><p class="mu">Seu mandarim é o foco agora, Fānghuá — este app fica prontinho te esperando, sem pressa nenhuma. Quando quiser começar ${L().name.toLowerCase()}, é só abrir a Lição 1 e ouvir e repetir, igual ao chinês.</p>
  <p class="mu">${esc(L().intro)}</p><div class="row"><span class="chip">📚 ${doneN} de ${L().lessons.length} lições</span><span class="chip">🌸 ${streak()} dia(s) seguidos</span></div>
  <div class="bar" style="margin-top:10px"><i style="width:${doneN/L().lessons.length*100}%"></i></div></div>
+ <div class="card"><h2>🔁 Revisão do dia</h2><p class="mu">${dueWords().length?Math.min(dueWords().length,10)+' palavrinha(s) pra rever hoje (teto de 10)':'Tudo revisado por hoje 🌸'} · ✅ ${L().dict.filter(w=>S.known[S.lang+w[0]]).length} de ${L().dict.length} palavrinhas “já sei”</p><div class="bar" style="margin:8px 0"><i style="width:${L().dict.filter(w=>S.known[S.lang+w[0]]).length/L().dict.length*100}%"></i></div><div class="row"><button onclick="tab='revisao';render()">🔁 Revisar agora</button><button class="s" onclick="tab='estudos';render()">🎯 Guia do dia</button></div></div>
  <div class="card"><h2>✨ Palavra do dia</h2>${phraseCard([w[0],w[1],w[2],w[3]])}</div>
  <div class="card"><h2>🧰 Kit de frases úteis</h2>${L().kit.map(phraseCard).join('')}</div>
  <div class="card"><h2>🪜 Suas etapas de ${L().name}</h2><p class="mu">Uma etapa de cada vez, igual ao Meu Chinês: a próxima abre quando você marcar “já sei” em 80% das palavrinhas da etapa atual e tirar 7,0 ou mais na provinha final dela. Abriu, fica aberta pra sempre. 🌸</p>
@@ -236,7 +306,7 @@ function vAulas(){if(lessonOpen!==null&&!isOpen(S.lang,lessonStage(lessonOpen)))
   const best=finalBest(S.lang,st.n);
   return `<div class="card"><h2>${st.n===1?'🌱':'🎉'} ${esc(st.t)}</h2><p class="mu">${esc(st.desc)}</p>${stageProgressBar(S.lang,st.n)}
   ${st.lessons.map(i=>{const les=L().lessons[i];return `<div class="word row" style="justify-content:space-between"><div><b>${esc(les.t)}</b><div class="mu">${les.items.length} frases pra ouvir e repetir</div></div><button class="${S.done[S.lang+i]?'s':L().color}" onclick="lessonOpen=${i};render()">${S.done[S.lang+i]?'✅ Rever':'Abrir'}</button></div>`}).join('')}
-  <div class="row" style="margin-top:10px"><button onclick="startQuiz(${st.n})">📝 Provinha final da Etapa ${st.n}</button>${best!==null?`<span class="chip">melhor nota: ${best.toFixed(1).replace('.',',')}</span>`:''}</div>
+  <div class="row" style="margin-top:10px">${provaBotao(S.lang,'final',st.n,'📝 Provinha final da Etapa '+st.n)}${best!==null?`<span class="chip">melhor nota: ${best.toFixed(1).replace('.',',')}</span>`:''}</div>
   <p class="mu">${st.n<3?missingText(S.lang,st.n+1):'Última etapa — provinha final é só pra comemorar no boletim. 🎓'}</p></div>`}).join('')}`}
 function vDict(){const q=dictQ.toLowerCase();const openWords=L().dict.filter(w=>isOpen(S.lang,wordStage(w)));
  const list=openWords.filter(w=>(!dictStage||wordStage(w)===dictStage)&&(!q||w.join(' ').toLowerCase().includes(q)));
@@ -249,44 +319,137 @@ function vDict(){const q=dictQ.toLowerCase();const openWords=L().dict.filter(w=>
  <div class="row" style="margin-top:6px"><button class="s" onclick="speak('${esc(w[0]).replace(/'/g,"\\'")}')">🔊 Ouvir</button><button class="ghost" onclick="S.fav['${k}']=!S.fav['${k}'];save();render()">${S.fav[k]?'⭐ Favorita':'☆ Favoritar'}</button><button class="ghost" onclick="S.known['${k}']=!S.known['${k}'];save();render()">${S.known[k]?'✅ Já sei':'Marcar já sei'}</button></div></div>`}).join('')||'<p class="mu">Nada encontrado, tenta outra palavra.</p>'}</div>${STAGES.filter(st=>!isOpen(S.lang,st.n)).map(st=>lockedStageCard(S.lang,st)).join('')}`}
 function dueWords(){const now=Date.now();return L().dict.filter(w=>isOpen(S.lang,wordStage(w))).filter(w=>{const s=S.srs[S.lang+w[0]];return !s||s.due<=now})}
 function vRevisao(){const due=dueWords();if(!due.length)return `${langPick()}<div class="card center"><div class="big">🌸</div><h2>Tudo revisado por hoje!</h2><p class="mu">A revisão espaçada traz as palavras de volta em 1, 3, 7 e 30 dias. Volta amanhã, sem cobrança.</p></div>`;
- const w=due[flashIdx%due.length];
- return `${langPick()}<div class="card"><h2>🔁 Revisão espaçada</h2><p class="mu">${due.length} palavrinha(s) pra rever hoje, no máximo um pouquinho por vez.</p>
+ const fila=due.slice(0,10);const w=fila[flashIdx%fila.length];
+ return `${langPick()}<div class="card"><h2>🔁 Revisão espaçada</h2><p class="mu">${due.length} palavrinha(s) na fila — hoje no máximo 10, um pouquinho por vez.</p>
  <div class="flash"><div class="pron" style="font-size:34px">${esc(w[1])}</div><div class="phrase">${esc(w[0])}</div>
  ${flashShow?`<div>${esc(w[2])}</div>${w[3]?`<div class="mu">💡 ${esc(w[3])}</div>`:''}`:'<div class="mu">Fala em voz alta e tenta lembrar o significado…</div>'}</div>
  <div class="row" style="justify-content:center"><button class="${L().color}" onclick="speak('${esc(w[0]).replace(/'/g,"\\'")}')">🔊 Ouvir</button>
  ${flashShow?`<button onclick="answerSrs('${esc(w[0]).replace(/'/g,"\\'")}',true)">✅ Lembrei</button><button class="s" onclick="answerSrs('${esc(w[0]).replace(/'/g,"\\'")}',false)">🌱 Ainda não</button>`:`<button onclick="flashShow=true;render()">Virar o cartão</button>`}</div></div>
- <div class="card"><h2>📝 Provinha</h2><p class="mu">10 perguntinhas das etapas abertas, nota de 0 a 10 no boletim com a data. Próxima provinha semanal: <b>${fmtExamDate(nextWeekly(S.lang))}</b> — ${countdownText(nextWeekly(S.lang),'provinha semanal')} Pode fazer em outro dia também, refazer é livre e vale a melhor, sem punição.</p><div class="row"><button onclick="startQuiz()">Começar a provinha</button>${STAGES.filter(st=>isOpen(S.lang,st.n)).map(st=>`<button class="s" onclick="startQuiz(${st.n})">📝 Final da Etapa ${st.n}</button>`).join('')}</div></div>`}
+ <div class="card"><h2>📝 Provinha</h2><p class="mu">10 perguntinhas das etapas abertas, nota de 0 a 10 no boletim com a data. Próxima provinha semanal: <b>${fmtExamDate(nextWeekly(S.lang))}</b> — ${countdownText(nextWeekly(S.lang),'provinha semanal')} Prova igual escola: passou encerra, não passou só uma recuperação.</p><div class="row">${provaBotao(S.lang,'semanal',null,'📝 Provinha da semana')}${provaBotao(S.lang,'mensal',null,'🎓 Prova do mês')}${STAGES.filter(st=>isOpen(S.lang,st.n)).map(st=>provaBotao(S.lang,'final',st.n,'📝 Final da Etapa '+st.n)).join('')}</div></div>`}
 function answerSrs(word,ok){const k=S.lang+word;const cur=S.srs[k]||{step:0};const steps=[1,3,7,30];
  cur.step=ok?Math.min(cur.step+1,3):0;cur.due=Date.now()+steps[cur.step]*864e5;S.srs[k]=cur;flashShow=false;touchDay();save();render()}
-function startQuiz(stage){const pool=stage?stageWords(S.lang,stage):L().dict.filter(w=>isOpen(S.lang,wordStage(w)));
+function startQuiz(stage,tipo){tipo=tipo||(stage?'final':'semanal');const inf=provaInfo(S.lang,tipo,stage);if(!inf.pode){alert(inf.repete?'Você repete o ano letivo desta etapa, sem perder progresso. Estuda mais um pouquinho e tenta de novo a partir de '+inf.desde.split('-').reverse().join('/')+'. 🌸':'Esta prova já encerrou, igual escola. 🌸');return}const pool=stage?stageWords(S.lang,stage):L().dict.filter(w=>isOpen(S.lang,wordStage(w)));
  const n=stage?Math.min(20,pool.length):Math.min(10,pool.length);
  const dict=[...pool].sort(()=>Math.random()-.5).slice(0,n);
- quiz={i:0,score:0,final:stage||null,lang:S.lang,qs:dict.map(w=>{const others=pool.filter(x=>x!==w);const opts=[w,...others.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return{w,opts,picked:null}})};tab='revisao';render()}
+ quiz={i:0,score:0,final:stage||null,tipo,info:inf,lang:S.lang,qs:dict.map(w=>{const others=pool.filter(x=>x!==w);const opts=[w,...others.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return{w,opts,picked:null}})};tab='revisao';render()}
 function vQuiz(){const q=quiz.qs[quiz.i];
- if(quiz.i>=quiz.qs.length){const nota=quiz.score/quiz.qs.length*10;return `${langPick()}<div class="card center"><div class="big">🎓</div><h2>Nota ${nota.toFixed(1).replace('.',',')} de 10</h2><p class="mu">${quiz.final?`Provinha final da Etapa ${quiz.final} de ${LANGS[quiz.lang].name}. `:''}${nota>=7?'Muito bem, Fānghuá! 🌸':'Bom começo — refazer é livre e vale a melhor nota.'}${quiz.final&&quiz.final<3&&nota>=7?' Se as palavrinhas “já sei” também estiverem na meta, a próxima etapa abre!':''}</p>${celebrationCard()}<button onclick="quiz=null;tab='boletim';render()">Ver no boletim</button></div>`}
+ if(quiz.i>=quiz.qs.length){const nota=quiz.score/quiz.qs.length*10;return `${langPick()}<div class="card center"><div class="big">🎓</div><h2>Nota ${nota.toFixed(1).replace('.',',')} de 10</h2><p class="mu">${quiz.final?`Provinha final da Etapa ${quiz.final} de ${LANGS[quiz.lang].name}. `:''}${nota>=7?'Passou — prova encerrada, muito bem, Fānghuá! 🌸':(quiz.info.tentativas?'Não passou na recuperação: esta prova encerra'+(quiz.tipo==='final'?', você repete o ano letivo sem perder progresso e tenta de novo depois de 7 dias de estudo':'')+'. Sem cobrança.':'Não passou desta vez: você tem a recuperação, só mais uma vez.')}${quiz.final&&quiz.final<3&&nota>=7?' Se as palavrinhas “já sei” também estiverem na meta, a próxima etapa abre!':''}</p>${celebrationCard()}<button onclick="quiz=null;tab='boletim';render()">Ver no boletim</button></div>`}
  return `${langPick()}<div class="card"><h2>📝 ${quiz.final?'Provinha final da Etapa '+quiz.final:'Provinha'} · ${quiz.i+1} de ${quiz.qs.length}</h2><p class="mu">O que significa?</p>
  <div class="flash" style="min-height:130px"><div class="pron" style="font-size:32px">${esc(q.w[1])}</div><div class="phrase">${esc(q.w[0])}</div><button class="s" onclick="speak('${esc(q.w[0]).replace(/'/g,"\\'")}')">🔊 Ouvir</button></div>
  ${q.opts.map(o=>`<button class="opt ${q.picked?(o===q.w?'right':o===q.picked?'wrong':''):''}" ${q.picked?'disabled':''} onclick="pickOpt('${esc(o[0]).replace(/'/g,"\\'")}')">${esc(o[2])}</button>`).join('')}
  ${q.picked?`<button style="margin-top:10px" onclick="nextQ()">Próxima →</button>`:''}</div>`}
 function pickOpt(word){const q=quiz.qs[quiz.i];q.picked=q.opts.find(o=>o[0]===word);if(q.picked===q.w)quiz.score++;render()}
-function nextQ(){quiz.i++;if(quiz.i>=quiz.qs.length){S.quiz.push({lang:quiz.lang,nota:quiz.score/quiz.qs.length*10,data:new Date().toLocaleDateString('pt-BR'),final:!!quiz.final,stage:quiz.final});touchDay();save();checkUnlocks()}render()}
+function nextQ(){quiz.i++;if(quiz.i>=quiz.qs.length){const nota=quiz.score/quiz.qs.length*10;const tent=(quiz.info.tentativas||0)+1;S.quiz.push({lang:quiz.lang,nota,data:new Date().toLocaleDateString('pt-BR'),final:!!quiz.final,stage:quiz.final,tipo:quiz.tipo,chave:quiz.info.chave,tentativa:tent,ciclo:quiz.info.ciclo||1,resultado:nota>=7?'aprovada':(tent>=2?'encerrada':'recuperacao')});if(quiz.tipo==='final'&&nota<7&&tent>=2){const d=new Date();d.setDate(d.getDate()+7);S.examCycles[quiz.lang+quiz.final]={ciclo:(quiz.info.ciclo||1)+1,desde:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}}touchDay();save();checkUnlocks()}render()}
 function vDicas(){const tips=[...L().tips,...S.myTips.filter(t=>t.lang===S.lang)];
  return `${langPick()}<div class="card"><h2>💡 Dicas guardadas · ${L().name}</h2><p class="mu">Índice</p>${tips.map((t,i)=>`<div><a href="#" onclick="document.getElementById('tip${i}').scrollIntoView({behavior:'smooth'});return false">${i+1}. ${esc(t.t)}</a></div>`).join('')}</div>
  ${tips.map((t,i)=>`<div class="card" id="tip${i}"><h2>${esc(t.t)}</h2><p>${esc(t.body)}</p>${t.say?`<div class="row"><button class="${L().color}" onclick="speak('${esc(t.say).replace(/'/g,"\\'")}')">🔊 Ouvir e repetir</button><button class="s" onclick="speak('${esc(t.say).replace(/'/g,"\\'")}',true)">Devagar</button></div><p class="mu">O áudio fala, nesta ordem: ${esc(t.tr||t.say)}</p>`:''}</div>`).join('')}
  <div class="card"><h2>✏️ Guardar uma dica minha</h2><input id="tipTitle" placeholder="Título da dica"><textarea id="tipBody" rows="3" placeholder="Escreve do seu jeito…"></textarea><button onclick="addTip()">Guardar dica</button></div>`}
 function addTip(){const t=$('#tipTitle').value.trim(),b=$('#tipBody').value.trim();if(!t||!b)return;S.myTips.push({lang:S.lang,t,body:b});save();render()}
+
+/* ===== 🎯 Estudos: plano dia a dia vivo (espelhado do Meu Chinês 4.0) =====
+   Prontinho esperando: não antecipa aula nenhuma. Só começa quando
+   ela tocar em "Começar hoje", depois de ficar boa no mandarim. */
+const LAP_FILA={
+en:[['thank-you','Thank you','thénk iú','obrigada — th soprado, língua nos dentes'],['three','three','thrí','três — th soprado'],['hello','Hello','relôu','olá — soprinho do h'],['busy','I am busy','ái ém bízi','estou ocupada'],['mother','mother','mâder','mãe — th macio vibrando'],['water','water','uóter','água — t virando r rapidinho'],['nurse','I am a nurse','ái ém a nârs','eu sou enfermeira'],['delicious','delicious','delíshas','delicioso']],
+ko:[['gamsa','감사합니다','gamsahamnida','obrigada'],['annyeong','안녕하세요','annyeonghaseyo','olá educado'],['bappa','바빠요','bappayo','ocupada'],['masit','맛있어요','masisseoyo','delicioso'],['ganhosa','간호사','ganhosa','enfermeira'],['byeongwon','병원','byeongwon','hospital'],['sarang','사랑해요','saranghaeyo','eu te amo'],['eolma','얼마예요','eolma-yeyo','quanto custa']]};
+const REGRINHAS={
+en:[['O TH soprado','Língua entre os dentes e sopra: thank you, three.','Thank you. Three.'],['O TH macio','Vibra, sem soprar: mother, brother.','Mother. Brother.'],['O H soprinho','Suspiro antes da vogal: hello, hospital, happy.','Hello. Hospital. Happy.'],['Gh mudo','Night, eight: o gh só enfeita, não fala.','Good night. Eight.'],['Frase pronta primeiro','I am a nurse, I need to rest — gramática aparece dentro da frase que você já fala.','I am a nurse. I need to rest.'],['Primas do português','Hospital, delicious, family, patient: reconheceu a prima, só ajusta o som.','Hospital. Delicious. Family.']],
+ko:[['Hangul em bloquinhos','Consoante + vogal = um bloquinho, um som só: 물 mul, 집 jip.','물. 집. 밥.'],['Final -요 educado','Terminar em -yo deixa tudo educado: 가요, 쉬어요.','가요. 쉬어요.'],['Empréstimos do chinês','학교 hakgyo = xuéxiào, 가족 gajok = jiāzú: usa o chinês que você já sabe.','학교. 가족. 병원.'],['Sem tom, com ritmo','Coreano não tem tom igual mandarim: a melodia é da frase inteira.','안녕하세요. 감사합니다.'],['Frases de dorama','사랑해요, 보고 싶어요, 괜찮아요: você já ouviu mil vezes, agora fala junto.','사랑해요. 괜찮아요.'],['Educado sem complicar','감사합니다 pra agradecer, 죄송합니다 pra desculpar: duas frases e você se vira.','감사합니다. 죄송합니다.']]};
+const MARCOS_IDIOMAS=[['comecou','🌱 Comecei (quando eu quiser, depois do mandarim)'],['etapa1','Etapa 1 aberta e andando'],['etapa2','Etapa 2 destrancada'],['etapa3','Etapa 3 destrancada'],['loja','Conversa de loja inteirinha, sem travar']];
+function isoDe(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dataDeISO(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
+function fmtDia(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')}
+function planTasks(lang,idx){
+ const start=dataDeISO(S.planStart[lang]);const date=new Date(start);date.setDate(start.getDate()+idx);
+ const langObj=LANGS[lang];const tasks=[];const base=lang+'-d'+idx+'-';
+ if(S.planTravas.includes(lang+':'+(idx-1)))tasks.push({id:base+'extra',txt:'🔁 Revisão extra do que travou ontem — só o que escapar, sem cobrança.'});
+ if(date.getDay()===0){
+  tasks.push({id:base+'rev',txt:'🌸 Domingo só revisão leve: Revisão espaçada (no máximo 10 palavrinhas).'});
+  tasks.push({id:base+'prova',txt:'📝 Provinha da semana, se tiver vontade — prova igual escola, sem cobrança.'});
+  tasks.push({id:base+'ouvir',txt:'🎧 Ouvir o kit de frases 1 vez, só ouvindo também conta.',say:langObj.kit[0][0]});
+  return{date,tasks};
+ }
+ let study=0;for(let i=0;i<=idx;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(d.getDay()!==0)study++}
+ const lessonIdx=study<=8?study-1:(study-1)%8;const les=langObj.lessons[lessonIdx];
+ const locked=!isOpen(lang,lessonStage(lessonIdx));
+ if(study<=8&&!locked)tasks.push({id:base+'licao',txt:'📚 Lição nova: <b>'+esc(les.t)+'</b> — ouvir 2x e repetir lendo a pronúncia em destaque.',say:les.items[0][0]});
+ else if(locked)tasks.push({id:base+'licao',txt:'🔒 A <b>'+esc(les.t)+'</b> ainda está travada: hoje é marcar “já sei” nas palavrinhas da etapa aberta e, se a meta estiver perto, a provinha final.'});
+ else tasks.push({id:base+'licao',txt:'🔁 Rever a <b>'+esc(les.t)+'</b> — só o que escapar, o que já saiu não se retreina.',say:les.items[0][0]});
+ const cats=[...new Set(langObj.dict.map(w=>w[4]))];const cat=cats[(study-1)%cats.length];
+ const words=langObj.dict.filter(w=>w[4]===cat&&isOpen(lang,wordStage(w))).slice(0,5);
+ if(words.length)tasks.push({id:base+'palavras',txt:'✍️ Treininho de '+words.length+' palavrinhas de <b>'+esc(cat)+'</b>: '+words.map(w=>esc(w[1])).join(' · ')+' — falar cada uma 3x.',say:words[0][0]});
+ const kit=langObj.kit[(study-1)%langObj.kit.length];
+ tasks.push({id:base+'gravar',txt:'🎙️ Gravar a frase: <b>'+esc(kit[1])+'</b> ('+esc(kit[2])+').',say:kit[0]});
+ tasks.push({id:base+'lap',txt:'🌙 Lapidação rodada '+(idx%2===0?'A':'B')+' aqui embaixo — no máximo 2 itens, curtinha.'});
+ return{date,tasks}}
+function planDayDone(lang,idx){return planTasks(lang,idx).tasks.every(t=>S.planChecks.includes(t.id))}
+function planFocus(lang){
+ const start=dataDeISO(S.planStart[lang]);const today=startOfDay(new Date());
+ const idxHoje=Math.floor((today-startOfDay(start))/864e5);
+ for(let i=0;i<Math.min(idxHoje,42);i++)if(!planDayDone(lang,i))return i;
+ return Math.min(Math.max(idxHoje,0),41)}
+function togglePlanCheck(id){const i=S.planChecks.indexOf(id);if(i>=0)S.planChecks.splice(i,1);else S.planChecks.push(id);touchDay();save();render()}
+function comecarPlano(){S.planStart[S.lang]=hojeISO();if(!S.planChecks.includes('marco-'+S.lang+'-comecou'))S.planChecks.push('marco-'+S.lang+'-comecou');save();render()}
+function traveiHoje(idx){const k=S.lang+':'+idx;if(!S.planTravas.includes(k))S.planTravas.push(k);save();render()}
+function lapItem(lang,id){return S.planItems[lang+id]||{saiu:0,volta:'',aposentado:false}}
+function lapResponder(id,ok){const k=S.lang+id;const it=lapItem(S.lang,id);
+ if(ok){it.saiu=(it.saiu||0)+1;it.volta='';if(it.saiu>=2)it.aposentado=true}
+ else{it.saiu=0;const d=new Date();d.setDate(d.getDate()+2);it.volta=isoDe(d)}
+ S.planItems[k]=it;touchDay();save();render()}
+function lapidacaoHTML(){
+ const fila=LAP_FILA[S.lang];const ativos=fila.filter(f=>!lapItem(S.lang,f[0]).aposentado);
+ const aposentados=fila.filter(f=>lapItem(S.lang,f[0]).aposentado);
+ const hoje=hojeISO();const mostrar=ativos.slice(0,2);
+ return `<h2>🌙 Lapidação adaptativa · ${L().name}</h2>
+ <p class="mu">Só o que escapa, no máximo 2 por vez. Saiu 2 vezes seguidas, aposenta 🎉 e entra o próximo da fila. Ainda escapa, volta em 2 dias, espaçado.</p>
+ ${mostrar.map(f=>{const it=lapItem(S.lang,f[0]);const pausado=it.volta&&hoje<it.volta;
+  return `<div class="word"><span class="pron">${esc(f[2])}</span> <span class="phrase">${esc(f[1])}</span><div class="mu">${esc(f[3])}${it.saiu?' · saiu 1x, mais uma e aposenta':''}</div>
+  <div class="row" style="margin-top:6px"><button class="s" onclick="speak('${esc(f[1]).replace(/'/g,"\\'")}')">🔊 Ouvir</button>
+  ${pausado?`<span class="chip">volta em ${it.volta.split('-').reverse().slice(0,2).join('/')}</span>`:`<button onclick="lapResponder('${f[0]}',true)">✅ Saiu</button><button class="ghost" onclick="lapResponder('${f[0]}',false)">🌱 Ainda escapa</button>`}</div></div>`}).join('')||'<p class="mu">Fila aposentada inteirinha. 🎉</p>'}
+ ${aposentados.length?`<p class="mu">🎉 Aposentados: ${aposentados.map(f=>esc(f[2])).join(' · ')}</p>`:''}`}
+function guiaHojeHTML(){
+ const lang=S.lang;
+ if(!S.planStart[lang])return `<div class="card"><h2>📌 Guia do dia · ${L().name}</h2>
+ <p class="mu">Prontinho te esperando, Fānghuá — seu mandarim é o foco agora e nada aqui antecipa aula nenhuma. Quando ficar boa no chinês e quiser começar ${L().name.toLowerCase()}, toca no botão: o plano dia a dia nasce datado a partir desse dia, 42 dias com tarefa e quantidade certinhas, domingo só revisão leve.</p>
+ <div class="row"><button class="${L().color}" onclick="comecarPlano()">🌱 Começar hoje</button></div></div>`;
+ const idx=planFocus(lang);const dia=planTasks(lang,idx);
+ const hoje=startOfDay(new Date());const ehHoje=isoDe(dia.date)===isoDe(hoje);
+ const amanha=idx<41?planTasks(lang,idx+1):null;
+ return `<div class="card"><h2>📌 ${ehHoje?'Hoje':'Seu próximo dia'}, ${fmtDia(dia.date)} (${WEEKDAYS[dia.date.getDay()]}) — faça nesta ordem</h2>
+ ${!ehHoje&&dia.date<hoje?'<p class="mu">🌸 Seu plano anda no seu ritmo — as datas são guia, não cobrança. Dia falhado só empurra.</p>':''}
+ ${dia.tasks.map((t,i)=>`<div class="word"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" style="width:auto;margin-top:4px" ${S.planChecks.includes(t.id)?'checked':''} onchange="togglePlanCheck('${t.id}')"><span><b>${i+1}.</b> ${t.txt}</span></label>
+ ${t.say?`<div class="row" style="margin-top:6px"><button class="s" onclick="speak('${esc(t.say).replace(/'/g,"\\'")}')">🔊 Ouvir</button><button class="ghost" onclick="speak('${esc(t.say).replace(/'/g,"\\'")}',true)">Devagar</button></div>`:''}</div>`).join('')}
+ <div class="row"><button class="ghost" onclick="traveiHoje(${idx})">😖 Travei nisso hoje</button></div>
+ ${amanha?`<p class="mu">🌅 Amanhã, ${fmtDia(amanha.date)}: ${amanha.tasks[0].txt.replace(/<[^>]+>/g,'')}</p>`:'<p class="mu">🌅 Depois dos 42 dias: manutenção leve, revisão espaçada e provinhas — a gente monta as semanas seguintes juntas.</p>'}
+ </div>`}
+function vEstudos(){
+ const lang=S.lang;const marcados=MARCOS_IDIOMAS.filter(m=>S.planChecks.includes('marco-'+lang+'-'+m[0])).length;
+ let dias='';
+ if(S.planStart[lang]){dias='<div class="card"><details><summary><b>📅 Ver os 42 dias</b></summary>'+Array.from({length:42},(_,i)=>{const d=planTasks(lang,i);
+  return `<div class="word"><b>${fmtDia(d.date)} (${WEEKDAYS[d.date.getDay()]})</b> ${planDayDone(lang,i)?'✅':''}<div class="mu">${d.tasks.map(t=>t.txt.replace(/<[^>]+>/g,'')).join('<br>')}</div></div>`}).join('')+'</details></div>'}
+ return `${langPick()}${guiaHojeHTML()}
+ <div class="card">${lapidacaoHTML()}</div>
+ ${dias}
+ <div class="card"><h2>🎯 Marcos de ${L().name}</h2><div class="bar" style="margin:8px 0"><i style="width:${marcados/MARCOS_IDIOMAS.length*100}%"></i></div>
+ <p class="mu">${marcados} de ${MARCOS_IDIOMAS.length} marcos — sem ranking, sem selinho, sem sequência cobrada.</p>
+ ${MARCOS_IDIOMAS.map(m=>`<div class="word"><label style="display:flex;gap:10px"><input type="checkbox" style="width:auto;margin-top:4px" ${S.planChecks.includes('marco-'+lang+'-'+m[0])?'checked':''} onchange="togglePlanCheck('marco-${lang}-${m[0]}')"><span>${esc(m[1])}</span></label></div>`).join('')}</div>
+ <div class="card"><h2>📏 Regrinhas de ${L().name}</h2>
+ ${REGRINHAS[lang].map(r=>`<div class="word"><b>${esc(r[0])}</b><div class="mu">${esc(r[1])}</div><div class="row" style="margin-top:6px"><button class="s" onclick="speak('${esc(r[2]).replace(/'/g,"\\'")}')">🔊 Ouvir e repetir</button><button class="ghost" onclick="speak('${esc(r[2]).replace(/'/g,"\\'")}',true)">Devagar</button></div></div>`).join('')}</div>
+ <div class="card"><h2>🌸 Como seu plano se adapta</h2>
+ <p class="mu">Marcou o dia, o foco avança. Falhou um dia, empurra sem cobrança. Item da lapidação que saiu 2 vezes seguidas aposenta e entra o próximo; o que ainda escapa volta em 2 dias. Travou, o dia seguinte ganha revisão extra. O que já dominou não se retreina — só volta na revisão espaçada de 1, 3, 7 e 30 dias. Tudo salvo no aparelho e sincronizando por união quando houver internet.</p></div>`}
+
 function vBoletim(){const rows=['en','ko'].map(l=>{const done=L2(l).lessons.filter((_,i)=>S.done[l+i]).length;const known=L2(l).dict.filter(w=>S.known[l+w[0]]).length;const qs=S.quiz.filter(q=>q.lang===l);const best=qs.length?Math.max(...qs.map(q=>q.nota)):null;
  return `<tr><td>${L2(l).flag} ${L2(l).name}</td><td>${done}/${L2(l).lessons.length} lições</td><td>${known} já sei</td><td>${best===null?'—':best.toFixed(1).replace('.',',')}</td></tr>`}).join('');
  const stageRows=['en','ko'].map(l=>`<h3>${L2(l).flag} ${L2(l).name}</h3><table><tr><th>Etapa</th><th>“Já sei”</th><th>Final</th><th>Abriu</th></tr>${STAGES.map(st=>{const best=finalBest(l,st.n);const tot=stageWords(l,st.n).length;const k=stageKnown(l,st.n);
   return `<tr><td>${isOpen(l,st.n)?'🌱':'🔒'} ${esc(st.t)}</td><td>${k}/${tot} (${tot?Math.round(k/tot*100):0}%)</td><td>${best===null?'—':best.toFixed(1).replace('.',',')}</td><td>${st.n===1?'desde o começo':(S.opened[l+st.n]||'—')}</td></tr>`}).join('')}</table>`).join('');
- return `${langPick()}<div class="card"><h2>🎓 Meu boletim</h2><p class="mu">Como ano letivo: nota é incentivo, nunca cobrança. Vale a melhor provinha. A etapa seguinte abre com 80% das palavrinhas “já sei” + provinha final com 7,0 ou mais.</p>
+ return `${langPick()}<div class="card"><h2>🎓 Meu boletim</h2><p class="mu">Como ano letivo: nota 7,0 pra passar; passou encerra, não passou só uma recuperação, e na final repete o ano sem perder progresso. A etapa seguinte abre com 80% das palavrinhas “já sei” + provinha final com 7,0 ou mais.</p>
  <table><tr><th>Idioma</th><th>Lições</th><th>Palavras</th><th>Melhor nota</th></tr>${rows}</table>
  ${stageRows}
  <p class="mu">🌸 Sequência atual: ${streak()} dia(s)</p></div>
  <div class="card"><h2>📅 Próximas provas</h2>${['en','ko'].map(l=>`<div class="word"><b>${L2(l).flag} ${L2(l).name}</b><div class="mu">📝 Provinha semanal: ${fmtExamDate(nextWeekly(l))} (${daysUntil(nextWeekly(l))===0?'hoje':'em '+daysUntil(nextWeekly(l))+' dia(s)'})</div><div class="mu">🎓 Prova maior do mês: ${fmtExamDate(nextMonthly(l))} (${daysUntil(nextMonthly(l))===0?'hoje':'em '+daysUntil(nextMonthly(l))+' dia(s)'})</div></div>`).join('')}<p class="mu">Datas tipo escola, pra se preparar estudando um pouquinho mais — sem cobrança, e pular pode.</p></div>
  <div class="card"><h2>📝 Provinhas feitas</h2>${S.quiz.length?S.quiz.slice().reverse().map(q=>`<div class="word row" style="justify-content:space-between"><span>${L2(q.lang).flag} ${L2(q.lang).name}${q.final?' · final da Etapa '+q.stage:''} · ${esc(q.data)}</span><b>${q.nota.toFixed(1).replace('.',',')}</b></div>`).join(''):'<p class="mu">Nenhuma ainda — quando quiser, em ☰ Menu → 🔁 Revisão.</p>'}</div>`}
 function L2(l){return LANGS[l]}
-const TABS=[['inicio','🏠 Início'],['aulas','📚 Aulas'],['dict','📖 Dicionário'],['revisao','🔁 Revisão'],['dicas','💡 Dicas'],['boletim','🎓 Boletim']];
+const TABS=[['inicio','🏠 Início'],['aulas','📚 Aulas'],['estudos','🎯 Estudos'],['dict','📖 Dicionário'],['revisao','🔁 Revisão'],['dicas','💡 Dicas'],['boletim','🎓 Boletim']];
 function openMenu(){document.body.classList.add('menu-open');const d=$('#menuLateral');d.removeAttribute('inert');d.setAttribute('aria-hidden','false');$('#btnMenu').setAttribute('aria-expanded','true');$('#btnFecharMenu').focus()}
 function closeMenu(){if(!document.body.classList.contains('menu-open'))return;document.body.classList.remove('menu-open');const d=$('#menuLateral');d.setAttribute('inert','');d.setAttribute('aria-hidden','true');$('#btnMenu').setAttribute('aria-expanded','false');$('#btnMenu').focus()}
 function goTab(t){tab=t;quiz=null;closeMenu();render();window.scrollTo(0,0)}
@@ -296,7 +459,7 @@ document.addEventListener('keydown',e=>{if(!document.body.classList.contains('me
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 function render(){checkUnlocks();$('#drawerItems').innerHTML=TABS.map(t=>`<button type="button" class="drawer-item ${tab===t[0]?'on':''}" ${tab===t[0]?'aria-current="page"':''} onclick="goTab('${t[0]}')">${t[1]}</button>`).join('');
- $('#app').innerHTML=quiz?vQuiz():tab==='inicio'?vInicio():tab==='aulas'?vAulas():tab==='dict'?vDict():tab==='revisao'?vRevisao():tab==='dicas'?vDicas():vBoletim();
+ $('#app').innerHTML=quiz?vQuiz():tab==='inicio'?vInicio():tab==='aulas'?vAulas():tab==='estudos'?vEstudos():tab==='dict'?vDict():tab==='revisao'?vRevisao():tab==='dicas'?vDicas():vBoletim();
  if(tab==='inicio'&&window.fbRender)window.fbRender()}
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
@@ -306,13 +469,13 @@ async function installApp(){const m=$('#installMsg');
  if(m)m.textContent='Neste navegador o botão direto não apareceu. Abre o link no Chrome do celular, toca nos três pontinhos ⋮ e escolhe “Adicionar à tela inicial”.'}
 render();
 function atualizarAvisoOffline(){var e=document.getElementById('avisoOffline');if(e)e.style.display=navigator.onLine?'none':'block'}
-window.addEventListener('online',function(){atualizarAvisoOffline();if(window.fbSave)window.fbSave(S)});
+window.addEventListener('online',function(){atualizarAvisoOffline();if(window.fbSync)window.fbSync();else if(window.fbSave)window.fbSave(S)});
 window.addEventListener('offline',atualizarAvisoOffline);
 atualizarAvisoOffline();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script>
-window.applyCloudState=function(cloud){S=Object.assign(S,cloud);localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));render()};
+window.applyCloudState=function(cloud){S=garantirCampos(window.unirEstados(S,cloud));localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));render();return S};
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -321,7 +484,14 @@ import {getFirestore,doc,getDoc,setDoc} from 'https://www.gstatic.com/firebasejs
 const firebaseConfig={apiKey:"AIzaSyC1LC72HxyFa3RTHy1D8IzL_hfCCd7a6us",authDomain:"meu-projeto-de-saude.firebaseapp.com",projectId:"meu-projeto-de-saude",storageBucket:"meu-projeto-de-saude.firebasestorage.app",messagingSenderId:"638848839267",appId:"1:638848839267:web:3eb054f47b772bffa55256"};
 const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
 let uid=null,saveTimer=null,userEmail=null;
-window.fbSave=function(state){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(function(){setDoc(doc(db,'users',uid,'idiomas','data'),{state:JSON.stringify(state),t:Date.now()}).catch(function(){})},800)};
+let syncing=false;
+async function syncNow(){if(!uid||syncing)return;syncing=true;
+ try{var snap=await getDoc(doc(db,'users',uid,'idiomas','data'));
+  var merged=snap.exists()&&snap.data().state?window.applyCloudState(JSON.parse(snap.data().state)):JSON.parse(localStorage.getItem('meus-idiomas-v1')||'{}');
+  await setDoc(doc(db,'users',uid,'idiomas','data'),{state:JSON.stringify(merged),t:Date.now()});
+ }catch(e){}syncing=false}
+window.fbSync=syncNow;
+window.fbSave=function(state){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(syncNow,800)};
 window.fbIn=async function(){var e=document.getElementById('fbEmail').value.trim(),p=document.getElementById('fbPass').value;var m=document.getElementById('fbMsg');try{await signInWithEmailAndPassword(auth,e,p)}catch(err){m.textContent='E-mail ou senha incorretos.'}};
 window.fbReset=async function(){var e=document.getElementById('fbEmail').value.trim();var m=document.getElementById('fbMsg');if(!e){m.textContent='Escreva seu e-mail primeiro.';return}try{await sendPasswordResetEmail(auth,e);m.textContent='Enviamos um link para redefinir a senha.'}catch(err){m.textContent='Não foi possível enviar agora.'}};
 window.fbOut=function(){signOut(auth)};
@@ -330,7 +500,7 @@ window.fbRender=function(){var box=document.getElementById('fbBox');if(!box)retu
  else{box.innerHTML='<input id="fbEmail" type="email" placeholder="Seu e-mail"><input id="fbPass" type="password" placeholder="Sua senha"><div class="row"><button onclick="fbIn()">Entrar</button><button class="ghost" onclick="fbReset()">Esqueci a senha</button></div><p class="mu" id="fbMsg"></p>'}};
 onAuthStateChanged(auth,async function(user){
  uid=user?user.uid:null;userEmail=user?user.email:null;window.fbRender();
- if(user){try{var snap=await getDoc(doc(db,'users',uid,'idiomas','data'));if(snap.exists()&&snap.data().state){window.applyCloudState(JSON.parse(snap.data().state))}}catch(e){}}
+ if(user){syncNow()}
 });
 </script>
 </body>
