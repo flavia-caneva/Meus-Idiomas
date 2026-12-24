@@ -4,85 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="2.1">
-<meta name="theme-color" content="#17334c">
+<meta name="app-version" content="2.2">
+<meta name="theme-color" content="#f8faf9">
 <meta name="description" content="Meus Idiomas — cursos de inglês, coreano, espanhol e japonês">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--blue:#1d4ed8;--blue2:#1e40af;--gold:#d97706;--bg:#eff6ff;--card:#fff;--ink:#1c1917;--mu:#78716c;--line:#bfdbfe;--en:#1d4ed8;--ko:#be123c}
+:root{--blue:#23645f;--blue2:#204b49;--gold:#d97706;--bg:#f4f7f6;--card:#fff;--ink:#1c1917;--mu:#78716c;--line:#dce5e2;--en:#23645f;--ko:#be123c}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-body.menu-open{overflow:hidden}
-header{background:linear-gradient(135deg,var(--blue),#1e3a8a);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;gap:12px;align-items:center}
+header{background:linear-gradient(135deg,var(--blue),#193f45);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;gap:12px;align-items:center}
 header h1{margin:0;font-size:24px}header p{margin:3px 0 0;opacity:.92;font-size:13.5px}
-#btnMenu{flex:0 0 auto;width:54px;min-height:54px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:14px;color:#fff}
-#btnMenu .ico{font-size:24px;line-height:1;font-weight:400}
-#btnMenu .rot{font-size:11px;font-weight:700;line-height:1}
-#btnMenu:focus-visible,#btnFecharMenu:focus-visible,.drawer-item:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{max-width:640px;margin:0 auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .card h2{margin:0 0 8px;font-size:19px}.mu{color:var(--mu);font-size:14px}
 button{font:inherit;border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
-button.s{background:#dbeafe;color:var(--blue2)}button.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
+button.s{background:#e9f2ef;color:var(--blue2)}button.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
 button.en{background:var(--en)}button.ko{background:var(--ko)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pron{font-size:23px;font-weight:800;color:var(--blue2)}
 .phrase{font-size:20px;font-weight:700}
-.word{border-top:1px solid #dbeafe;padding:12px 0}.word:first-of-type{border-top:0}
+.word{border-top:1px solid #e9f2ef;padding:12px 0}.word:first-of-type{border-top:0}
 input,select,textarea{font:inherit;width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0}
-.scrim{position:fixed;inset:0;background:rgba(28,25,23,.48);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:40}
-body.menu-open .scrim{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(78vw,300px);background:#fff;z-index:50;box-shadow:4px 0 24px rgba(0,0,0,.22);transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
-body.menu-open .drawer{transform:translateX(0);visibility:visible;transition:transform .28s ease}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 12px;border-bottom:1px solid #dbeafe;margin-bottom:10px}
-.drawer-head b{font-size:18px;color:var(--blue2)}
-#btnFecharMenu{flex:0 0 auto;width:48px;height:48px;padding:0;background:#eff6ff;color:var(--blue2);border:1px solid var(--line);border-radius:14px;font-size:20px;line-height:1}
-.drawer-item{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;background:none;color:var(--ink);font-size:17px;font-weight:600;padding:13px 14px;border-radius:14px;margin:2px 0}
-.drawer-item.on{background:#dbeafe;color:var(--blue2);font-weight:800;box-shadow:inset 4px 0 0 var(--blue)}
-@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
-.chip{display:inline-block;background:#dbeafe;color:var(--blue2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px}
+.chip{display:inline-block;background:#e9f2ef;color:var(--blue2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px}
 .langpick{display:flex;gap:8px;margin-bottom:12px}
 .langpick button{flex:1;padding:14px 6px;font-size:16px;background:#fff;color:var(--mu);border:2px solid var(--line)}
-.langpick button.on-en{background:#dbeafe;color:var(--en);border-color:var(--en)}
+.langpick button.on-en{background:#e9f2ef;color:var(--en);border-color:var(--en)}
 .langpick button.on-ko{background:#ffe4e6;color:var(--ko);border-color:var(--ko)}
 .langpick button.on-es{background:#fef3c7;color:#935b16;border-color:#935b16}.langpick button{min-width:0;font-size:14px}.es{background:#a16207;color:white}
 .bar{height:10px;background:#e7e5e4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
 .big{font-size:40px;text-align:center;margin:8px 0}.center{text-align:center}
 .flash{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px}
-.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#eff6ff;color:var(--ink);border:1px solid var(--line)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#f4f7f6;color:var(--ink);border:1px solid var(--line)}
 .opt.right{background:#dcfce7;border-color:#16a34a}.opt.wrong{background:#fee2e2;border-color:#dc2626}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid #eff6ff;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid #f4f7f6;text-align:left}
 .hangul{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
 .hangul div{background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:8px 2px}
 .hangul b{font-size:22px;display:block}.hangul span{font-size:12px;color:var(--mu)}
 a{color:var(--blue);font-weight:700}
 /* Mobile-first course design: restrained blue, white and navy, with language accents */
-:root{--blue:#254f78;--blue2:#183752;--gold:#b77928;--bg:#f4f6f8;--card:#fff;--ink:#192b3c;--mu:#576a79;--line:#d9e3eb;--en:#254f78;--ko:#a83b56}
+:root{--blue:#23645f;--blue2:#153b3f;--gold:#ad7135;--bg:#f4f7f6;--card:#fff;--ink:#203639;--mu:#546966;--line:#dce5e2;--en:#23645f;--ko:#a83b56}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom));font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-header{position:sticky;top:0;z-index:20;background:#17334c;box-shadow:0 1px 8px #162f4920;padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
-header h1{font-size:20px;font-weight:750;letter-spacing:-.3px}header p{font-size:12px;color:#dae6ef;margin:0}
-#btnMenu{width:44px;height:44px;min-height:44px;border-radius:11px}#btnMenu .rot{font-size:9px}
+header{position:sticky;top:0;z-index:20;background:#193f45;box-shadow:0 1px 8px #162f4920;padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
+header h1{font-size:20px;font-weight:750;letter-spacing:-.3px}header p{font-size:12px;color:#e8f1ee;margin:0}
 main{max-width:780px;padding:16px 14px}.card{padding:18px;border-radius:17px;box-shadow:0 3px 14px #243e5010;margin-bottom:14px}.card h2{font-size:20px;line-height:1.3;letter-spacing:-.35px}h3{font-size:16px;margin:15px 0 7px}p{margin:8px 0 12px}
-button{min-height:43px;border-radius:10px;padding:9px 13px;font-size:14px;font-weight:650;transition:background .15s}button.primary{background:#254f78;color:white;border:1px solid #254f78}button.s{background:#e7eff6;color:#244a6a}button.ghost{border:1px solid var(--line);color:#254f78;background:white}button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c18f43;outline-offset:2px}
+button{min-height:43px;border-radius:10px;padding:9px 13px;font-size:14px;font-weight:650;transition:background .15s}button.primary{background:#23645f;color:white;border:1px solid #23645f}button.s{background:#e9f2ef;color:#204b49}button.ghost{border:1px solid var(--line);color:#23645f;background:white}button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ad7135;outline-offset:2px}
 input,textarea,select{color:var(--ink);background:white;min-height:43px}input[type=checkbox]{min-height:auto;width:18px;height:18px;accent-color:var(--blue)}label{font-size:14px;font-weight:650}button.ja{background:#9a3851;color:#fff}
-.langpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px}.langpick button{background:#fff;color:#536777;font-size:12px;padding:11px 3px;min-height:48px;border:1px solid var(--line);white-space:nowrap}.langpick button.on-en,.langpick button.on-ko,.langpick button.on-es,.langpick button.on-ja{background:#e8f0f6;color:#183752;border:2px solid #477095;box-shadow:0 2px 5px #254f7816}.langpick button.on-ja{border-color:#9a3851;background:#fcecf0}.langpick button.on-ko{border-color:#a83b56;background:#fcecf0}.langpick button.on-es{border-color:#a16207;background:#fff1db}
-.drawer{width:min(84vw,320px);padding-top:calc(18px + env(safe-area-inset-top));overflow:auto}.drawer-item{font-size:15px;min-height:48px}.drawer-item span{font-size:23px;font-weight:400;width:25px;text-align:center}.drawer-item.on{background:#e7eff6;box-shadow:none}.drawer-head b{font-size:19px}
+.langpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px}.langpick button{background:#fff;color:#546966;font-size:12px;padding:11px 3px;min-height:48px;border:1px solid var(--line);white-space:nowrap}.langpick button.on-en,.langpick button.on-ko,.langpick button.on-es,.langpick button.on-ja{background:#e9f2ef;color:#153b3f;border:2px solid #39766d;box-shadow:0 2px 5px #254f7816}.langpick button.on-ja{border-color:#9a3851;background:#fcecf0}.langpick button.on-ko{border-color:#a83b56;background:#fcecf0}.langpick button.on-es{border-color:#a16207;background:#fff1db}
 #bottomNav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-evenly;z-index:19;border-top:1px solid var(--line);background:#fff;padding:5px max(4px,env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-right));box-shadow:0 -3px 14px #20344a10}
-#bottomNav button{background:transparent;color:#677b8b;font-size:11px;font-weight:650;padding:4px 3px;min-height:52px;flex:1;max-width:144px;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:10px}#bottomNav button span{font-size:24px;line-height:1.2}#bottomNav button.active{color:#254f78;background:#e7eff6}
+#bottomNav button{background:transparent;color:#677b8b;font-size:11px;font-weight:650;padding:4px 3px;min-height:52px;flex:1;max-width:144px;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:10px}#bottomNav button span{font-size:24px;line-height:1.2}#bottomNav button.active{color:#23645f;background:#e9f2ef}
 .page-heading{margin:8px 0 18px}.page-heading h2{font-size:25px;letter-spacing:-.7px;margin:0}.page-heading p{color:var(--mu);font-size:14px;margin:4px 0 0}
-.hero{background:linear-gradient(145deg,#fff,#edf3f8);border-color:#d5e2ec}.hero h2{font-size:27px;margin-top:5px}.eyebrow{text-transform:none;font-size:13px;letter-spacing:.2px;font-weight:750;color:#476b8c}.course-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.course-stats div{padding:10px 12px;border:1px solid #d6e3ed;border-radius:11px;background:#fff}.course-stats strong{display:block;font-size:23px;color:var(--blue2);line-height:1.15}.course-stats span{font-size:12px;color:var(--mu)}.focus{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;gap:7px}.focus small{font-size:12px;color:var(--mu)}.focus b{font-size:17px}.focus button{justify-self:start}.bar{height:8px;background:#e2e9ef}.bar i{background:#47779f}.row.split{justify-content:space-between;align-items:center}.top-gap{margin-top:12px}
-.fold{padding:0;overflow:hidden}.fold summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px}.fold summary::-webkit-details-marker,.inner-fold summary::-webkit-details-marker{display:none}.fold>summary:before,.inner-fold>summary:before{content:'›';display:inline-block;color:#52758f;font-size:24px;line-height:1;font-weight:500;transform:rotate(0);margin-right:8px}.fold[open]>summary:before,.inner-fold[open]>summary:before{transform:rotate(90deg)}.fold>summary .count{margin-left:auto;font-size:12px;color:var(--mu);font-weight:550}.fold-body{padding:0 18px 14px}.inner-fold{border-top:1px solid var(--line);padding:11px 0}.inner-fold>summary{cursor:pointer;font-weight:680;list-style:none}.inner-fold>summary:before{font-size:18px}.lesson-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:13px 0;border-top:1px solid #e7edf2}.lesson-row b{font-size:14px}.lesson-row small,.task-row small{display:block;color:var(--mu);font-size:12px;margin-top:3px}.lesson-row .row{flex-wrap:nowrap;gap:5px;flex-shrink:0}.lesson-row button{padding:7px 9px}.stage-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.stage-tabs button{flex:1 1 auto;min-height:42px;font-size:13px}.task-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #e7edf2}.task-row:last-child{border:0;padding-bottom:0}.task-row label{display:flex;align-items:center;gap:10px;flex:1}.formula{background:#edf3f8;border-left:3px solid #47779f;border-radius:7px;padding:12px;font-weight:650;margin:12px 0}.translation{font-size:15px;margin:5px 0}.pron.reading{font-size:14px;font-weight:550;color:#55758d}.phrase-card .phrase{font-size:21px;line-height:1.45;overflow-wrap:anywhere}.phrase-card .audio-buttons{margin-top:8px}.audio-buttons button{font-size:12px;min-height:36px}.link-list{padding:3px 16px}.library-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:transparent;color:var(--ink);padding:14px 0;border-bottom:1px solid #e5ebf0;border-radius:0}.library-link:last-child{border-bottom:0}.library-link span:last-child{font-size:23px;color:#69879f}.library-link small{display:block;color:var(--mu);font-size:12px;font-weight:450;line-height:1.45;padding-top:2px}.library-link b{font-size:15px}.word{border-top-color:#e6edf2}.feedback{margin:12px 0;padding:13px;border-radius:10px}.feedback.ok{background:#e8f6ed;color:#245b3b}.feedback.retry{background:#fff3e0;color:#785122}.score{font-size:42px;font-weight:750;margin:12px 0;color:var(--blue2)}.paper-preview{display:grid;gap:8px;padding:12px;border-radius:8px;background:#f6f8fa;margin:12px 0}.paper-preview div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed #b9c6ce;padding:4px 0}.paper-preview span{font-size:12px;color:var(--mu)}.kana-table td,.kana-table th{text-align:center;padding:3px}.kana-key{display:flex;flex-direction:column;gap:0;align-items:center;width:100%;padding:4px}.kana-key b{font-size:23px;line-height:1.25}.kana-key small{font-size:12px}.chip{background:#e7eff6;color:#254f78}.opt{background:#f7f9fb}.opt.right{opacity:1}.opt.wrong{opacity:1}#printArea{display:none}.mu{color:#576a79}
+.hero{background:linear-gradient(145deg,#fff,#edf4f1);border-color:#dce5e2}.hero h2{font-size:27px;margin-top:5px}.eyebrow{text-transform:none;font-size:13px;letter-spacing:.2px;font-weight:750;color:#376762}.course-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.course-stats div{padding:10px 12px;border:1px solid #dce5e2;border-radius:11px;background:#fff}.course-stats strong{display:block;font-size:23px;color:var(--blue2);line-height:1.15}.course-stats span{font-size:12px;color:var(--mu)}.focus{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;gap:7px}.focus small{font-size:12px;color:var(--mu)}.focus b{font-size:17px}.focus button{justify-self:start}.bar{height:8px;background:#e0e9e6}.bar i{background:#39766d}.row.split{justify-content:space-between;align-items:center}.top-gap{margin-top:12px}
+.fold{padding:0;overflow:hidden}.fold summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px}.fold summary::-webkit-details-marker,.inner-fold summary::-webkit-details-marker{display:none}.fold>summary:before,.inner-fold>summary:before{content:'›';display:inline-block;color:#39766d;font-size:24px;line-height:1;font-weight:500;transform:rotate(0);margin-right:8px}.fold[open]>summary:before,.inner-fold[open]>summary:before{transform:rotate(90deg)}.fold>summary .count{margin-left:auto;font-size:12px;color:var(--mu);font-weight:550}.fold-body{padding:0 18px 14px}.inner-fold{border-top:1px solid var(--line);padding:11px 0}.inner-fold>summary{cursor:pointer;font-weight:680;list-style:none}.inner-fold>summary:before{font-size:18px}.lesson-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:13px 0;border-top:1px solid #e3ebe8}.lesson-row b{font-size:14px}.lesson-row small,.task-row small{display:block;color:var(--mu);font-size:12px;margin-top:3px}.lesson-row .row{flex-wrap:nowrap;gap:5px;flex-shrink:0}.lesson-row button{padding:7px 9px}.stage-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.stage-tabs button{flex:1 1 auto;min-height:42px;font-size:13px}.task-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #e3ebe8}.task-row:last-child{border:0;padding-bottom:0}.task-row label{display:flex;align-items:center;gap:10px;flex:1}.formula{background:#edf4f1;border-left:3px solid #39766d;border-radius:7px;padding:12px;font-weight:650;margin:12px 0}.translation{font-size:15px;margin:5px 0}.pron.reading{font-size:14px;font-weight:550;color:#496b65}.phrase-card .phrase{font-size:21px;line-height:1.45;overflow-wrap:anywhere}.phrase-card .audio-buttons{margin-top:8px}.audio-buttons button{font-size:12px;min-height:36px}.link-list{padding:3px 16px}.library-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:transparent;color:var(--ink);padding:14px 0;border-bottom:1px solid #e3ebe8;border-radius:0}.library-link:last-child{border-bottom:0}.library-link span:last-child{font-size:23px;color:#53746e}.library-link small{display:block;color:var(--mu);font-size:12px;font-weight:450;line-height:1.45;padding-top:2px}.library-link b{font-size:15px}.word{border-top-color:#e3ebe8}.feedback{margin:12px 0;padding:13px;border-radius:10px}.feedback.ok{background:#e8f6ed;color:#245b3b}.feedback.retry{background:#fff3e0;color:#785122}.score{font-size:42px;font-weight:750;margin:12px 0;color:var(--blue2)}.paper-preview{display:grid;gap:8px;padding:12px;border-radius:8px;background:#f6f8f7;margin:12px 0}.paper-preview div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed #b8c8c3;padding:4px 0}.paper-preview span{font-size:12px;color:var(--mu)}.kana-table td,.kana-table th{text-align:center;padding:3px}.kana-key{display:flex;flex-direction:column;gap:0;align-items:center;width:100%;padding:4px}.kana-key b{font-size:23px;line-height:1.25}.kana-key small{font-size:12px}.chip{background:#e9f2ef;color:#23645f}.opt{background:#f6f8f7}.opt.right{opacity:1}.opt.wrong{opacity:1}#printArea{display:none}.mu{color:#546966}
 @media(max-width:360px){.langpick{grid-template-columns:repeat(2,1fr)}.card{padding:14px}.fold{padding:0}.lesson-row{align-items:flex-start}.lesson-row .row{flex-wrap:wrap;justify-content:flex-end;max-width:95px}}
 @media(print){@page{size:A4;margin:12mm}body{padding:0;background:white;color:#111}body> :not(#printArea){display:none!important}#printArea{display:block!important;color:#111;font-family:Arial,"Noto Sans CJK JP","Noto Sans CJK KR",sans-serif}#printArea h1{font-size:18pt;margin:0 0 5mm}#printArea p{font-size:10pt} .print-row{page-break-inside:avoid;margin:0 0 7mm}.print-model{display:flex;align-items:baseline;gap:4mm;margin-bottom:2mm}.print-model b{font-size:16pt}.print-model span{font-size:10pt}.print-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm}.print-cell{aspect-ratio:1;border:1px solid #999;display:flex;align-items:center;justify-content:center;font-size:28pt;background:linear-gradient(to right,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%)}.print-cell span,.print-lines div{color:#aaa}.print-lines div{border-bottom:1px solid #aaa;height:9mm;font-size:12pt;padding-left:2mm}}
 
 /* Início e pausa independentes por idioma */
 .langpick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:63px;white-space:normal;line-height:1.25}
-.langpick button small{font-size:10px;font-weight:600;color:#536777}
+.langpick button small{font-size:10px;font-weight:600;color:#546966}
 .langpick button .lang-state-active{color:#1b6948}
 .langpick button .lang-state-paused{color:#946414}
-.course-state{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#e8eff4;color:#456078;font-size:12px;font-weight:750}
+.course-state{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#e9f2ef;color:#376762;font-size:12px;font-weight:750}
 .course-state.active{background:#e4f3ea;color:#1b6948}
 .course-state.paused{background:#fff2d7;color:#865913}
 .course-gate{padding:22px}.course-gate h2{font-size:25px;margin:10px 0}.course-gate .primary{width:100%;margin-top:14px}
@@ -90,17 +73,102 @@ input,textarea,select{color:var(--ink);background:white;min-height:43px}input[ty
 .schedule-summary small{display:block;color:var(--mu);margin-top:3px}
 .schedule-date{font-variant-numeric:tabular-nums}
 @media(max-width:360px){.course-gate{padding:17px}}
+
+/* 2.2 — editorial study interface, single navigation and calm teal palette. */
+:root{--blue:#23645f;--blue2:#153b3f;--gold:#ad7135;--bg:#f4f7f6;--card:#fff;--ink:#203639;--mu:#546966;--line:#dce5e2;--en:#23645f;--ko:#a83b56;--accent-soft:#e9f2ef}
+html{scroll-padding-top:88px;scroll-padding-bottom:90px}
+body{font-size:16px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55;background:var(--bg);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.app-header{background:#f8faf9;color:var(--ink);padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));border-bottom:1px solid #e0e8e5;box-shadow:none;position:sticky;top:0;z-index:20}
+.header-inner{width:100%;max-width:850px;margin:0 auto;min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:#23645f;color:#fff;display:grid;place-items:center;flex:none}
+.brand-mark svg{width:27px;height:27px}
+.app-header h1{font-size:21px;letter-spacing:-.65px;font-weight:750;line-height:1.2;margin:0}
+.app-header p{font-size:12px;color:var(--mu);opacity:1;margin:3px 0 0;line-height:1.2}
+#btnSettings{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:13px;background:white;color:var(--blue2);transition:background .15s,color .15s}
+#btnSettings svg{width:23px;height:23px}#btnSettings.active{background:var(--blue);border-color:var(--blue);color:white}
+main{max-width:890px;padding:22px 20px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 3px 14px rgba(30,61,60,.035);margin-bottom:16px}
+.card h2{font-size:20px;letter-spacing:-.45px;line-height:1.35;margin:0 0 10px}
+h3{font-size:17px;letter-spacing:-.2px}p{line-height:1.55}
+.mu{font-size:14px;color:var(--mu)}
+button{border-radius:12px;min-height:44px;font-size:14px;line-height:1.3;font-weight:650;background:var(--blue);color:white}
+button.primary{background:var(--blue);border:1px solid var(--blue);color:#fff}
+button.s{background:var(--accent-soft);color:var(--blue2)}
+button.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ad7135;outline-offset:2px}
+input:not([type=checkbox]),select,textarea{font-size:16px;border-radius:12px;border-color:#cbdad5}
+.langpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#e8eeeb;border:1px solid #e0e8e4;padding:5px;border-radius:17px;margin:0 0 26px}
+.langpick button{min-width:0;background:transparent;border:1px solid transparent;border-radius:12px;color:#405753;box-shadow:none;min-height:64px;padding:7px 2px;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;white-space:normal}
+.langpick button.on-en,.langpick button.on-ko,.langpick button.on-es,.langpick button.on-ja{background:#fff;border:1px solid #cbdad5;color:var(--blue2);box-shadow:0 2px 7px rgba(29,64,58,.08)}
+.language-name{font-size:13px;line-height:1.2;font-weight:700;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.language-flag{font-size:17px;line-height:1}
+.langpick button small{font-size:11px;font-weight:500;line-height:1.15;color:var(--mu)}
+.langpick button .lang-state-active{color:#1b6948}.langpick button .lang-state-paused{color:#8b611f}
+.welcome-heading,.page-heading{margin:0 0 18px}
+.welcome-heading h2,.page-heading h2{font-size:clamp(26px,5vw,34px);font-weight:750;letter-spacing:-1px;line-height:1.2;margin:0}
+.welcome-heading p,.page-heading p{font-size:15px;margin:6px 0 0;color:var(--mu)}
+.settings-heading{padding-top:8px}
+.course-gate{padding:25px;border-color:#d3e1db;max-width:700px}
+.language-caption{font-size:15px;font-weight:700;color:var(--blue2)}
+.course-gate h2{font-size:clamp(23px,5vw,31px);letter-spacing:-.8px;margin:18px 0 10px}
+.course-gate .primary{width:100%;margin-top:8px;min-height:50px}
+.gate-note{font-size:13px;color:var(--mu);margin:14px 0 0;line-height:1.55}
+.course-stats{gap:0;margin:18px 0;background:#f0f5f2;border:1px solid #e2ebe5;border-radius:14px;padding:17px 4px}
+.course-stats div{border:0;background:transparent;border-radius:0;padding:0 15px;min-width:0}
+.course-stats div+div{border-left:1px solid #d5e3dd}
+.course-stats strong{font-size:23px;font-weight:750;color:var(--blue2);letter-spacing:-.6px;white-space:nowrap}
+.course-stats span{font-size:13px;display:block;margin-top:4px}
+.course-state{font-size:12px;font-weight:650}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.home-grid>.card{margin:0;min-width:0}
+.dashboard-hero{background:#183e42;color:white;border-color:#183e42;padding:25px;position:relative;overflow:hidden}
+.hero-label{font-weight:700;font-size:13px;color:#c8dbd6}
+.hero-status{font-size:12px;border:1px solid #527775;color:#edf9f4;padding:4px 9px;border-radius:99px}
+.dashboard-hero h2{font-size:clamp(24px,5vw,30px);letter-spacing:-.7px;margin:19px 0 3px;color:white}
+.hero-sub{font-size:15px;color:#d2e5df;margin:0 0 18px}
+.dashboard-hero button.primary{background:#ecf6f1;color:#123e3d;border-color:#ecf6f1;min-height:46px}
+.hero-progress{margin-top:22px;border-top:1px solid #47706d;padding-top:13px;color:#d2e5df;font-size:13px}
+.hero-progress .bar{background:#416664;margin-top:9px;height:7px}.hero-progress .bar i{background:#b5e0c9}
+.time-label{background:#edf4f1;color:#315e56;font-size:13px;padding:4px 9px;border-radius:8px}
+.today-card h2{margin:0}
+.today-count{font-size:15px;color:var(--mu);margin:16px 0 12px}
+.today-count strong{font-size:29px;color:var(--blue2);letter-spacing:-.6px;margin-right:4px}
+.bar{height:7px;border-radius:30px;background:#e3ebe7}.bar i{background:#39766d}
+.word-card .phrase{font-size:29px;letter-spacing:-.25px}
+.word-card h2{font-size:17px;font-weight:650;color:var(--mu);margin-bottom:12px}
+.word-card .audio-buttons{gap:8px}
+.word-card .audio-buttons button{min-height:42px;font-size:13px}
+.hero:not(.dashboard-hero){background:white}
+.focus{background:#f2f6f3;border-color:#e1ebe4;border-radius:15px;padding:15px}
+.focus small{font-size:13px}.focus b{font-size:18px}
+.fold{padding:0}.fold summary{padding:18px 20px;font-size:16px}.fold-body{padding:0 20px 16px}
+.inner-fold{padding:14px 0}.lesson-row{gap:12px;padding:15px 0}.lesson-row b{font-size:15px}.lesson-row small,.task-row small{font-size:13px}
+.link-list{padding:0 20px}.library-link{padding:17px 0;gap:14px;min-height:62px}.library-link b{font-size:16px}.library-link small{font-size:13px;line-height:1.45}
+.stage-tabs button{min-height:44px;font-size:13px}.phrase-card .audio-buttons button{min-height:40px;font-size:13px}
+#bottomNav{box-sizing:border-box;position:fixed;bottom:0;left:0;right:0;z-index:21;display:flex;align-items:center;justify-content:center;gap:0;border-top:1px solid #dce5e2;background:#fff;padding:7px max(3px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-right));box-shadow:0 -3px 16px #183e4209}
+#bottomNav button{flex:1 1 0;min-width:0;max-width:118px;min-height:57px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:3px 0;background:transparent;border:0;border-radius:12px;color:#536966;font-weight:600;line-height:1.15}
+#bottomNav button.active{background:transparent;color:#205e58;font-weight:750}
+#bottomNav button .nav-icon{height:30px;width:44px;border-radius:10px;display:grid;place-items:center;line-height:1}
+#bottomNav button svg{width:22px;height:22px}
+#bottomNav button.active .nav-icon{background:#e4f0e9}
+#bottomNav button .nav-label{font-size:clamp(10.5px,3vw,12.5px);white-space:nowrap;letter-spacing:-.2px;line-height:1.2}
+#bottomNav button:focus-visible{outline-offset:-2px}
+@media(min-width:700px){main{padding:28px 20px}.home-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.dashboard-hero{grid-row:span 2}.word-card{grid-column:2}.langpick button{min-height:60px}.language-name{font-size:15px}.langpick button small{font-size:12px}.course-gate{padding:32px}.dashboard-hero{display:flex;flex-direction:column}.dashboard-hero .primary{align-self:flex-start}.hero-progress{margin-top:auto;padding-top:17px}.hero-sub{margin-bottom:24px}}
+@media(max-width:460px){main{padding:18px 14px}.app-header{padding-left:14px;padding-right:14px}.header-inner{min-height:65px}.card{padding:17px;border-radius:18px}.course-gate,.dashboard-hero{padding:21px}.fold{padding:0}.fold summary{padding:17px}.fold-body{padding:0 17px 14px}.link-list{padding:0 17px}.langpick{margin-bottom:20px}.language-name{font-size:12px;flex-direction:column;gap:3px}.language-flag{font-size:18px}.langpick button{min-height:74px}.course-stats div{padding:0 10px}.course-stats strong{font-size:21px}}
+@media(max-width:360px){main{padding-left:11px;padding-right:11px}.langpick{grid-template-columns:repeat(2,minmax(0,1fr))}.language-name{flex-direction:row;font-size:13px}.langpick button{min-height:54px}.card{padding:15px}.fold{padding:0}.link-list{padding:0 15px}.course-gate,.dashboard-hero{padding:18px}.course-stats strong{font-size:20px}#bottomNav button .nav-icon{width:39px}}
+@media(hover:hover){button.primary:hover{filter:brightness(.96)}button.s:hover,button.ghost:hover,#btnSettings:hover{background:#dcebe4;color:#153b3f}.dashboard-hero button.primary:hover{background:#dcefe3}#bottomNav button:hover .nav-icon{background:#edf4f0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{padding:0;background:white;color:#111}main,.app-header,#bottomNav{display:none!important}}
 </style>
 </head>
 <body>
-<header><button id="btnMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLateral" onclick="openMenu()"><span class="ico" aria-hidden="true">☰</span><span class="rot">Menu</span></button><div><h1>🌍 Meus Idiomas</h1><p>Inglês · coreano · espanhol · japonês</p></div></header>
-<div class="scrim" id="menuScrim" aria-hidden="true" onclick="closeMenu()"></div>
-<nav class="drawer" id="menuLateral" aria-label="Menu principal" aria-hidden="true" inert>
-<div class="drawer-head"><b>🌍 Meus Idiomas</b><button id="btnFecharMenu" type="button" aria-label="Fechar menu" onclick="closeMenu()">✕</button></div>
-<div id="drawerItems"></div><p class="mu" style="padding:10px 14px">Versão 2.1 · Cursos independentes</p>
-</nav>
+<header class="app-header"><div class="header-inner">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.2 2.4 3.4 5.4 3.4 9s-1.2 6.6-3.4 9c-2.2-2.4-3.4-5.4-3.4-9S9.8 5.4 12 3Z"/><path d="M5 7.5h14M5 16.5h14"/></svg></div><div><h1>Meus Idiomas</h1></div></div>
+  <button id="btnSettings" type="button" aria-label="Configurações" title="Configurações" onclick="goMainTab('conta')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3h3.6l.5 2.3 1.6.9 2.2-.7 1.8 3.1-1.7 1.6v1.9l1.7 1.6-1.8 3.1-2.2-.7-1.6.9-.5 2.3h-3.6l-.5-2.3-1.6-.9-2.2.7-1.8-3.1 1.7-1.6v-1.9L4.1 8.6l1.8-3.1 2.2.7 1.6-.9Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div></header>
 <div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês, coreano, espanhol e japonês, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
-<main id="app"></main><nav id="bottomNav" aria-label="Navegação rápida"></nav><div id="printArea" aria-hidden="true"></div>
+<main id="app"></main><nav id="bottomNav" aria-label="Navegação principal"></nav><div id="printArea" aria-hidden="true"></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -364,7 +432,7 @@ async function toggleRec(btn){if(rec){rec.stop();return}
 function playRec(){if(recUrl)new Audio(recUrl).play()}
 function phraseCard(p){return `<div class="word"><div class="pron">${esc(p[1])}</div><div class="phrase">${esc(p[0])}</div><div class="mu">${esc(p[2])}</div>${p[3]?`<div class="mu">💡 ${esc(p[3])}</div>`:''}
  <div class="row" style="margin-top:8px"><button class="${L().color}" onclick="speak('${esc(p[0]).replace(/'/g,"\\'")}')">🔊 Ouvir e repetir</button><button class="s" onclick="speak('${esc(p[0]).replace(/'/g,"\\'")}',true)">Devagar</button><button class="ghost" onclick="toggleRec(this)">🎙️ Gravar minha voz</button><button class="ghost playrec" style="display:none" onclick="playRec()">▶️ Minha voz</button></div></div>`}
-function langPick(){return '<div class="langpick" aria-label="Escolha um idioma">'+Object.keys(LANGS).map(k=>'<button type="button" class="'+(S.lang===k?'on-'+k:'')+'" aria-pressed="'+(S.lang===k)+'" onclick="'+call('setLang',k)+'"><span>'+esc(LANGS[k].flag+' '+LANGS[k].name)+'</span><small class="lang-state-'+courseStatus(k)+'">'+statusText(k)+'</small></button>').join('')+'</div>'}
+function langPick(){return '<div class="langpick" aria-label="Escolha um idioma">'+Object.keys(LANGS).map(k=>'<button type="button" class="'+(S.lang===k?'on-'+k:'')+'" aria-pressed="'+(S.lang===k)+'" onclick="'+call('setLang',k)+'"><span class="language-name"><span class="language-flag" aria-hidden="true">'+esc(LANGS[k].flag)+'</span>'+esc(LANGS[k].name)+'</span><small class="lang-state-'+courseStatus(k)+'">'+statusText(k)+'</small></button>').join('')+'</div>'}
 function setLang(l){if(!LANGS[l])return;S.lang=l;lessonOpen=null;flashIdx=0;quiz=null;extraQ=null;extraMode='menu';save();render()}
 function streak(){let n=0;const d=new Date();while(S.days[isoDe(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function wordOfDay(){const dict=L().dict.filter(w=>isOpen(S.lang,wordStage(w)));const day=Math.floor(Date.now()/864e5);return dict[day%dict.length]}
@@ -580,16 +648,8 @@ function vIdiomaPratica(){
  return h+'</div>';
 }
 
-const TABS=[['inicio','🏠 Início'],['aulas','📚 Aulas'],['estudos','🎯 Estudos'],['dict','📖 Dicionário'],['revisao','🔁 Revisão'],['dicas','💡 Dicas'],['gramatica','📏 Regrinhas'],['pratica','✍️ Praticar'],['boletim','🎓 Boletim']];
-function openMenu(){document.body.classList.add('menu-open');const d=$('#menuLateral');d.removeAttribute('inert');d.setAttribute('aria-hidden','false');$('#btnMenu').setAttribute('aria-expanded','true');$('#btnFecharMenu').focus()}
-function closeMenu(){if(!document.body.classList.contains('menu-open'))return;document.body.classList.remove('menu-open');const d=$('#menuLateral');d.setAttribute('inert','');d.setAttribute('aria-hidden','true');$('#btnMenu').setAttribute('aria-expanded','false');$('#btnMenu').focus()}
-function goTab(t){tab=t;quiz=null;extraMode='menu';extraQ=null;closeMenu();render();window.scrollTo(0,0)}
-document.addEventListener('keydown',e=>{if(!document.body.classList.contains('menu-open'))return;
- if(e.key==='Escape'){closeMenu();return}
- if(e.key==='Tab'){const f=[...$('#menuLateral').querySelectorAll('button')];if(!f.length)return;const first=f[0],last=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-function render(){checkUnlocks();$('#drawerItems').innerHTML=TABS.map(t=>`<button type="button" class="drawer-item ${tab===t[0]?'on':''}" ${tab===t[0]?'aria-current="page"':''} onclick="goTab('${t[0]}')">${t[1]}</button>`).join('');
+function goTab(t){tab=t;quiz=null;extraMode='menu';extraQ=null;render();window.scrollTo(0,0)}
+function render(){checkUnlocks();
  $('#app').innerHTML=quiz?vQuiz():tab==='inicio'?vInicio():tab==='aulas'?vAulas():tab==='estudos'?vEstudos():tab==='dict'?vDict():tab==='revisao'?vRevisao():tab==='dicas'?vDicas():tab==='gramatica'?vIdiomaGramatica():tab==='pratica'?vIdiomaPratica():vBoletim();
  if(tab==='inicio'&&window.fbRender)window.fbRender()}
 let deferredInstall=null;
@@ -746,21 +806,21 @@ function pauseLanguage(lang){
 function hasSavedProgress(lang){return Object.keys(S.done).some(k=>k.startsWith(lang)&&S.done[k])||S.quiz.some(q=>q.lang===lang)||nowEvents().some(e=>e.lang===lang&&['complete','nav','assessment','daily','reviewed'].includes(e.kind))||Object.keys(S.known).some(k=>k.startsWith(lang)&&S.known[k])}
 function courseGate(){
  const lang=S.lang,state=courseState(lang),paused=courseStatus(lang)==='paused',old=hasSavedProgress(lang);
- return langPick()+'<div class="card hero course-gate"><span class="course-state '+(paused?'paused':'')+'">'+statusText(lang)+'</span><div class="eyebrow top-gap">'+esc(L().flag+' '+L().name)+'</div><h2>'+(paused?'Seu curso está pausado':'Pronto para iniciar '+esc(L().name)+'?')+'</h2><p class="mu">'+(paused?'Retome do ponto em que parou. Seu progresso continua salvo. O calendário será reprogramado a partir de hoje.':'Comece quando quiser. Nenhuma tarefa ou prova conta antes de iniciar este idioma.')+'</p>'+
- '<div class="course-stats"><div><strong>'+(paused||old?L().lessons.filter((_,i)=>S.done[lang+i]).length+'/'+L().lessons.length:L().lessons.length)+'</strong><span>'+(paused||old?'Aulas concluídas':'Aulas disponíveis')+'</span></div><div><strong>10–30 min</strong><span>Tempo diário ajustável</span></div></div>'+
- (state?'<p class="mu">Início original: '+courseDate(state.start)+'</p>':old?'<p class="mu">Há progresso anterior salvo. Ele será mantido ao iniciar a programação.</p>':'')+
- btn(paused?'Retomar curso':'Iniciar curso','startLanguage',[lang],'primary')+'<p class="mu">Somente este idioma será ativado. As provas são programadas após os primeiros 7 e 30 dias, no dia escolhido, e não há acúmulo de atividades atrasadas.</p></div>'+
- '<div class="card link-list">'+listLink('conta','Minha conta',profileStatus())+'</div>';
+ return langPick()+'<div class="welcome-heading"><h2>Seu próximo idioma</h2><p>Escolha um curso e comece quando estiver pronta.</p></div>'+
+ '<div class="card course-gate"><div class="row split"><span class="language-caption">'+esc(L().flag+' '+L().name)+'</span><span class="course-state '+(paused?'paused':'')+'">'+statusText(lang)+'</span></div><h2>'+(paused?'Retome seu aprendizado':'Comece a estudar '+esc(L().name))+'</h2><p class="mu">'+(paused?'Retome de onde parou. Seu progresso está salvo e o calendário será reprogramado a partir de hoje.':'As aulas e atividades seguem o seu ritmo. Nenhuma tarefa ou prova conta antes de iniciar.')+'</p>'+
+ '<div class="course-stats"><div><strong>'+(paused||old?L().lessons.filter((_,i)=>S.done[lang+i]).length+'/'+L().lessons.length:L().lessons.length)+'</strong><span>'+(paused||old?'Aulas concluídas':'Aulas disponíveis')+'</span></div><div><strong>10–30 min</strong><span>Estudo diário ajustável</span></div></div>'+
+ (state?'<p class="mu">Início original: '+courseDate(state.start)+'</p>':old?'<p class="mu">Seu progresso anterior será mantido.</p>':'')+
+ btn(paused?'Retomar curso':'Iniciar curso','startLanguage',[lang],'primary')+'<p class="gate-note">Somente este idioma será ativado. Provas após os primeiros 7 e 30 dias, no dia escolhido, sem acúmulo de tarefas atrasadas.</p></div>';
 }
 function courseScheduleSummary(){
  const a=courseState(S.lang);
  return '<div class="card"><div class="schedule-summary"><div><span class="course-state active">Em andamento</span><small>Início: '+courseDate(a.start)+(a.anchor!==a.start?' · retomado em '+courseDate(a.anchor):'')+'</small></div>'+btn('Pausar curso','pauseLanguage',[S.lang])+'</div><p class="mu">Seu plano é renovado diariamente, sem acumular atrasos. O calendário de provas acompanha este idioma.</p></div>';
 }
 function vInicio(){const n=L().lessons.filter((_,i)=>S.done[S.lang+i]).length,i=nextLessonIdx(),tasks=dayTasks(),done=tasks.filter(x=>dailyDone(x[0])).length,w=wordOfDay();
- return langPick()+celebrationCard()+'<div class="card hero"><div class="eyebrow">'+esc(L().flag+' '+L().name)+'</div><h2>'+esc(({en:'Hello!',es:'¡Hola!',ko:'안녕하세요!',ja:'こんにちは！'})[S.lang])+'</h2><p class="mu">Aprenda no seu ritmo, uma aula de cada vez.</p><div class="course-stats"><div><strong>'+n+'/'+L().lessons.length+'</strong><span>Aulas concluídas</span></div><div><strong>'+dueWords().length+'</strong><span>Palavras a revisar</span></div></div>'+progress(n,L().lessons.length)+'<div class="focus"><small>Continue de onde parou</small><b>'+esc(L().lessons[i].t)+'</b>'+btn('Continuar aula →','openCourse',[i,'resume'],'primary')+'</div></div>'+
- '<div class="card"><div class="schedule-summary"><span class="course-state active">Em andamento</span><span class="mu">Início: '+courseDate(courseState(S.lang).start)+'</span></div><h2>Estudo de hoje</h2><p class="mu">'+done+' de '+tasks.length+' atividades · '+planMinutes()+' min</p>'+progress(done,tasks.length)+'<div class="row top-gap">'+jump('estudos','Abrir plano do dia','primary')+jump('revisao','Revisar')+'</div></div>'+
- '<div class="card"><h2>Palavra do dia</h2><div class="word"><div class="phrase">'+esc(w[0])+'</div><p class="mu">'+esc(w[2])+'</p>'+speakBtns(w[0])+'</div></div>'+
- '<div class="card link-list">'+listLink('biblioteca','Biblioteca','Regrinhas, vocabulário, escrita e dicas')+listLink('boletim','Meu progresso','Aulas e resultados')+listLink('conta','Minha conta',profileStatus())+'</div>';
+ return langPick()+celebrationCard()+'<div class="welcome-heading"><h2>'+esc(({en:'Hello!',es:'¡Hola!',ko:'안녕하세요!',ja:'こんにちは！'})[S.lang])+'</h2><p>Vamos continuar seus estudos de '+esc(L().name)+'?</p></div><div class="home-grid">'+
+ '<div class="card dashboard-hero"><div class="row split"><span class="hero-label">Minha trilha</span><span class="hero-status">Em andamento</span></div><h2>'+esc(L().lessons[i].t)+'</h2><p class="hero-sub">Continue de onde parou</p>'+btn('Continuar aula','openCourse',[i,'resume'],'primary')+'<div class="hero-progress"><div class="row split"><span>Aulas concluídas</span><b>'+n+'/'+L().lessons.length+'</b></div>'+progress(n,L().lessons.length)+'</div></div>'+
+ '<div class="card today-card"><div class="row split"><h2>Estudo de hoje</h2><span class="time-label">'+planMinutes()+' min</span></div><p class="today-count"><strong>'+done+'/'+tasks.length+'</strong> atividades</p>'+progress(done,tasks.length)+'<p class="mu">'+dueWords().length+' palavras disponíveis para revisar</p>'+jump('estudos','Abrir plano do dia','primary')+'</div>'+
+ '<div class="card word-card"><h2>Palavra do dia</h2><div class="phrase">'+esc(w[0])+'</div><p class="mu">'+esc(w[2])+'</p>'+speakBtns(w[0])+'</div></div>';
 }
 function lessonRow(i){const l=L().lessons[i],done=!!S.done[S.lang+i],fav=courseFlag('favorite',i),visited=lastEvent(e=>e.kind==='nav'&&e.lesson===i);return '<div class="lesson-row"><div><b>'+esc(l.t)+'</b><small>'+esc(done?'Concluída':visited?'Em andamento':'A iniciar')+' · '+l.items.length+' expressões</small></div><div class="row">'+btn(fav?'★':'☆','courseSetFlag',['favorite',i])+btn(done?'Rever':'Abrir','openCourse',[i,'resume'],'s')+'</div></div>'}
 function vAulas(){if(lessonOpen!==null&&L().lessons[lessonOpen])return courseLesson();const next=nextLessonIdx(),n=L().lessons.filter((_,i)=>S.done[S.lang+i]).length;
@@ -869,21 +929,29 @@ function tipBack(){tipOpen=null;tipEditing=false;render()}
 function tipEdit(b){tipEditing=b;render()}
 function tipSave(id){const t=$('#editTitle').value.trim(),body=$('#editBody').value.trim();if(!t||!body)return;const old=allTips().find(x=>x.id===id);courseEvent('tip',{tip:id,patch:{t,body,say:body===old.body?old.say:null}});tipEditing=false;render()}
 function tipDelete(id){if(confirm('Excluir esta dica da sua lista?')){courseEvent('tip',{tip:id,patch:{deleted:true}});tipBack()}}
-function vConta(){return '<div class="page-heading"><h2>Minha conta</h2><p>Escolha seu perfil para manter seu progresso separado.</p></div><div class="card"><div id="fbBox">'+(window.miAuthUnavailable?'<h2>Login indisponível</h2><p class="mu">A autenticação não carregou. Conecte-se à internet e tente novamente.</p>'+btn('Tentar novamente','retryAuth')+jump('inicio','Continuar como visitante'):'<p class="mu">Carregando autenticação…</p><p class="mu">Você pode continuar como visitante, mesmo offline.</p>')+'</div></div><div class="card"><h2>Uso compartilhado</h2><p class="mu">Cada conta tem seu próprio progresso, idioma, anotações, favoritas e avaliações. Saia da conta antes de entregar o aparelho a outra pessoa. O modo visitante permanece separado.</p><p class="mu">Em um dispositivo compartilhado, os dados em cache do navegador não substituem a segurança de uma conta pessoal do sistema.</p>'+btn('Instalar aplicativo','installApp',[],'s')+'<p id="installMsg" class="mu"></p></div>'}
+function vConta(){return '<div class="page-heading settings-heading"><h2>Configurações</h2><p>Conta, sincronização e instalação.</p></div><div class="card"><div id="fbBox">'+(window.miAuthUnavailable?'<h2>Login indisponível</h2><p class="mu">A autenticação não carregou. Conecte-se à internet e tente novamente.</p>'+btn('Tentar novamente','retryAuth')+jump('inicio','Continuar como visitante'):'<p class="mu">Carregando autenticação…</p><p class="mu">Você pode continuar como visitante, mesmo offline.</p>')+'</div></div><div class="card"><h2>Uso compartilhado</h2><p class="mu">Cada conta tem seu próprio progresso, idioma, anotações, favoritas e avaliações. Saia da conta antes de entregar o aparelho a outra pessoa. O modo visitante permanece separado.</p><p class="mu">Em um dispositivo compartilhado, os dados em cache do navegador não substituem a segurança de uma conta pessoal do sistema.</p>'+btn('Instalar aplicativo','installApp',[],'s')+'<p id="installMsg" class="mu"></p></div>'}
 function stopRecording(){if(rec&&rec.state!=='inactive')try{rec.stop()}catch(e){}}
 const originalSetLang=setLang;
 setLang=function(l){stopRecording();courseRun=null;tipOpen=null;tipEditing=false;courseStage='intro';courseFavOnly=false;paperSet='lesson';dictStage=0;dictQ='';gramSearch='';suppSearch='';flashShow=false;reviewMode='agenda';originalSetLang(l)};
-goTab=function(t){stopRecording();if(tab!==t){lessonOpen=null;courseRun=null;tipOpen=null;tipEditing=false;paperSet='lesson'}tab=t;quiz=null;extraMode='menu';extraQ=null;closeMenu();render();window.scrollTo(0,0)};
+goTab=function(t){stopRecording();if(tab!==t){lessonOpen=null;courseRun=null;tipOpen=null;tipEditing=false;paperSet='lesson'}tab=t;quiz=null;extraMode='menu';extraQ=null;render();window.scrollTo(0,0)};
 function resetUI(){stopRecording();if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}tab='inicio';lessonOpen=null;courseRun=null;extraMode='menu';extraQ=null;quiz=null;dictQ='';dictStage=0;flashIdx=0;flashShow=false;tipOpen=null;tipEditing=false;paperSet='lesson';reviewMode='agenda';courseFavOnly=false;gramSearch='';suppSearch='';suppOnlyFav=false}
-const TAB_LABELS=[['inicio','Início'],['aulas','Aulas'],['estudos','Estudos'],['revisao','Revisão'],['biblioteca','Biblioteca'],['boletim','Boletim'],['conta','Minha conta']];
-const TAB_ICONS={inicio:'⌂',aulas:'▤',estudos:'◎',revisao:'↻',biblioteca:'▣',boletim:'▥',conta:'♙'};
+const BOTTOM_TABS=[['inicio','Início'],['aulas','Aulas'],['estudos','Estudos'],['revisao','Revisão'],['biblioteca','Biblioteca'],['boletim','Boletim']];
+const TAB_ICONS={
+ inicio:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
+ aulas:'<path d="M12 6c-3-2-6-2.5-9-2v15c3-.5 6 0 9 2 3-2 6-2.5 9-2V4c-3-.5-6 0-9 2Zm0 0v15"/>',
+ estudos:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2m-8 3h2"/>',
+ revisao:'<path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 2M4 16l2 2a7 7 0 0 0 12-2"/>',
+ biblioteca:'<rect x="3" y="4" width="5" height="16" rx="1"/><path d="M10 4h4v16h-4zm7 1 3-.7 3 14.8-3 .7z"/>',
+ boletim:'<path d="M4 4v16h17M8 16v-4m5 4V8m5 8V5"/>'
+};
+function navIcon(t){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+TAB_ICONS[t]+'</svg>'}
 const SUBTABS=['dict','gramatica','pratica','dicas','escrita','papel','vocab'];
-const BOTTOM_TABS=TAB_LABELS.slice(0,5);
+function goMainTab(t){lessonOpen=null;courseRun=null;tipOpen=null;tipEditing=false;paperSet='lesson';if(t==='revisao')reviewMode='agenda';goTab(t)}
 render=function(){checkUnlocks();const active=SUBTABS.includes(tab)?'biblioteca':tab;
- $('#drawerItems').innerHTML=TAB_LABELS.map(([t,label])=>'<button type="button" class="drawer-item '+(active===t?'on':'')+'" '+(active===t?'aria-current="page"':'')+' onclick="'+call('goTab',t)+'"><span aria-hidden="true">'+TAB_ICONS[t]+'</span>'+label+'</button>').join('');
  const views={inicio:vInicio,aulas:vAulas,estudos:vEstudos,dict:vDict,revisao:vRevisao,dicas:vDicas,gramatica:vIdiomaGramatica,pratica:vIdiomaPratica,boletim:vBoletim,biblioteca:vBiblioteca,vocab:vVocab,escrita:vEscrita,papel:vPapel,conta:vConta};
  $('#app').innerHTML=!['conta','boletim'].includes(tab)&&!courseActive(S.lang)?courseGate():(quiz?originalQuiz():(views[tab]||vInicio)());
- $('#bottomNav').innerHTML=BOTTOM_TABS.map(([t,label])=>'<button '+(active===t?'class="active" aria-current="page"':'')+' onclick="'+call('goTab',t)+'"><span aria-hidden="true">'+TAB_ICONS[t]+'</span>'+label+'</button>').join('');
+ $('#btnSettings').classList.toggle('active',tab==='conta');if(tab==='conta')$('#btnSettings').setAttribute('aria-current','page');else $('#btnSettings').removeAttribute('aria-current');
+ $('#bottomNav').innerHTML=BOTTOM_TABS.map(([t,label])=>'<button type="button" '+(active===t?'class="active" aria-current="page"':'')+' onclick="'+call('goMainTab',t)+'"><span class="nav-icon">'+navIcon(t)+'</span><span class="nav-label">'+label+'</span></button>').join('');
  if(tab==='conta'&&window.fbRender)window.fbRender();
 };
 setTimeout(()=>{if(!window.fbRender){window.miAuthUnavailable=true;const e=document.getElementById('fbBox');if(e)e.innerHTML='<h2>Login indisponível</h2><p class="mu">A autenticação precisa de internet para carregar. Você pode continuar como visitante e tentar novamente quando houver conexão.</p>'+btn('Tentar novamente','retryAuth',[],'s')+jump('inicio','Continuar como visitante')}},8000);
