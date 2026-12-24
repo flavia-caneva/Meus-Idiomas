@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="2.0">
+<meta name="app-version" content="2.1">
 <meta name="theme-color" content="#17334c">
 <meta name="description" content="Meus Idiomas — cursos de inglês, coreano, espanhol e japonês">
 <meta name="mobile-web-app-capable" content="yes">
@@ -77,6 +77,19 @@ input,textarea,select{color:var(--ink);background:white;min-height:43px}input[ty
 @media(max-width:360px){.langpick{grid-template-columns:repeat(2,1fr)}.card{padding:14px}.fold{padding:0}.lesson-row{align-items:flex-start}.lesson-row .row{flex-wrap:wrap;justify-content:flex-end;max-width:95px}}
 @media(print){@page{size:A4;margin:12mm}body{padding:0;background:white;color:#111}body> :not(#printArea){display:none!important}#printArea{display:block!important;color:#111;font-family:Arial,"Noto Sans CJK JP","Noto Sans CJK KR",sans-serif}#printArea h1{font-size:18pt;margin:0 0 5mm}#printArea p{font-size:10pt} .print-row{page-break-inside:avoid;margin:0 0 7mm}.print-model{display:flex;align-items:baseline;gap:4mm;margin-bottom:2mm}.print-model b{font-size:16pt}.print-model span{font-size:10pt}.print-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm}.print-cell{aspect-ratio:1;border:1px solid #999;display:flex;align-items:center;justify-content:center;font-size:28pt;background:linear-gradient(to right,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%)}.print-cell span,.print-lines div{color:#aaa}.print-lines div{border-bottom:1px solid #aaa;height:9mm;font-size:12pt;padding-left:2mm}}
 
+/* Início e pausa independentes por idioma */
+.langpick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:63px;white-space:normal;line-height:1.25}
+.langpick button small{font-size:10px;font-weight:600;color:#536777}
+.langpick button .lang-state-active{color:#1b6948}
+.langpick button .lang-state-paused{color:#946414}
+.course-state{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#e8eff4;color:#456078;font-size:12px;font-weight:750}
+.course-state.active{background:#e4f3ea;color:#1b6948}
+.course-state.paused{background:#fff2d7;color:#865913}
+.course-gate{padding:22px}.course-gate h2{font-size:25px;margin:10px 0}.course-gate .primary{width:100%;margin-top:14px}
+.schedule-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.schedule-summary small{display:block;color:var(--mu);margin-top:3px}
+.schedule-date{font-variant-numeric:tabular-nums}
+@media(max-width:360px){.course-gate{padding:17px}}
 </style>
 </head>
 <body>
@@ -84,7 +97,7 @@ input,textarea,select{color:var(--ink);background:white;min-height:43px}input[ty
 <div class="scrim" id="menuScrim" aria-hidden="true" onclick="closeMenu()"></div>
 <nav class="drawer" id="menuLateral" aria-label="Menu principal" aria-hidden="true" inert>
 <div class="drawer-head"><b>🌍 Meus Idiomas</b><button id="btnFecharMenu" type="button" aria-label="Fechar menu" onclick="closeMenu()">✕</button></div>
-<div id="drawerItems"></div><p class="mu" style="padding:10px 14px">Versão 2.0 · Quatro idiomas</p>
+<div id="drawerItems"></div><p class="mu" style="padding:10px 14px">Versão 2.1 · Cursos independentes</p>
 </nav>
 <div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês, coreano, espanhol e japonês, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
 <main id="app"></main><nav id="bottomNav" aria-label="Navegação rápida"></nav><div id="printArea" aria-hidden="true"></div>
@@ -96,7 +109,7 @@ function readProfile(key){try{return JSON.parse(localStorage.getItem(key)||'{}')
 let S=readProfile(profileKey);
 S.lang=['en','ko','es','ja'].includes(S.lang)?S.lang:'en';S.done=S.done||{};S.known=S.known||{};S.fav=S.fav||{};S.srs=S.srs||{};S.quiz=S.quiz||[];S.myTips=S.myTips||[];S.days=S.days||{};S.unlocked=S.unlocked||{};S.opened=S.opened||{};S.pendingCelebration=S.pendingCelebration||[];S.examPlan=S.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};S.planChecks=Array.isArray(S.planChecks)?S.planChecks:[];S.planStart=S.planStart||{};S.planItems=S.planItems||{};S.planTravas=Array.isArray(S.planTravas)?S.planTravas:[];S.examCycles=S.examCycles||{};
 function save(){localStorage.setItem(profileKey,JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
-function touchDay(){const d=new Date().toISOString().slice(0,10);if(!S.days[d]){S.days[d]=1;save()}}
+function touchDay(){if(!courseActive(S.lang))return;const d=hojeISO();if(!S.days[d]){S.days[d]=1;save()}}
 
 /* ===== Sincronização por UNIÃO (1.6, espelhado do Meu Chinês) =====
    Regra permanente da Flávia (21/12/2026): melhoria num app de
@@ -124,7 +137,14 @@ function unirValores(a,b,caminho){caminho=caminho||'';
  if(JSON.stringify(a)===JSON.stringify(b))return unirClonar(a);
  if(a==null)return unirClonar(b);if(b==null)return unirClonar(a);
  if(Array.isArray(a)&&Array.isArray(b))return unirArrays(a,b,caminho);
- if(unirEhObj(a)&&unirEhObj(b)&&caminho.startsWith('srs.')&&(a.ts||b.ts))return unirClonar((a.ts||0)>=(b.ts||0)?a:b);
+ if(unirEhObj(a)&&unirEhObj(b)&&/^courseActivation\.(en|ko|es|ja)$/.test(caminho)){
+   const x=Number(a.updated)||0,y=Number(b.updated)||0;
+   if(x!==y)return unirClonar(x>y?a:b);
+   if(a.state!==b.state)return unirClonar(a.state==='paused'?a:b);
+   return unirClonar(JSON.stringify(a)>=JSON.stringify(b)?a:b)
+  }
+  if(unirEhObj(a)&&unirEhObj(b)&&/^examPlan\.(en|ko|es|ja)$/.test(caminho)&&(a.updated||b.updated))return unirClonar((a.updated||0)>=(b.updated||0)?a:b);
+  if(unirEhObj(a)&&unirEhObj(b)&&caminho.startsWith('srs.')&&(a.ts||b.ts))return unirClonar((a.ts||0)>=(b.ts||0)?a:b);
  if(unirEhObj(a)&&unirEhObj(b)){var out={},k;
   for(k in a)out[k]=(k in b)?unirValores(a[k],b[k],caminho?caminho+'.'+k:k):unirClonar(a[k]);
   for(k in b)if(!(k in a))out[k]=unirClonar(b[k]);
@@ -139,7 +159,7 @@ function unirValores(a,b,caminho){caminho=caminho||'';
  return unirClonar(a)}
 function unirEstados(local,nuvem){return unirValores(unirEhObj(local)?local:{},unirEhObj(nuvem)?nuvem:{},'')}
 window.unirEstados=unirEstados;
-function garantirCampos(s){s.lang=['en','ko','es','ja'].includes(s.lang)?s.lang:'en';s.done=s.done||{};s.known=s.known||{};s.fav=s.fav||{};s.srs=s.srs||{};s.quiz=Array.isArray(s.quiz)?s.quiz:[];s.myTips=Array.isArray(s.myTips)?s.myTips:[];s.days=s.days||{};s.unlocked=s.unlocked||{};s.opened=s.opened||{};s.pendingCelebration=Array.isArray(s.pendingCelebration)?s.pendingCelebration:[];s.examPlan=s.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};s.planChecks=Array.isArray(s.planChecks)?s.planChecks:[];s.planStart=s.planStart||{};s.planItems=s.planItems||{};s.planTravas=Array.isArray(s.planTravas)?s.planTravas:[];s.examCycles=s.examCycles||{};for(const l of ['en','ko','es','ja'])if(!s.examPlan[l])s.examPlan[l]={weeklyDay:0};return s}
+function garantirCampos(s){s.lang=['en','ko','es','ja'].includes(s.lang)?s.lang:'en';s.done=s.done||{};s.known=s.known||{};s.fav=s.fav||{};s.srs=s.srs||{};s.quiz=Array.isArray(s.quiz)?s.quiz:[];s.myTips=Array.isArray(s.myTips)?s.myTips:[];s.days=s.days||{};s.unlocked=s.unlocked||{};s.opened=s.opened||{};s.pendingCelebration=Array.isArray(s.pendingCelebration)?s.pendingCelebration:[];s.examPlan=s.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};s.planChecks=Array.isArray(s.planChecks)?s.planChecks:[];s.planStart=s.planStart||{};s.planItems=s.planItems||{};s.planTravas=Array.isArray(s.planTravas)?s.planTravas:[];s.examCycles=s.examCycles||{};for(const l of ['en','ko','es','ja'])if(!s.examPlan[l])s.examPlan[l]={weeklyDay:0};s.courseActivation=unirEhObj(s.courseActivation)?s.courseActivation:{};return s}
 
 S=garantirCampos(S);
 let tab='inicio',lessonOpen=null,dictQ='',dictStage=0,flashIdx=0,flashShow=false,quiz=null;
@@ -221,36 +241,76 @@ function lockedStageCard(lang,st){const words=stageWords(lang,st.n);
 
 const WEEKDAYS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 function startOfDay(d){const x=new Date(d);x.setHours(0,0,0,0);return x}
-function nextWeekly(lang){const today=startOfDay(new Date());const target=(S.examPlan[lang]||{weeklyDay:0}).weeklyDay;
- const d=new Date(today);let add=(target-d.getDay()+7)%7;d.setDate(d.getDate()+add);return d}
+function civilAdd(d,n){const x=startOfDay(d);x.setDate(x.getDate()+n);return x}
+function civilDiff(a,b){return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/864e5)}
 function lastWeekdayOfMonth(year,month,wd){const d=new Date(year,month+1,0);while(d.getDay()!==wd)d.setDate(d.getDate()-1);return startOfDay(d)}
-function nextMonthly(lang){const today=startOfDay(new Date());const wd=(S.examPlan[lang]||{weeklyDay:0}).weeklyDay;
- let d=lastWeekdayOfMonth(today.getFullYear(),today.getMonth(),wd);
- if(d<today)d=lastWeekdayOfMonth(today.getFullYear(),today.getMonth()+1,wd);return d}
-function daysUntil(d){return Math.round((startOfDay(d)-startOfDay(new Date()))/864e5)}
-function fmtExamDate(d){return WEEKDAYS[d.getDay()]+', '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
-function countdownText(d,label){const n=daysUntil(d);
- if(n===0)return `É hoje a ${label}! Sem pressa: ouve, respira e faz quando estiver pronta. 🌸`;
- if(n===1)return `Falta 1 dia pra ${label} — que tal revisar um pouquinho hoje?`;
- return `Faltam ${n} dias pra ${label}.`}
-function examCalendarCard(){const lang=S.lang;const w=nextWeekly(lang),m=nextMonthly(lang);
- const soon=daysUntil(w)<=3||daysUntil(m)<=3;const infW=provaInfo(lang,'semanal'),infM=provaInfo(lang,'mensal');
- return `<div class="card"><h2>📅 Calendário de provas · ${L().name}</h2>
- <p class="mu">Prova igual escola, do seu jeitinho: nota 7,0 pra passar; passou, encerra; não passou, só mais uma vez, a recuperação; na final da etapa, se reprovar nas duas, repete o ano letivo sem perder palavrinha nenhuma e tenta de novo depois de 7 dias de estudo. As datas são convite, nunca obrigação. Como seu mandarim é o foco agora, elas ficam aqui prontinhas pra quando você começar de verdade.</p>
- ${soon?`<p><b>🔔 Lembrete gentil:</b> ${daysUntil(w)<=3?countdownText(w,'provinha semanal'):countdownText(m,'prova maior do mês')} Revisar 5 minutinhos já ajuda — e pular também pode, sem punição.</p>`:''}
- <div class="word row" style="justify-content:space-between"><div><b>📝 Provinha semanal</b><div class="mu">${fmtExamDate(w)} · 10 perguntinhas das etapas abertas</div></div><span class="chip">${infW.encerrada?'✅ encerrada':infW.recuperacao?'🔁 recuperação':(daysUntil(w)===0?'hoje':'em '+daysUntil(w)+' dia(s)')}</span></div>
- <div class="word row" style="justify-content:space-between"><div><b>🎓 Prova maior do mês</b><div class="mu">${fmtExamDate(m)} · revisão maior e, se a meta de palavrinhas estiver cumprida, a provinha final da etapa pra destrancar a próxima</div></div><span class="chip">${infM.encerrada?'✅ encerrada':infM.recuperacao?'🔁 recuperação':(daysUntil(m)===0?'hoje':'em '+daysUntil(m)+' dia(s)')}</span></div>
- <p class="mu">${countdownText(w,'provinha semanal')} ${countdownText(m,'prova maior do mês')}</p>
- <label class="mu">Dia da provinha semanal
- <select onchange="S.examPlan['${lang}'].weeklyDay=Number(this.value);save();render()">${WEEKDAYS.map((d,i)=>`<option value="${i}" ${(S.examPlan[lang]||{weeklyDay:0}).weeklyDay===i?'selected':''}>${d}</option>`).join('')}</select></label>
- <div class="row"><button onclick="tab='revisao';render()">🔁 Estudar um pouquinho agora</button></div></div>`}
+function preferredWeekday(lang){const v=Number(S.examPlan[lang]?.weeklyDay);return Number.isInteger(v)&&v>=0&&v<=6?v:0}
+function courseState(lang){const a=S.courseActivation?.[lang];return a&&['active','paused'].includes(a.state)&&/^\d{4}-\d{2}-\d{2}$/.test(a.start||'')&&/^\d{4}-\d{2}-\d{2}$/.test(a.anchor||'')?a:null}
+function courseStatus(lang){return courseState(lang)?.state||'not-started'}
+function courseActive(lang){return courseStatus(lang)==='active'}
+function statusText(lang){return {active:'Em andamento',paused:'Pausado','not-started':'Não iniciado'}[courseStatus(lang)]}
+function courseDate(v){return dataDeISO(v).toLocaleDateString('pt-BR')}
+function setExamWeekday(lang,value){const n=Number(value);if(!Number.isInteger(n)||n<0||n>6||!courseActive(lang))return;S.examPlan[lang]={...S.examPlan[lang],weeklyDay:n,updated:Math.max(Date.now(),(S.examPlan[lang]?.updated||0)+1)};save();render()}
+function examSchedule(lang,tipo,today=startOfDay(new Date())){
+  if(!courseActive(lang))return null;
+  today=startOfDay(today);
+  const anchor=dataDeISO(courseState(lang).anchor),wd=preferredWeekday(lang);
+  if(tipo==='semanal'){
+    let first=civilAdd(anchor,7);first=civilAdd(first,(wd-first.getDay()+7)%7);
+    if(today<first)return {first,current:null,next:first};
+    const current=civilAdd(first,7*Math.floor(civilDiff(today,first)/7));
+    return {first,current,next:civilAdd(current,7)}
+  }
+  const min=civilAdd(anchor,30);
+  let first=lastWeekdayOfMonth(min.getFullYear(),min.getMonth(),wd);
+  if(first<min)first=lastWeekdayOfMonth(min.getFullYear(),min.getMonth()+1,wd);
+  if(today<first)return {first,current:null,next:first};
+  let current=lastWeekdayOfMonth(today.getFullYear(),today.getMonth(),wd);
+  if(current>today)current=lastWeekdayOfMonth(today.getFullYear(),today.getMonth()-1,wd);
+  return {first,current,next:lastWeekdayOfMonth(current.getFullYear(),current.getMonth()+1,wd)};
+}
+function nextWeekly(lang){const x=examSchedule(lang,'semanal');return x&&(x.current&&civilDiff(startOfDay(new Date()),x.current)===0?x.current:x.next)}
+function nextMonthly(lang){const x=examSchedule(lang,'mensal');return x&&(x.current&&civilDiff(startOfDay(new Date()),x.current)===0?x.current:x.next)}
+function daysUntil(d){return d?civilDiff(d,startOfDay(new Date())):0}
+function fmtExamDate(d){return d?WEEKDAYS[d.getDay()]+', '+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}):'Sem data'}
+function countdownText(d,label){const n=daysUntil(d);if(!d)return 'Aguardando início do curso.';return n===0?'Hoje é o dia da '+label+'.':n===1?'Falta 1 dia para a '+label+'.':n<0?'Disponível desde '+fmtExamDate(d)+'.':'Faltam '+n+' dias para a '+label+'.'}
+function examDisplay(lang,tipo){
+  const x=examSchedule(lang,tipo);
+  if(!x)return {date:null,label:statusText(lang),detail:'Calendário desativado'};
+  const inf=provaInfo(lang,tipo);
+  if(x.current&&inf.pode)return {date:x.current,label:inf.recuperacao?'Recuperação disponível':'Disponível',detail:'Aberta desde '+fmtExamDate(x.current)+' · próxima '+fmtExamDate(x.next)};
+  return {date:x.next,label:daysUntil(x.next)===0?'Hoje':'Em '+daysUntil(x.next)+' dia(s)',detail:fmtExamDate(x.next)+(inf.encerrada?' · avaliação anterior encerrada':'')};
+}
+function examOverview(lang){
+  if(!courseActive(lang))return '<div class="word"><div class="schedule-summary"><b>'+esc(LANGS[lang].flag+' '+LANGS[lang].name)+'</b><span class="course-state '+(courseStatus(lang)==='paused'?'paused':'')+'">'+statusText(lang)+'</span></div><p class="mu">Sem provas agendadas.</p></div>';
+  const w=examDisplay(lang,'semanal'),m=examDisplay(lang,'mensal');
+  return '<div class="word"><div class="schedule-summary"><b>'+esc(LANGS[lang].flag+' '+LANGS[lang].name)+'</b><span class="course-state active">Em andamento</span></div><div class="mu">Semanal: '+esc(w.detail)+'</div><div class="mu">Mensal: '+esc(m.detail)+'</div></div>'
+}
+function examCalendarCard(){
+  const lang=S.lang;
+  if(!courseActive(lang))return '<div class="card"><h2>Calendário de provas</h2><p class="mu">O calendário começa somente quando o curso estiver ativo.</p></div>';
+  return '<div class="card"><h2>Calendário de provas · '+esc(L().name)+'</h2><p class="mu">Primeira prova semanal após pelo menos 7 dias; primeira mensal após pelo menos 30 dias, no dia de provas escolhido. As provas perdidas não se acumulam. Nota mínima: 7,0; uma recuperação por avaliação.</p>'+
+  [['semanal','Prova semanal'],['mensal','Prova mensal']].map(([k,t])=>{const d=examDisplay(lang,k);return '<div class="word"><div class="schedule-summary"><b>'+t+'</b><span class="chip">'+esc(d.label)+'</span></div><p class="mu schedule-date">'+esc(d.detail)+'</p></div>'}).join('')+
+  '<label class="mu">Dia de provas<select onchange="setExamWeekday(\''+lang+'\',this.value)">'+WEEKDAYS.map((d,i)=>'<option value="'+i+'" '+(preferredWeekday(lang)===i?'selected':'')+'>'+esc(d)+'</option>').join('')+'</select></label></div>';
+}
 
 /* ===== Provas igual escola (espelhado do Meu Chinês 3.1) ===== */
 function hojeISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function semanaChave(){const d=startOfDay(new Date());const seg=new Date(d);seg.setDate(d.getDate()-((d.getDay()+6)%7));return seg.getFullYear()+'-'+String(seg.getMonth()+1).padStart(2,'0')+'-'+String(seg.getDate()).padStart(2,'0')}
+function semanaChave(date=new Date()){const d=startOfDay(date);const seg=new Date(d);seg.setDate(d.getDate()-((d.getDay()+6)%7));return seg.getFullYear()+'-'+String(seg.getMonth()+1).padStart(2,'0')+'-'+String(seg.getDate()).padStart(2,'0')}
 function provaInfo(lang,tipo,stage){
- const chave=tipo==='semanal'?semanaChave():tipo==='mensal'?hojeISO().slice(0,7):'final'+stage;
- let regs=S.quiz.filter(q=>q.lang===lang&&(q.tipo||(q.final?'final':'semanal'))===tipo&&(tipo!=='final'||q.stage===stage)&&(tipo==='final'||!q.chave||q.chave===chave));
+ if(!courseActive(lang))return {pode:false,inactive:true};
+ const windowDate=tipo==='final'?null:examSchedule(lang,tipo);
+ if(windowDate&&!windowDate.current)return {pode:false,aguarda:true,desde:isoDe(windowDate.first)};
+ const chave=tipo==='semanal'?semanaChave(windowDate.current):tipo==='mensal'?isoDe(windowDate.current).slice(0,7):'final'+stage;
+ let regs=S.quiz.filter(q=>{
+  if(q.lang!==lang||(q.tipo||(q.final?'final':'semanal'))!==tipo||(tipo==='final'&&q.stage!==stage))return false;
+  if(tipo==='final')return true;
+  if(q.chave)return q.chave===chave;
+  const a=String(q.data||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!a)return false;
+  const d=new Date(Number(a[3]),Number(a[2])-1,Number(a[1]));
+  return (tipo==='semanal'?semanaChave(d):isoDe(d).slice(0,7))===chave;
+ });
  if(tipo==='final'){
   const cyc=S.examCycles[lang+stage]||{ciclo:1,desde:''};
   regs=regs.filter(q=>(q.ciclo||1)===cyc.ciclo);
@@ -267,6 +327,8 @@ function provaInfo(lang,tipo,stage){
  return{pode:true,recuperacao:regs.length===1,chave,tentativas:regs.length}}
 function provaBotao(lang,tipo,stage,label){
  const inf=provaInfo(lang,tipo,stage);
+ if(inf.inactive)return '<button class="ghost" disabled>'+esc(label)+' · curso inativo</button>';
+ if(inf.aguarda)return '<button class="ghost" disabled>'+esc(label)+' · '+courseDate(inf.desde)+'</button>';
  if(!inf.pode)return `<button class="ghost" disabled>${inf.aprovada?'✅':inf.repete?'🌿':''} ${label}${inf.repete?' · repete o ano, tenta de novo em '+inf.desde.split('-').reverse().join('/'):' · encerrada'}</button>`;
  return `<button class="${inf.recuperacao?'s':''}" onclick="startQuiz(${stage||'null'},'${tipo}')">${inf.recuperacao?'🔁 Recuperação · ':''}${label}</button>`}
 
@@ -302,9 +364,9 @@ async function toggleRec(btn){if(rec){rec.stop();return}
 function playRec(){if(recUrl)new Audio(recUrl).play()}
 function phraseCard(p){return `<div class="word"><div class="pron">${esc(p[1])}</div><div class="phrase">${esc(p[0])}</div><div class="mu">${esc(p[2])}</div>${p[3]?`<div class="mu">💡 ${esc(p[3])}</div>`:''}
  <div class="row" style="margin-top:8px"><button class="${L().color}" onclick="speak('${esc(p[0]).replace(/'/g,"\\'")}')">🔊 Ouvir e repetir</button><button class="s" onclick="speak('${esc(p[0]).replace(/'/g,"\\'")}',true)">Devagar</button><button class="ghost" onclick="toggleRec(this)">🎙️ Gravar minha voz</button><button class="ghost playrec" style="display:none" onclick="playRec()">▶️ Minha voz</button></div></div>`}
-function langPick(){return '<div class="langpick">'+Object.keys(LANGS).map(function(k){return '<button class="'+(S.lang===k?'on-'+k:'')+'" onclick="setLang(\''+k+'\')">'+LANGS[k].flag+' '+LANGS[k].name+'</button>'}).join('')+'</div>'}
+function langPick(){return '<div class="langpick" aria-label="Escolha um idioma">'+Object.keys(LANGS).map(k=>'<button type="button" class="'+(S.lang===k?'on-'+k:'')+'" aria-pressed="'+(S.lang===k)+'" onclick="'+call('setLang',k)+'"><span>'+esc(LANGS[k].flag+' '+LANGS[k].name)+'</span><small class="lang-state-'+courseStatus(k)+'">'+statusText(k)+'</small></button>').join('')+'</div>'}
 function setLang(l){if(!LANGS[l])return;S.lang=l;lessonOpen=null;flashIdx=0;quiz=null;extraQ=null;extraMode='menu';save();render()}
-function streak(){let n=0;const d=new Date();while(S.days[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n}
+function streak(){let n=0;const d=new Date();while(S.days[isoDe(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function wordOfDay(){const dict=L().dict.filter(w=>isOpen(S.lang,wordStage(w)));const day=Math.floor(Date.now()/864e5);return dict[day%dict.length]}
 function vInicio(){const w=wordOfDay();const doneN=L().lessons.filter((_,i)=>S.done[S.lang+i]).length;
  return `${langPick()}${celebrationCard()}
@@ -355,7 +417,7 @@ function vRevisao(){const due=dueWords();if(!due.length)return `${langPick()}<di
  <div class="card"><h2>📝 Provinha</h2><p class="mu">10 perguntinhas das etapas abertas, nota de 0 a 10 no boletim com a data. Próxima provinha semanal: <b>${fmtExamDate(nextWeekly(S.lang))}</b> — ${countdownText(nextWeekly(S.lang),'provinha semanal')} Prova igual escola: passou encerra, não passou só uma recuperação.</p><div class="row">${provaBotao(S.lang,'semanal',null,'📝 Provinha da semana')}${provaBotao(S.lang,'mensal',null,'🎓 Prova do mês')}${STAGES.filter(st=>isOpen(S.lang,st.n)).map(st=>provaBotao(S.lang,'final',st.n,'📝 Final da Etapa '+st.n)).join('')}</div></div>`}
 function answerSrs(word,ok){const k=S.lang+word;const cur=S.srs[k]||{step:0};const steps=[1,3,7,30];
  if(!ok){const w=L().dict.find(x=>x[0]===word);idiomaEvento(S.lang,'Revisão',word,w?w[2]:'','Ainda não lembrei',false)}cur.step=ok?Math.min(cur.step+1,3):0;cur.due=Date.now()+steps[cur.step]*864e5;S.srs[k]=cur;flashShow=false;touchDay();save();render()}
-function startQuiz(stage,tipo){tipo=tipo||(stage?'final':'semanal');const inf=provaInfo(S.lang,tipo,stage);if(!inf.pode){alert(inf.repete?'Você repete o ano letivo desta etapa, sem perder progresso. Estuda mais um pouquinho e tenta de novo a partir de '+inf.desde.split('-').reverse().join('/')+'. 🌸':'Esta prova já encerrou, igual escola. 🌸');return}const pool=stage?stageWords(S.lang,stage):L().dict.filter(w=>isOpen(S.lang,wordStage(w)));
+function startQuiz(stage,tipo){tipo=tipo||(stage?'final':'semanal');const inf=provaInfo(S.lang,tipo,stage);if(!inf.pode){if(inf.inactive||inf.aguarda){alert(inf.inactive?'Inicie ou retome este idioma primeiro.':'Avaliação disponível em '+courseDate(inf.desde)+'.');return}alert(inf.repete?'Você repete o ano letivo desta etapa, sem perder progresso. Estuda mais um pouquinho e tenta de novo a partir de '+inf.desde.split('-').reverse().join('/')+'. 🌸':'Esta prova já encerrou, igual escola. 🌸');return}const pool=stage?stageWords(S.lang,stage):L().dict.filter(w=>isOpen(S.lang,wordStage(w)));
  const n=stage?Math.min(20,pool.length):Math.min(10,pool.length);
  const dict=[...pool].sort(()=>Math.random()-.5).slice(0,n);
  quiz={i:0,score:0,final:stage||null,tipo,info:inf,lang:S.lang,qs:dict.map(w=>{const others=pool.filter(x=>x!==w);const opts=[w,...others.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);return{w,opts,picked:null}})};tab='revisao';render()}
@@ -418,7 +480,7 @@ function planFocus(lang){
  for(let i=0;i<Math.min(idxHoje,42);i++)if(!planDayDone(lang,i))return i;
  return Math.min(Math.max(idxHoje,0),41)}
 function togglePlanCheck(id){const i=S.planChecks.indexOf(id);if(i>=0)S.planChecks.splice(i,1);else S.planChecks.push(id);touchDay();save();render()}
-function comecarPlano(){S.planStart[S.lang]=hojeISO();if(!S.planChecks.includes('marco-'+S.lang+'-comecou'))S.planChecks.push('marco-'+S.lang+'-comecou');save();render()}
+function comecarPlano(){startLanguage(S.lang)}
 function traveiHoje(idx){const k=S.lang+':'+idx;if(!S.planTravas.includes(k))S.planTravas.push(k);save();render()}
 function lapItem(lang,id){return S.planItems[lang+id]||{saiu:0,volta:'',aposentado:false}}
 function lapResponder(id,ok){const k=S.lang+id;const it=lapItem(S.lang,id);
@@ -475,7 +537,7 @@ function vBoletim(){const rows=['en','ko','es','ja'].map(l=>{const done=L2(l).le
  <table><tr><th>Idioma</th><th>Lições</th><th>Palavras</th><th>Melhor nota</th></tr>${rows}</table>
  ${stageRows}
  <p class="mu">🌸 Sequência atual: ${streak()} dia(s)</p></div>
- <div class="card"><h2>📅 Próximas provas</h2>${['en','ko','es','ja'].map(l=>`<div class="word"><b>${L2(l).flag} ${L2(l).name}</b><div class="mu">📝 Provinha semanal: ${fmtExamDate(nextWeekly(l))} (${daysUntil(nextWeekly(l))===0?'hoje':'em '+daysUntil(nextWeekly(l))+' dia(s)'})</div><div class="mu">🎓 Prova maior do mês: ${fmtExamDate(nextMonthly(l))} (${daysUntil(nextMonthly(l))===0?'hoje':'em '+daysUntil(nextMonthly(l))+' dia(s)'})</div></div>`).join('')}<p class="mu">Datas tipo escola, pra se preparar estudando um pouquinho mais — sem cobrança, e pular pode.</p></div>
+ <div class="card"><h2>📅 Próximas provas</h2>${['en','ko','es','ja'].map(examOverview).join('')}</div>
  <div class="card"><h2>📝 Provinhas feitas</h2>${S.quiz.length?S.quiz.slice().reverse().map(q=>`<div class="word row" style="justify-content:space-between"><span>${L2(q.lang).flag} ${L2(q.lang).name}${q.final?' · final da Etapa '+q.stage:''} · ${esc(q.data)}</span><b>${q.nota.toFixed(1).replace('.',',')}</b></div>`).join(''):'<p class="mu">Nenhuma ainda — quando quiser, em ☰ Menu → 🔁 Revisão.</p>'}</div>`}
 function L2(l){return LANGS[l]}
 
@@ -643,13 +705,13 @@ const LY=['en','ko','es','ja'], SECTION_NAMES={intro:'Explicação',words:'Vocab
 let courseStage='intro',courseFavOnly=false,courseSearch='',gramSearch='',grammarOpen=null,reviewMode='agenda',courseRun=null,tipOpen=null,tipEditing=false,tipSearch='',paperMode='guided',suppSearch='',suppOnlyFav=false;
 function nowEvents(){return Array.isArray(S.courseEvents)?S.courseEvents:[]}
 function lastEvent(pred){return nowEvents().filter(e=>e.lang===S.lang&&pred(e)).sort((a,b)=>b.ts-a.ts||b.id.localeCompare(a.id))[0]||null}
-function courseEvent(kind,props={}){const ts=Date.now();S.courseEvents=nowEvents();S.courseEvents.push({id:'mi-'+ts+'-'+Math.random().toString(36).slice(2,10),ts,day:hojeISO(),lang:S.lang,kind,...props});touchDay();save()}
+function courseEvent(kind,props={}){if(!courseActive(S.lang))return;const ts=Date.now();S.courseEvents=nowEvents();S.courseEvents.push({id:'mi-'+ts+'-'+Math.random().toString(36).slice(2,10),ts,day:hojeISO(),lang:S.lang,kind,...props});touchDay();save()}
 function courseFlag(kind,i){const e=lastEvent(x=>x.kind===kind&&x.lesson===i);return !!(e&&e.value)}
 function courseSetFlag(kind,i){courseEvent(kind,{lesson:i,value:!courseFlag(kind,i)});render()}
-function completeLesson(i){S.done[S.lang+i]=true;courseEvent('complete',{lesson:i,value:true});render()}
+function completeLesson(i){if(!courseActive(S.lang))return;S.done[S.lang+i]=true;courseEvent('complete',{lesson:i,value:true});render()}
 function courseOrder(){return S.lang==='ja'?[8,0,1,2,3,4,9,10,11,5,6,7,...Array.from({length:L().lessons.length-12},(_,i)=>i+12)]:L().lessons.map((_,i)=>i)}
 function nextLessonIdx(){const e=lastEvent(x=>x.kind==='nav'&&!S.done[S.lang+x.lesson]&&L().lessons[x.lesson]);return e?e.lesson:(courseOrder().find(i=>!S.done[S.lang+i])??courseOrder()[0])}
-function openCourse(i,stage='resume'){if(!L().lessons[i])return;stopRecording();tab='aulas';lessonOpen=i;courseRun=null;quiz=null;const e=lastEvent(x=>x.kind==='nav'&&x.lesson===i);
+function openCourse(i,stage='resume'){if(!courseActive(S.lang)||!L().lessons[i])return;stopRecording();tab='aulas';lessonOpen=i;courseRun=null;quiz=null;const e=lastEvent(x=>x.kind==='nav'&&x.lesson===i);
  courseStage=stage==='resume'?(e&&SECTION_NAMES[e.stage]?e.stage:'intro'):stage;courseEvent('nav',{lesson:i,stage:courseStage});render();window.scrollTo(0,0)}
 function chooseStage(stage){if(!SECTION_NAMES[stage])return;stopRecording();courseStage=stage;courseRun=null;courseEvent('nav',{lesson:lessonOpen,stage});render();window.scrollTo(0,0)}
 function lessonBack(){stopRecording();lessonOpen=null;courseRun=null;render();window.scrollTo(0,0)}
@@ -668,9 +730,35 @@ function phraseCard(p){return '<div class="word phrase-card"><div class="phrase"
 function examples(items,record=false){return items.map(p=>'<div class="word phrase-card"><div class="phrase">'+esc(p[0])+'</div>'+(p[1]&&readingEnabled()?'<div class="pron reading">'+esc(p[1])+'</div>':'')+'<p class="translation">'+esc(p[2])+'</p>'+(p[3]?'<p class="mu">'+esc(p[3])+'</p>':'')+speakBtns(p[0],record)+'</div>').join('')}
 function readingButton(){return btn(readingEnabled()?'Ocultar leitura auxiliar':'Mostrar leitura auxiliar','toggleReading')}
 function profileStatus(){return window.miAccountEmail?'Conta: '+window.miAccountEmail:'Modo visitante • progresso neste aparelho'}
+function startLanguage(lang){
+ if(!LANGS[lang]||courseActive(lang))return;
+ const old=courseState(lang),today=hojeISO();
+ S.courseActivation[lang]={state:'active',start:old?.start||today,anchor:today,updated:Math.max(Date.now(),(old?.updated||0)+1)};
+ if(!S.planStart[lang])S.planStart[lang]=today;
+ S.lang=lang;resetUI();save();render();window.scrollTo(0,0);
+}
+function pauseLanguage(lang){
+ if(!courseActive(lang)||!confirm('Pausar '+LANGS[lang].name+'? Aulas, anotações e notas serão mantidas. As tarefas e provas ficam suspensas até você retomar.'))return;
+ const old=courseState(lang);
+ S.courseActivation[lang]={...old,state:'paused',pausedAt:hojeISO(),updated:Math.max(Date.now(),(old.updated||0)+1)};
+ resetUI();save();render();window.scrollTo(0,0);
+}
+function hasSavedProgress(lang){return Object.keys(S.done).some(k=>k.startsWith(lang)&&S.done[k])||S.quiz.some(q=>q.lang===lang)||nowEvents().some(e=>e.lang===lang&&['complete','nav','assessment','daily','reviewed'].includes(e.kind))||Object.keys(S.known).some(k=>k.startsWith(lang)&&S.known[k])}
+function courseGate(){
+ const lang=S.lang,state=courseState(lang),paused=courseStatus(lang)==='paused',old=hasSavedProgress(lang);
+ return langPick()+'<div class="card hero course-gate"><span class="course-state '+(paused?'paused':'')+'">'+statusText(lang)+'</span><div class="eyebrow top-gap">'+esc(L().flag+' '+L().name)+'</div><h2>'+(paused?'Seu curso está pausado':'Pronto para iniciar '+esc(L().name)+'?')+'</h2><p class="mu">'+(paused?'Retome do ponto em que parou. Seu progresso continua salvo. O calendário será reprogramado a partir de hoje.':'Comece quando quiser. Nenhuma tarefa ou prova conta antes de iniciar este idioma.')+'</p>'+
+ '<div class="course-stats"><div><strong>'+(paused||old?L().lessons.filter((_,i)=>S.done[lang+i]).length+'/'+L().lessons.length:L().lessons.length)+'</strong><span>'+(paused||old?'Aulas concluídas':'Aulas disponíveis')+'</span></div><div><strong>10–30 min</strong><span>Tempo diário ajustável</span></div></div>'+
+ (state?'<p class="mu">Início original: '+courseDate(state.start)+'</p>':old?'<p class="mu">Há progresso anterior salvo. Ele será mantido ao iniciar a programação.</p>':'')+
+ btn(paused?'Retomar curso':'Iniciar curso','startLanguage',[lang],'primary')+'<p class="mu">Somente este idioma será ativado. As provas são programadas após os primeiros 7 e 30 dias, no dia escolhido, e não há acúmulo de atividades atrasadas.</p></div>'+
+ '<div class="card link-list">'+listLink('conta','Minha conta',profileStatus())+'</div>';
+}
+function courseScheduleSummary(){
+ const a=courseState(S.lang);
+ return '<div class="card"><div class="schedule-summary"><div><span class="course-state active">Em andamento</span><small>Início: '+courseDate(a.start)+(a.anchor!==a.start?' · retomado em '+courseDate(a.anchor):'')+'</small></div>'+btn('Pausar curso','pauseLanguage',[S.lang])+'</div><p class="mu">Seu plano é renovado diariamente, sem acumular atrasos. O calendário de provas acompanha este idioma.</p></div>';
+}
 function vInicio(){const n=L().lessons.filter((_,i)=>S.done[S.lang+i]).length,i=nextLessonIdx(),tasks=dayTasks(),done=tasks.filter(x=>dailyDone(x[0])).length,w=wordOfDay();
  return langPick()+celebrationCard()+'<div class="card hero"><div class="eyebrow">'+esc(L().flag+' '+L().name)+'</div><h2>'+esc(({en:'Hello!',es:'¡Hola!',ko:'안녕하세요!',ja:'こんにちは！'})[S.lang])+'</h2><p class="mu">Aprenda no seu ritmo, uma aula de cada vez.</p><div class="course-stats"><div><strong>'+n+'/'+L().lessons.length+'</strong><span>Aulas concluídas</span></div><div><strong>'+dueWords().length+'</strong><span>Palavras a revisar</span></div></div>'+progress(n,L().lessons.length)+'<div class="focus"><small>Continue de onde parou</small><b>'+esc(L().lessons[i].t)+'</b>'+btn('Continuar aula →','openCourse',[i,'resume'],'primary')+'</div></div>'+
- '<div class="card"><h2>Estudo de hoje</h2><p class="mu">'+done+' de '+tasks.length+' atividades · '+planMinutes()+' min</p>'+progress(done,tasks.length)+'<div class="row top-gap">'+jump('estudos','Abrir plano do dia','primary')+jump('revisao','Revisar')+'</div></div>'+
+ '<div class="card"><div class="schedule-summary"><span class="course-state active">Em andamento</span><span class="mu">Início: '+courseDate(courseState(S.lang).start)+'</span></div><h2>Estudo de hoje</h2><p class="mu">'+done+' de '+tasks.length+' atividades · '+planMinutes()+' min</p>'+progress(done,tasks.length)+'<div class="row top-gap">'+jump('estudos','Abrir plano do dia','primary')+jump('revisao','Revisar')+'</div></div>'+
  '<div class="card"><h2>Palavra do dia</h2><div class="word"><div class="phrase">'+esc(w[0])+'</div><p class="mu">'+esc(w[2])+'</p>'+speakBtns(w[0])+'</div></div>'+
  '<div class="card link-list">'+listLink('biblioteca','Biblioteca','Regrinhas, vocabulário, escrita e dicas')+listLink('boletim','Meu progresso','Aulas e resultados')+listLink('conta','Minha conta',profileStatus())+'</div>';
 }
@@ -728,7 +816,7 @@ function lessonQuestions(i){const arr=[mkQuestion(i,'translation',0),mkQuestion(
 function latestAnswers(){const m={};nowEvents().filter(e=>e.lang===S.lang&&e.kind==='answer').sort((a,b)=>a.ts-b.ts||a.id.localeCompare(b.id)).forEach(e=>m[e.qid]=e);return Object.values(m)}
 function courseMissed(){return latestAnswers().filter(e=>!e.ok&&e.question)}
 function weekKey(){const d=startOfDay(new Date());d.setDate(d.getDate()-(d.getDay()+6)%7);return isoDe(d)}
-function beginCourseQuiz(scope,i=null){let qs;if(scope==='lesson')qs=lessonQuestions(i);else if(scope==='grammar')qs=COURSE_META[S.lang][i].q?[mkQuestion(i,'grammar'),mkQuestion(i,'translation'),mkQuestion(i,'writing',1)]:lessonQuestions(i);else if(scope==='errors')qs=courseMissed().slice(0,10).map(e=>({...e.question,opts:e.question.opts?idiomaShuffle(e.question.opts):null}));else{let indices=L().lessons.map((_,i)=>i).filter(i=>S.done[S.lang+i]);if(!indices.length)indices=[0,1];qs=idiomaShuffle(indices.flatMap(lessonQuestions)).slice(0,10)}
+function beginCourseQuiz(scope,i=null){if(!courseActive(S.lang))return;let qs;if(scope==='lesson')qs=lessonQuestions(i);else if(scope==='grammar')qs=COURSE_META[S.lang][i].q?[mkQuestion(i,'grammar'),mkQuestion(i,'translation'),mkQuestion(i,'writing',1)]:lessonQuestions(i);else if(scope==='errors')qs=courseMissed().slice(0,10).map(e=>({...e.question,opts:e.question.opts?idiomaShuffle(e.question.opts):null}));else{let indices=L().lessons.map((_,i)=>i).filter(i=>S.done[S.lang+i]);if(!indices.length)indices=[0,1];qs=idiomaShuffle(indices.flatMap(lessonQuestions)).slice(0,10)}
  if(!qs.length)return;courseRun={scope,lesson:i,questions:qs,index:0,score:0,answered:null,finished:false};quiz=null;render();window.scrollTo(0,0)}
 function courseAnswer(v){if(!courseRun||courseRun.answered||courseRun.finished)return;const q=courseRun.questions[courseRun.index],ok=idiomaNorm(v)===idiomaNorm(q.answer);courseRun.answered={v,ok};if(ok)courseRun.score++;courseEvent('answer',{qid:q.qid,skill:q.kind,question:q,ok});render()}
 function courseTextAnswer(){const e=$('#courseAnswer');if(e&&e.value.trim())courseAnswer(e.value)}
@@ -751,8 +839,8 @@ function taskJump(k){if(k==='review')goTab('revisao');else if(k==='lesson')openC
 function development(){const a=latestAnswers();return [['translation','Vocabulário e compreensão'],['grammar','Gramática'],['listen','Escuta'],['writing','Escrita digital']].map(([k,t])=>{const r=a.filter(x=>x.skill===k),n=r.filter(x=>x.ok).length;return '<div class="word"><div class="row split"><b>'+t+'</b><span class="mu">'+(r.length?n+'/'+r.length:'Sem dados ainda')+'</span></div>'+progress(n,r.length)+'</div>'}).join('')+'<p class="mu">Prática oral: '+L().lessons.filter((_,i)=>courseFlag('oral',i)).length+' aulas · Papel: '+L().lessons.filter((_,i)=>courseFlag('paper',i)).length+' aulas. Marcações pessoais, sem nota automática.</p>'}
 function vEstudos(){if(courseRun&&courseRun.scope==='weekly')return langPick()+courseQuizHTML();
  const tasks=dayTasks(),n=tasks.filter(t=>dailyDone(t[0])).length,w=lastEvent(e=>e.kind==='assessment'&&e.scope==='weekly'&&e.week===weekKey());
- return pageHeader('Estudos','Plano diário de '+L().name+' · '+new Date().toLocaleDateString('pt-BR'))+'<div class="card"><h2>Seu estudo de hoje</h2><div class="stage-tabs">'+[10,15,30].map(v=>btn(v+' min','setMinutes',[v],planMinutes()===v?'primary':'ghost')).join('')+'</div><p class="mu">'+n+' de '+tasks.length+' atividades</p>'+progress(n,tasks.length)+tasks.map(t=>'<div class="task-row"><label><input type="checkbox" '+(dailyDone(t[0])?'checked':'')+' onchange="dailyCheck(\''+t[0]+'\',this.checked)"><span><b>'+t[1]+'</b><small>'+t[2]+' min</small></span></label>'+btn('Abrir','taskJump',[t[0]],'s')+'</div>').join('')+'</div>'+
- '<div class="card"><h2>Desafio semanal</h2><p class="mu">'+(w?'Nesta semana: '+w.score+'/'+w.total+' respostas corretas.':'Uma avaliação curta das aulas concluídas ou das primeiras aulas.')+'</p>'+btn(w?'Refazer desafio':'Iniciar desafio','beginCourseQuiz',['weekly',null],'primary')+'</div><div class="card link-list">'+listLink('revisao','Revisão direcionada',courseMissed().length+' erros de aula · '+idiomaErros().length+' erros de prática')+listLink('pratica','Prática ativa','Diálogos, compreensão, ditado e montagem de frases')+'</div>'+section('Meu desenvolvimento',development())+section('Lapidação adaptativa',lapidacaoHTML());
+ return pageHeader('Estudos','Plano diário de '+L().name+' · '+new Date().toLocaleDateString('pt-BR'))+courseScheduleSummary()+'<div class="card"><h2>Seu estudo de hoje</h2><div class="stage-tabs">'+[10,15,30].map(v=>btn(v+' min','setMinutes',[v],planMinutes()===v?'primary':'ghost')).join('')+'</div><p class="mu">'+n+' de '+tasks.length+' atividades</p>'+progress(n,tasks.length)+tasks.map(t=>'<div class="task-row"><label><input type="checkbox" '+(dailyDone(t[0])?'checked':'')+' onchange="dailyCheck(\''+t[0]+'\',this.checked)"><span><b>'+t[1]+'</b><small>'+t[2]+' min</small></span></label>'+btn('Abrir','taskJump',[t[0]],'s')+'</div>').join('')+'</div>'+
+ examCalendarCard()+'<div class="card"><h2>Desafio semanal (prática livre)</h2><p class="mu">'+(w?'Nesta semana: '+w.score+'/'+w.total+' respostas corretas.':'Uma avaliação curta das aulas concluídas ou das primeiras aulas.')+'</p>'+btn(w?'Refazer desafio':'Iniciar desafio','beginCourseQuiz',['weekly',null],'primary')+'</div><div class="card link-list">'+listLink('revisao','Revisão direcionada',courseMissed().length+' erros de aula · '+idiomaErros().length+' erros de prática')+listLink('pratica','Prática ativa','Diálogos, compreensão, ditado e montagem de frases')+'</div>'+section('Meu desenvolvimento',development())+section('Lapidação adaptativa',lapidacaoHTML());
 }
 function vBiblioteca(){return pageHeader('Biblioteca','Materiais de consulta de '+L().name)+'<div class="card link-list">'+listLink('gramatica','Regrinhas','Gramática por nível e prática direcionada')+listLink('dict','Dicionário','Palavras básicas, favoritos e domínio')+listLink('vocab','Vocabulário do curso','Expressões de todas as aulas, por tema')+listLink('escrita',S.lang==='ja'?'Hiragana, katakana e kanji':S.lang==='ko'?'Hangul e pronúncia':'Pronúncia e escrita','Sons, leitura e material de consulta')+listLink('papel','Caderno imprimível','Folhas A4 para escrever no papel')+listLink('dicas','Dicas e anotações','Consulte, edite e guarde suas observações')+listLink('pratica','Diálogos e prática','Converse em situações do dia a dia')+'</div><div class="card"><h2>Frases úteis</h2>'+examples(L().kit)+'</div>'}
 function setSupp(v){suppSearch=v;render();const e=$('#suppSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
@@ -794,7 +882,7 @@ const BOTTOM_TABS=TAB_LABELS.slice(0,5);
 render=function(){checkUnlocks();const active=SUBTABS.includes(tab)?'biblioteca':tab;
  $('#drawerItems').innerHTML=TAB_LABELS.map(([t,label])=>'<button type="button" class="drawer-item '+(active===t?'on':'')+'" '+(active===t?'aria-current="page"':'')+' onclick="'+call('goTab',t)+'"><span aria-hidden="true">'+TAB_ICONS[t]+'</span>'+label+'</button>').join('');
  const views={inicio:vInicio,aulas:vAulas,estudos:vEstudos,dict:vDict,revisao:vRevisao,dicas:vDicas,gramatica:vIdiomaGramatica,pratica:vIdiomaPratica,boletim:vBoletim,biblioteca:vBiblioteca,vocab:vVocab,escrita:vEscrita,papel:vPapel,conta:vConta};
- $('#app').innerHTML=quiz?originalQuiz():(views[tab]||vInicio)();
+ $('#app').innerHTML=!['conta','boletim'].includes(tab)&&!courseActive(S.lang)?courseGate():(quiz?originalQuiz():(views[tab]||vInicio)());
  $('#bottomNav').innerHTML=BOTTOM_TABS.map(([t,label])=>'<button '+(active===t?'class="active" aria-current="page"':'')+' onclick="'+call('goTab',t)+'"><span aria-hidden="true">'+TAB_ICONS[t]+'</span>'+label+'</button>').join('');
  if(tab==='conta'&&window.fbRender)window.fbRender();
 };

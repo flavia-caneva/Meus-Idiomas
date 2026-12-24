@@ -1,6 +1,6 @@
-/* Meus Idiomas 2.0 — cache offline dos recursos públicos do aplicativo.
+/* Meus Idiomas 2.1 — cache offline dos recursos públicos do aplicativo.
    Nunca interceptar requisições do Firebase Auth ou Firestore. */
-const CACHE='meus-idiomas-v8';
+const CACHE='meus-idiomas-v9';
 const ARQUIVOS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const STATIC=new Set(ARQUIVOS.map(a=>new URL(a,self.registration.scope).href));
 const HOME=new URL('index.html',self.registration.scope).href;
