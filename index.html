@@ -6,7 +6,7 @@
 <title>Meus Idiomas</title>
 <meta name="app-version" content="1.7">
 <meta name="theme-color" content="#1d4ed8">
-<meta name="description" content="Meus Idiomas — inglês e coreano para a Fānghuá, no mesmo jeitinho do Meu Chinês">
+<meta name="description" content="Meus Idiomas — inglês, coreano e espanhol para a Fānghuá, no mesmo jeitinho do Meu Chinês">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -61,13 +61,13 @@ a{color:var(--blue);font-weight:700}
 </style>
 </head>
 <body>
-<header><button id="btnMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLateral" onclick="openMenu()"><span class="ico" aria-hidden="true">☰</span><span class="rot">Menu</span></button><div><h1>🌍 Meus Idiomas</h1><p>Inglês e coreano, no jeitinho do Meu Chinês — ouvir, repetir, sem cobrança 🌸</p></div></header>
+<header><button id="btnMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLateral" onclick="openMenu()"><span class="ico" aria-hidden="true">☰</span><span class="rot">Menu</span></button><div><h1>🌍 Meus Idiomas</h1><p>Inglês, coreano e espanhol, no jeitinho do Meu Chinês — ouvir, repetir, sem cobrança 🌸</p></div></header>
 <div class="scrim" id="menuScrim" aria-hidden="true" onclick="closeMenu()"></div>
 <nav class="drawer" id="menuLateral" aria-label="Menu principal" aria-hidden="true" inert>
 <div class="drawer-head"><b>🌍 Meus Idiomas</b><button id="btnFecharMenu" type="button" aria-label="Fechar menu" onclick="closeMenu()">✕</button></div>
 <div id="drawerItems"></div><p class="mu" style="padding:10px 14px">Versão 1.7 · Três idiomas e prática</p>
 </nav>
-<div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês e coreano, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
+<div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês, coreano e espanhol, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
 <main id="app"></main>
 <script>
 const $=s=>document.querySelector(s);
