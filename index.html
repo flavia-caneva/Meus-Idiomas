@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="1.7">
-<meta name="theme-color" content="#1d4ed8">
-<meta name="description" content="Meus Idiomas — inglês, coreano e espanhol para a Fānghuá, no mesmo jeitinho do Meu Chinês">
+<meta name="app-version" content="2.0">
+<meta name="theme-color" content="#17334c">
+<meta name="description" content="Meus Idiomas — cursos de inglês, coreano, espanhol e japonês">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -58,23 +58,44 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
 .hangul div{background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:8px 2px}
 .hangul b{font-size:22px;display:block}.hangul span{font-size:12px;color:var(--mu)}
 a{color:var(--blue);font-weight:700}
+/* Mobile-first course design: restrained blue, white and navy, with language accents */
+:root{--blue:#254f78;--blue2:#183752;--gold:#b77928;--bg:#f4f6f8;--card:#fff;--ink:#192b3c;--mu:#576a79;--line:#d9e3eb;--en:#254f78;--ko:#a83b56}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{position:sticky;top:0;z-index:20;background:#17334c;box-shadow:0 1px 8px #162f4920;padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
+header h1{font-size:20px;font-weight:750;letter-spacing:-.3px}header p{font-size:12px;color:#dae6ef;margin:0}
+#btnMenu{width:44px;height:44px;min-height:44px;border-radius:11px}#btnMenu .rot{font-size:9px}
+main{max-width:780px;padding:16px 14px}.card{padding:18px;border-radius:17px;box-shadow:0 3px 14px #243e5010;margin-bottom:14px}.card h2{font-size:20px;line-height:1.3;letter-spacing:-.35px}h3{font-size:16px;margin:15px 0 7px}p{margin:8px 0 12px}
+button{min-height:43px;border-radius:10px;padding:9px 13px;font-size:14px;font-weight:650;transition:background .15s}button.primary{background:#254f78;color:white;border:1px solid #254f78}button.s{background:#e7eff6;color:#244a6a}button.ghost{border:1px solid var(--line);color:#254f78;background:white}button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c18f43;outline-offset:2px}
+input,textarea,select{color:var(--ink);background:white;min-height:43px}input[type=checkbox]{min-height:auto;width:18px;height:18px;accent-color:var(--blue)}label{font-size:14px;font-weight:650}button.ja{background:#9a3851;color:#fff}
+.langpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px}.langpick button{background:#fff;color:#536777;font-size:12px;padding:11px 3px;min-height:48px;border:1px solid var(--line);white-space:nowrap}.langpick button.on-en,.langpick button.on-ko,.langpick button.on-es,.langpick button.on-ja{background:#e8f0f6;color:#183752;border:2px solid #477095;box-shadow:0 2px 5px #254f7816}.langpick button.on-ja{border-color:#9a3851;background:#fcecf0}.langpick button.on-ko{border-color:#a83b56;background:#fcecf0}.langpick button.on-es{border-color:#a16207;background:#fff1db}
+.drawer{width:min(84vw,320px);padding-top:calc(18px + env(safe-area-inset-top));overflow:auto}.drawer-item{font-size:15px;min-height:48px}.drawer-item span{font-size:23px;font-weight:400;width:25px;text-align:center}.drawer-item.on{background:#e7eff6;box-shadow:none}.drawer-head b{font-size:19px}
+#bottomNav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-evenly;z-index:19;border-top:1px solid var(--line);background:#fff;padding:5px max(4px,env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-right));box-shadow:0 -3px 14px #20344a10}
+#bottomNav button{background:transparent;color:#677b8b;font-size:11px;font-weight:650;padding:4px 3px;min-height:52px;flex:1;max-width:144px;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:10px}#bottomNav button span{font-size:24px;line-height:1.2}#bottomNav button.active{color:#254f78;background:#e7eff6}
+.page-heading{margin:8px 0 18px}.page-heading h2{font-size:25px;letter-spacing:-.7px;margin:0}.page-heading p{color:var(--mu);font-size:14px;margin:4px 0 0}
+.hero{background:linear-gradient(145deg,#fff,#edf3f8);border-color:#d5e2ec}.hero h2{font-size:27px;margin-top:5px}.eyebrow{text-transform:none;font-size:13px;letter-spacing:.2px;font-weight:750;color:#476b8c}.course-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.course-stats div{padding:10px 12px;border:1px solid #d6e3ed;border-radius:11px;background:#fff}.course-stats strong{display:block;font-size:23px;color:var(--blue2);line-height:1.15}.course-stats span{font-size:12px;color:var(--mu)}.focus{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;gap:7px}.focus small{font-size:12px;color:var(--mu)}.focus b{font-size:17px}.focus button{justify-self:start}.bar{height:8px;background:#e2e9ef}.bar i{background:#47779f}.row.split{justify-content:space-between;align-items:center}.top-gap{margin-top:12px}
+.fold{padding:0;overflow:hidden}.fold summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px}.fold summary::-webkit-details-marker,.inner-fold summary::-webkit-details-marker{display:none}.fold>summary:before,.inner-fold>summary:before{content:'›';display:inline-block;color:#52758f;font-size:24px;line-height:1;font-weight:500;transform:rotate(0);margin-right:8px}.fold[open]>summary:before,.inner-fold[open]>summary:before{transform:rotate(90deg)}.fold>summary .count{margin-left:auto;font-size:12px;color:var(--mu);font-weight:550}.fold-body{padding:0 18px 14px}.inner-fold{border-top:1px solid var(--line);padding:11px 0}.inner-fold>summary{cursor:pointer;font-weight:680;list-style:none}.inner-fold>summary:before{font-size:18px}.lesson-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:13px 0;border-top:1px solid #e7edf2}.lesson-row b{font-size:14px}.lesson-row small,.task-row small{display:block;color:var(--mu);font-size:12px;margin-top:3px}.lesson-row .row{flex-wrap:nowrap;gap:5px;flex-shrink:0}.lesson-row button{padding:7px 9px}.stage-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.stage-tabs button{flex:1 1 auto;min-height:42px;font-size:13px}.task-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #e7edf2}.task-row:last-child{border:0;padding-bottom:0}.task-row label{display:flex;align-items:center;gap:10px;flex:1}.formula{background:#edf3f8;border-left:3px solid #47779f;border-radius:7px;padding:12px;font-weight:650;margin:12px 0}.translation{font-size:15px;margin:5px 0}.pron.reading{font-size:14px;font-weight:550;color:#55758d}.phrase-card .phrase{font-size:21px;line-height:1.45;overflow-wrap:anywhere}.phrase-card .audio-buttons{margin-top:8px}.audio-buttons button{font-size:12px;min-height:36px}.link-list{padding:3px 16px}.library-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:transparent;color:var(--ink);padding:14px 0;border-bottom:1px solid #e5ebf0;border-radius:0}.library-link:last-child{border-bottom:0}.library-link span:last-child{font-size:23px;color:#69879f}.library-link small{display:block;color:var(--mu);font-size:12px;font-weight:450;line-height:1.45;padding-top:2px}.library-link b{font-size:15px}.word{border-top-color:#e6edf2}.feedback{margin:12px 0;padding:13px;border-radius:10px}.feedback.ok{background:#e8f6ed;color:#245b3b}.feedback.retry{background:#fff3e0;color:#785122}.score{font-size:42px;font-weight:750;margin:12px 0;color:var(--blue2)}.paper-preview{display:grid;gap:8px;padding:12px;border-radius:8px;background:#f6f8fa;margin:12px 0}.paper-preview div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed #b9c6ce;padding:4px 0}.paper-preview span{font-size:12px;color:var(--mu)}.kana-table td,.kana-table th{text-align:center;padding:3px}.kana-key{display:flex;flex-direction:column;gap:0;align-items:center;width:100%;padding:4px}.kana-key b{font-size:23px;line-height:1.25}.kana-key small{font-size:12px}.chip{background:#e7eff6;color:#254f78}.opt{background:#f7f9fb}.opt.right{opacity:1}.opt.wrong{opacity:1}#printArea{display:none}.mu{color:#576a79}
+@media(max-width:360px){.langpick{grid-template-columns:repeat(2,1fr)}.card{padding:14px}.fold{padding:0}.lesson-row{align-items:flex-start}.lesson-row .row{flex-wrap:wrap;justify-content:flex-end;max-width:95px}}
+@media(print){@page{size:A4;margin:12mm}body{padding:0;background:white;color:#111}body> :not(#printArea){display:none!important}#printArea{display:block!important;color:#111;font-family:Arial,"Noto Sans CJK JP","Noto Sans CJK KR",sans-serif}#printArea h1{font-size:18pt;margin:0 0 5mm}#printArea p{font-size:10pt} .print-row{page-break-inside:avoid;margin:0 0 7mm}.print-model{display:flex;align-items:baseline;gap:4mm;margin-bottom:2mm}.print-model b{font-size:16pt}.print-model span{font-size:10pt}.print-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm}.print-cell{aspect-ratio:1;border:1px solid #999;display:flex;align-items:center;justify-content:center;font-size:28pt;background:linear-gradient(to right,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#ddd 49%,#ddd 51%,transparent 51%)}.print-cell span,.print-lines div{color:#aaa}.print-lines div{border-bottom:1px solid #aaa;height:9mm;font-size:12pt;padding-left:2mm}}
+
 </style>
 </head>
 <body>
-<header><button id="btnMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLateral" onclick="openMenu()"><span class="ico" aria-hidden="true">☰</span><span class="rot">Menu</span></button><div><h1>🌍 Meus Idiomas</h1><p>Inglês, coreano e espanhol, no jeitinho do Meu Chinês — ouvir, repetir, sem cobrança 🌸</p></div></header>
+<header><button id="btnMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuLateral" onclick="openMenu()"><span class="ico" aria-hidden="true">☰</span><span class="rot">Menu</span></button><div><h1>🌍 Meus Idiomas</h1><p>Inglês · coreano · espanhol · japonês</p></div></header>
 <div class="scrim" id="menuScrim" aria-hidden="true" onclick="closeMenu()"></div>
 <nav class="drawer" id="menuLateral" aria-label="Menu principal" aria-hidden="true" inert>
 <div class="drawer-head"><b>🌍 Meus Idiomas</b><button id="btnFecharMenu" type="button" aria-label="Fechar menu" onclick="closeMenu()">✕</button></div>
-<div id="drawerItems"></div><p class="mu" style="padding:10px 14px">Versão 1.7 · Três idiomas e prática</p>
+<div id="drawerItems"></div><p class="mu" style="padding:10px 14px">Versão 2.0 · Quatro idiomas</p>
 </nav>
-<div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês, coreano e espanhol, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
-<main id="app"></main>
+<div id="avisoOffline" role="status" style="display:none;max-width:640px;margin:12px auto 0;padding:0 14px"><div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;font-size:15px">📴 <b>Sem internet agora — tá tudo bem, Fānghuá.</b> Aulas de inglês, coreano, espanhol e japonês, dicionário, dicas, provinhas e seu progresso funcionam aqui no aparelho. Só salvar na nuvem espera a internet voltar. 🌸</div></div>
+<main id="app"></main><nav id="bottomNav" aria-label="Navegação rápida"></nav><div id="printArea" aria-hidden="true"></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=JSON.parse(localStorage.getItem('meus-idiomas-v1')||'{}');
-S.lang=['en','ko','es'].includes(S.lang)?S.lang:'en';S.done=S.done||{};S.known=S.known||{};S.fav=S.fav||{};S.srs=S.srs||{};S.quiz=S.quiz||[];S.myTips=S.myTips||[];S.days=S.days||{};S.unlocked=S.unlocked||{};S.opened=S.opened||{};S.pendingCelebration=S.pendingCelebration||[];S.examPlan=S.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};S.planChecks=Array.isArray(S.planChecks)?S.planChecks:[];S.planStart=S.planStart||{};S.planItems=S.planItems||{};S.planTravas=Array.isArray(S.planTravas)?S.planTravas:[];S.examCycles=S.examCycles||{};
-function save(){localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
+const GUEST_KEY='meus-idiomas-v1';let profileKey=GUEST_KEY;
+function readProfile(key){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return {}}}
+let S=readProfile(profileKey);
+S.lang=['en','ko','es','ja'].includes(S.lang)?S.lang:'en';S.done=S.done||{};S.known=S.known||{};S.fav=S.fav||{};S.srs=S.srs||{};S.quiz=S.quiz||[];S.myTips=S.myTips||[];S.days=S.days||{};S.unlocked=S.unlocked||{};S.opened=S.opened||{};S.pendingCelebration=S.pendingCelebration||[];S.examPlan=S.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};S.planChecks=Array.isArray(S.planChecks)?S.planChecks:[];S.planStart=S.planStart||{};S.planItems=S.planItems||{};S.planTravas=Array.isArray(S.planTravas)?S.planTravas:[];S.examCycles=S.examCycles||{};
+function save(){localStorage.setItem(profileKey,JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
 function touchDay(){const d=new Date().toISOString().slice(0,10);if(!S.days[d]){S.days[d]=1;save()}}
 
 /* ===== Sincronização por UNIÃO (1.6, espelhado do Meu Chinês) =====
@@ -103,6 +124,7 @@ function unirValores(a,b,caminho){caminho=caminho||'';
  if(JSON.stringify(a)===JSON.stringify(b))return unirClonar(a);
  if(a==null)return unirClonar(b);if(b==null)return unirClonar(a);
  if(Array.isArray(a)&&Array.isArray(b))return unirArrays(a,b,caminho);
+ if(unirEhObj(a)&&unirEhObj(b)&&caminho.startsWith('srs.')&&(a.ts||b.ts))return unirClonar((a.ts||0)>=(b.ts||0)?a:b);
  if(unirEhObj(a)&&unirEhObj(b)){var out={},k;
   for(k in a)out[k]=(k in b)?unirValores(a[k],b[k],caminho?caminho+'.'+k:k):unirClonar(a[k]);
   for(k in b)if(!(k in a))out[k]=unirClonar(b[k]);
@@ -117,8 +139,9 @@ function unirValores(a,b,caminho){caminho=caminho||'';
  return unirClonar(a)}
 function unirEstados(local,nuvem){return unirValores(unirEhObj(local)?local:{},unirEhObj(nuvem)?nuvem:{},'')}
 window.unirEstados=unirEstados;
-function garantirCampos(s){s.lang=['en','ko','es'].includes(s.lang)?s.lang:'en';s.done=s.done||{};s.known=s.known||{};s.fav=s.fav||{};s.srs=s.srs||{};s.quiz=Array.isArray(s.quiz)?s.quiz:[];s.myTips=Array.isArray(s.myTips)?s.myTips:[];s.days=s.days||{};s.unlocked=s.unlocked||{};s.opened=s.opened||{};s.pendingCelebration=Array.isArray(s.pendingCelebration)?s.pendingCelebration:[];s.examPlan=s.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};s.planChecks=Array.isArray(s.planChecks)?s.planChecks:[];s.planStart=s.planStart||{};s.planItems=s.planItems||{};s.planTravas=Array.isArray(s.planTravas)?s.planTravas:[];s.examCycles=s.examCycles||{};return s}
+function garantirCampos(s){s.lang=['en','ko','es','ja'].includes(s.lang)?s.lang:'en';s.done=s.done||{};s.known=s.known||{};s.fav=s.fav||{};s.srs=s.srs||{};s.quiz=Array.isArray(s.quiz)?s.quiz:[];s.myTips=Array.isArray(s.myTips)?s.myTips:[];s.days=s.days||{};s.unlocked=s.unlocked||{};s.opened=s.opened||{};s.pendingCelebration=Array.isArray(s.pendingCelebration)?s.pendingCelebration:[];s.examPlan=s.examPlan||{en:{weeklyDay:0},ko:{weeklyDay:0}};s.planChecks=Array.isArray(s.planChecks)?s.planChecks:[];s.planStart=s.planStart||{};s.planItems=s.planItems||{};s.planTravas=Array.isArray(s.planTravas)?s.planTravas:[];s.examCycles=s.examCycles||{};for(const l of ['en','ko','es','ja'])if(!s.examPlan[l])s.examPlan[l]={weeklyDay:0};return s}
 
+S=garantirCampos(S);
 let tab='inicio',lessonOpen=null,dictQ='',dictStage=0,flashIdx=0,flashShow=false,quiz=null;
 </script>
 <script>
@@ -173,13 +196,13 @@ function stageNeed(lang,n){return Math.ceil(stageWords(lang,n).length*0.8)}
 function finalBest(lang,n){const qs=S.quiz.filter(q=>q.lang===lang&&q.final&&q.stage===n);return qs.length?Math.max(...qs.map(q=>q.nota)):null}
 function isOpen(lang,n){return n===1||!!S.unlocked[lang+n]}
 function checkUnlocks(){let changed=false;
- for(const lang of ['en','ko','es'])for(const n of [2,3]){
+ for(const lang of ['en','ko','es','ja'])for(const n of [2,3]){
   if(S.unlocked[lang+n]||!isOpen(lang,n-1))continue;
   const best=finalBest(lang,n-1);
   if(stageKnown(lang,n-1)>=stageNeed(lang,n-1)&&best!==null&&best>=7){
    S.unlocked[lang+n]=true;S.opened[lang+n]=new Date().toLocaleDateString('pt-BR');
    S.pendingCelebration.push({lang,stage:n});changed=true}}
- if(changed){localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
+ if(changed){localStorage.setItem(profileKey,JSON.stringify(S));if(window.fbSave)window.fbSave(S)}
  return changed}
 function missingText(lang,n){const prev=n-1;const falta=Math.max(0,stageNeed(lang,prev)-stageKnown(lang,prev));
  const best=finalBest(lang,prev);const parts=[];
@@ -260,6 +283,7 @@ function pickVoice(lang){const vs=speechSynthesis.getVoices();if(!vs.length)retu
  const score=v=>{const l=(v.lang||'').toLowerCase().replace('_','-');let s=0;
   if(lang==='en-US'){if(l==='en-us')s+=10;else if(l.startsWith('en'))s+=4}
   if(lang==='ko-KR'){if(l==='ko-kr')s+=10;else if(l.startsWith('ko'))s+=4}
+  if(lang==='ja-JP'){if(l==='ja-jp')s+=10;else if(l.startsWith('ja'))s+=4}
   if(lang==='es-MX'){if(l==='es-mx'||l==='es-419')s+=10;else if(l.startsWith('es'))s+=4}
   return s};
  const best=vs.map(v=>[score(v),v]).sort((a,b)=>b[0]-a[0])[0];
@@ -268,12 +292,12 @@ if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
 function speak(text,slow){touchDay();if(!('speechSynthesis' in window)){alert('Seu aparelho não tem voz instalada pra ler.');return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=L().voice;u.rate=slow?0.62:0.85;
  const v=pickVoice(L().voice);if(v)u.voice=v;
- else{u.onstart=()=>{};const w=$('#voiceWarn');if(w)w.style.display='block'}
+ else{const w=$('#voiceWarn');if(w)w.style.display='block';else if(!navigator.onLine){alert('Nenhuma voz local deste idioma foi encontrada. Instale a voz nas configurações de texto para fala do aparelho.');return}}
  speechSynthesis.speak(u)}
 let rec=null,recUrl=null;
 async function toggleRec(btn){if(rec){rec.stop();return}
- try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);const ch=[];
-  rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());recUrl=URL.createObjectURL(new Blob(ch));rec=null;btn.textContent='🎙️ Gravar minha voz';const p=btn.parentElement.querySelector('.playrec');if(p)p.style.display='inline-block'};
+ try{const recordingProfile=profileKey;const st=await navigator.mediaDevices.getUserMedia({audio:true});if(recordingProfile!==profileKey){st.getTracks().forEach(t=>t.stop());return}rec=new MediaRecorder(st);const ch=[];
+  rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());rec=null;if(recordingProfile!==profileKey)return;if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(new Blob(ch));btn.textContent='🎙️ Gravar minha voz';const p=btn.parentElement.querySelector('.playrec');if(p)p.style.display='inline-block'};
   rec.start();btn.textContent='⏹️ Parar gravação'}catch(e){alert('Não consegui usar o microfone. Confira a permissão do navegador.')}}
 function playRec(){if(recUrl)new Audio(recUrl).play()}
 function phraseCard(p){return `<div class="word"><div class="pron">${esc(p[1])}</div><div class="phrase">${esc(p[0])}</div><div class="mu">${esc(p[2])}</div>${p[3]?`<div class="mu">💡 ${esc(p[3])}</div>`:''}
@@ -443,15 +467,15 @@ function vEstudos(){
  <div class="card"><h2>🌸 Como seu plano se adapta</h2>
  <p class="mu">Marcou o dia, o foco avança. Falhou um dia, empurra sem cobrança. Item da lapidação que saiu 2 vezes seguidas aposenta e entra o próximo; o que ainda escapa volta em 2 dias. Travou, o dia seguinte ganha revisão extra. O que já dominou não se retreina — só volta na revisão espaçada de 1, 3, 7 e 30 dias. Tudo salvo no aparelho e sincronizando por união quando houver internet.</p></div>`}
 
-function vBoletim(){const rows=['en','ko','es'].map(l=>{const done=L2(l).lessons.filter((_,i)=>S.done[l+i]).length;const known=L2(l).dict.filter(w=>S.known[l+w[0]]).length;const qs=S.quiz.filter(q=>q.lang===l);const best=qs.length?Math.max(...qs.map(q=>q.nota)):null;
+function vBoletim(){const rows=['en','ko','es','ja'].map(l=>{const done=L2(l).lessons.filter((_,i)=>S.done[l+i]).length;const known=L2(l).dict.filter(w=>S.known[l+w[0]]).length;const qs=S.quiz.filter(q=>q.lang===l);const best=qs.length?Math.max(...qs.map(q=>q.nota)):null;
  return `<tr><td>${L2(l).flag} ${L2(l).name}</td><td>${done}/${L2(l).lessons.length} lições</td><td>${known} já sei</td><td>${best===null?'—':best.toFixed(1).replace('.',',')}</td></tr>`}).join('');
- const stageRows=['en','ko','es'].map(l=>`<h3>${L2(l).flag} ${L2(l).name}</h3><table><tr><th>Etapa</th><th>“Já sei”</th><th>Final</th><th>Abriu</th></tr>${STAGES.map(st=>{const best=finalBest(l,st.n);const tot=stageWords(l,st.n).length;const k=stageKnown(l,st.n);
+ const stageRows=['en','ko','es','ja'].map(l=>`<h3>${L2(l).flag} ${L2(l).name}</h3><table><tr><th>Etapa</th><th>“Já sei”</th><th>Final</th><th>Abriu</th></tr>${STAGES.map(st=>{const best=finalBest(l,st.n);const tot=stageWords(l,st.n).length;const k=stageKnown(l,st.n);
   return `<tr><td>${isOpen(l,st.n)?'🌱':'🔒'} ${esc(st.t)}</td><td>${k}/${tot} (${tot?Math.round(k/tot*100):0}%)</td><td>${best===null?'—':best.toFixed(1).replace('.',',')}</td><td>${st.n===1?'desde o começo':(S.opened[l+st.n]||'—')}</td></tr>`}).join('')}</table>`).join('');
  return `${langPick()}<div class="card"><h2>🎓 Meu boletim</h2><p class="mu">Como ano letivo: nota 7,0 pra passar; passou encerra, não passou só uma recuperação, e na final repete o ano sem perder progresso. A etapa seguinte abre com 80% das palavrinhas “já sei” + provinha final com 7,0 ou mais.</p>
  <table><tr><th>Idioma</th><th>Lições</th><th>Palavras</th><th>Melhor nota</th></tr>${rows}</table>
  ${stageRows}
  <p class="mu">🌸 Sequência atual: ${streak()} dia(s)</p></div>
- <div class="card"><h2>📅 Próximas provas</h2>${['en','ko','es'].map(l=>`<div class="word"><b>${L2(l).flag} ${L2(l).name}</b><div class="mu">📝 Provinha semanal: ${fmtExamDate(nextWeekly(l))} (${daysUntil(nextWeekly(l))===0?'hoje':'em '+daysUntil(nextWeekly(l))+' dia(s)'})</div><div class="mu">🎓 Prova maior do mês: ${fmtExamDate(nextMonthly(l))} (${daysUntil(nextMonthly(l))===0?'hoje':'em '+daysUntil(nextMonthly(l))+' dia(s)'})</div></div>`).join('')}<p class="mu">Datas tipo escola, pra se preparar estudando um pouquinho mais — sem cobrança, e pular pode.</p></div>
+ <div class="card"><h2>📅 Próximas provas</h2>${['en','ko','es','ja'].map(l=>`<div class="word"><b>${L2(l).flag} ${L2(l).name}</b><div class="mu">📝 Provinha semanal: ${fmtExamDate(nextWeekly(l))} (${daysUntil(nextWeekly(l))===0?'hoje':'em '+daysUntil(nextWeekly(l))+' dia(s)'})</div><div class="mu">🎓 Prova maior do mês: ${fmtExamDate(nextMonthly(l))} (${daysUntil(nextMonthly(l))===0?'hoje':'em '+daysUntil(nextMonthly(l))+' dia(s)'})</div></div>`).join('')}<p class="mu">Datas tipo escola, pra se preparar estudando um pouquinho mais — sem cobrança, e pular pode.</p></div>
  <div class="card"><h2>📝 Provinhas feitas</h2>${S.quiz.length?S.quiz.slice().reverse().map(q=>`<div class="word row" style="justify-content:space-between"><span>${L2(q.lang).flag} ${L2(q.lang).name}${q.final?' · final da Etapa '+q.stage:''} · ${esc(q.data)}</span><b>${q.nota.toFixed(1).replace('.',',')}</b></div>`).join(''):'<p class="mu">Nenhuma ainda — quando quiser, em ☰ Menu → 🔁 Revisão.</p>'}</div>`}
 function L2(l){return LANGS[l]}
 
@@ -512,6 +536,276 @@ async function installApp(){const m=$('#installMsg');
  if(window.matchMedia('(display-mode: standalone)').matches){if(m)m.textContent='✅ Já está instalado neste aparelho!';return}
  if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;deferredInstall=null;if(m)m.textContent=r.outcome==='accepted'?'🎉 Instalando! O ícone vai aparecer na tela inicial.':'Sem problema — instala quando quiser pelos três pontinhos do Chrome.';return}
  if(m)m.textContent='Neste navegador o botão direto não apareceu. Abre o link no Chrome do celular, toca nos três pontinhos ⋮ e escolhe “Adicionar à tela inicial”.'}
+const originalQuiz=vQuiz, originalReview=vRevisao, originalBoletim=vBoletim, originalPractice=vIdiomaPratica, originalDict=vDict;
+</script>
+<script>
+// Course content: original language-specific lessons. IDs/indices 0–7 remain unchanged.
+const JP_BASE = [
+['Saudações',[['こんにちは','konnichiwa','Olá / boa tarde'],['おはようございます','ohayou gozaimasu','Bom dia (educado)'],['こんばんは','konbanwa','Boa noite (cumprimento)'],['ありがとうございます','arigatou gozaimasu','Muito obrigada'],['またね','mata ne','Até mais (informal)']]],
+['Apresentações',[['フラビアです','Furabia desu','Sou Flávia'],['ブラジルから来ました','Burajiru kara kimashita','Vim do Brasil'],['はじめまして','hajimemashite','Prazer em conhecer'],['日本語を勉強しています','nihongo o benkyou shite imasu','Estou estudando japonês'],['よろしくお願いします','yoroshiku onegai shimasu','Conto com sua gentileza (ao se apresentar)']]],
+['Números',[['一、二、三','ichi, ni, san','Um, dois, três'],['四、五、六','yon, go, roku','Quatro, cinco, seis'],['七、八、九、十','nana, hachi, kyuu, juu','Sete, oito, nove, dez'],['いくらですか','ikura desu ka','Quanto custa?'],['千円です','sen en desu','São mil ienes']]],
+['Família',[['母','haha','Minha mãe'],['父','chichi','Meu pai'],['兄','ani','Meu irmão mais velho'],['妹','imouto','Minha irmã mais nova'],['家族が大好きです','kazoku ga daisuki desu','Amo minha família']]],
+['Comida',[['水をください','mizu o kudasai','Água, por favor'],['おなかがすきました','onaka ga sukimashita','Estou com fome'],['おいしいです','oishii desu','Está delicioso'],['コーヒーをください','koohii o kudasai','Café, por favor'],['ごちそうさまでした','gochisousama deshita','Obrigada pela refeição']]],
+['Tempo',[['今日は月曜日です','kyou wa getsuyoubi desu','Hoje é segunda-feira'],['今何時ですか','ima nanji desu ka','Que horas são agora?'],['七時です','shichiji desu','São sete horas'],['今日は忙しいです','kyou wa isogashii desu','Hoje estou ocupada'],['明日は休みます','ashita wa yasumimasu','Amanhã vou descansar']]],
+['Lugares',[['病院はどこですか','byouin wa doko desu ka','Onde fica o hospital?'],['病院で働いています','byouin de hataraite imasu','Trabalho no hospital'],['家に帰ります','ie ni kaerimasu','Volto para casa'],['駅はどこですか','eki wa doko desu ka','Onde fica a estação?'],['トイレはどこですか','toire wa doko desu ka','Onde fica o banheiro?']]],
+['Loja e saúde',[['これをください','kore o kudasai','Este, por favor'],['高すぎます','takasugimasu','Está caro demais'],['気分が悪いです','kibun ga warui desu','Estou me sentindo mal'],['少し休みたいです','sukoshi yasumitai desu','Quero descansar um pouco'],['助けてください','tasukete kudasai','Ajude-me, por favor']]]
+];
+const jpDictRaw=[
+['こんにちは','konnichiwa','olá','saudações'],['ありがとう','arigatou','obrigada','saudações'],['はい','hai','sim','saudações'],['いいえ','iie','não','saudações'],['すみません','sumimasen','com licença / desculpe','saudações'],['名前','namae','nome','pessoas'],['人','hito','pessoa','pessoas'],['私','watashi','eu','pessoas'],['一','ichi','um','números'],['二','ni','dois','números'],['三','san','três','números'],['四','yon','quatro','números'],['五','go','cinco','números'],['六','roku','seis','números'],['七','nana','sete','números'],['八','hachi','oito','números'],['九','kyuu','nove','números'],['十','juu','dez','números'],['母','haha','minha mãe','família'],['父','chichi','meu pai','família'],['家族','kazoku','família','família'],['妹','imouto','irmã mais nova','família'],['水','mizu','água','comida'],['ご飯','gohan','arroz / refeição','comida'],['コーヒー','koohii','café','comida'],['魚','sakana','peixe','comida'],['今日','kyou','hoje','tempo'],['明日','ashita','amanhã','tempo'],['昨日','kinou','ontem','tempo'],['今','ima','agora','tempo'],['忙しい','isogashii','ocupada','sentimentos'],['嬉しい','ureshii','feliz','sentimentos'],['病院','byouin','hospital','lugares'],['駅','eki','estação','lugares'],['家','ie','casa','lugares'],['学校','gakkou','escola','lugares'],['いくら','ikura','quanto custa','loja'],['高い','takai','caro / alto','loja'],['安い','yasui','barato','loja'],['医者','isha','médico','saúde'],['患者','kanja','paciente','saúde'],['薬','kusuri','remédio','saúde'],['仕事','shigoto','trabalho','trabalho'],['行く','iku','ir','verbos'],['食べる','taberu','comer','verbos'],['飲む','nomu','beber','verbos'],['読む','yomu','ler','verbos'],['休む','yasumu','descansar','verbos']
+];
+LANGS.ja={flag:'🇯🇵',name:'Japonês',voice:'ja-JP',color:'ja',hello:'こんにちは、Flávia!',intro:'Aprenda kana, frases educadas, kanji e gramática progressiva.',lessons:JP_BASE.map((r,i)=>({t:(i+1)+' · '+r[0],items:r[1]})),dict:jpDictRaw.map(r=>[r[0],r[1],r[2],'',r[3]]),kit:[JP_BASE[0][1][3],JP_BASE[4][1][0],JP_BASE[6][1][4],JP_BASE[7][1][4]],tips:[{t:'Três sistemas de escrita',body:'Hiragana escreve partículas e terminações; katakana é usado sobretudo em empréstimos e nomes estrangeiros; kanji representa elementos de significado. Aprenda kana primeiro e pratique kanji junto ao vocabulário.',say:'こんにちは。コーヒー。日本語。',tr:'Olá · café · japonês'},{t:'Vogais longas e pausa',body:'Uma vogal longa ou o っ pequeno muda a duração e pode mudar o significado. Pratique おばさん (tia) e おばあさん (avó). A romanização é apenas apoio.',say:'おばさん。おばあさん。',tr:'tia · avó'},{t:'Partículas は e を',body:'Quando は é partícula de tópico, leia wa. A partícula を costuma ser pronunciada o.',say:'私は水を飲みます。',tr:'Eu bebo água.'}]};
+LAP_FILA.ja=JP_BASE.slice(0,5).map((r,i)=>['jp'+i,...r[1][0]]);
+REGRINHAS.ja=[['Partícula は','Marca o tópico; pronuncia-se wa nessa função.','私はブラジル人です。'],['Pergunta か','Em frases educadas, pode marcar uma pergunta.','学生ですか。']];
+ID_GRAM.ja=[['Fundamentos (N5 orientativo)',[['です e か','です é a cópula educada; か pode marcar perguntas.','学生ですか。'],['は e が','は marca o tópico; が destaca o sujeito ou informação nova.','私は学生です。雨が降っています。'],['を','Marca o objeto direto de muitos verbos.','水を飲みます。']]],['Elementar (N4 orientativo)',[['Forma て','Conecta ações ou serve de base para outras construções.','本を読んで寝ます。'],['Passado educado','ます se torna ました; a negação passada é ませんでした.','昨日勉強しました。']]],['Intermediário (N3 orientativo)',[['Condição たら','Expressa uma condição ou sequência temporal.','時間があったら勉強します。'],['Motivo ので','Explica um motivo, frequentemente com tom suave.','忙しいので行けません。']]]];
+ID_DIALOGOS.ja=[['Apresentação',[['こんにちは。','Olá.'],['はじめまして。フラビアです。','Prazer, sou Flávia.'],['よろしくお願いします。','Prazer em conhecê-la.']]],['Café',[['何にしますか。','O que vai querer?'],['コーヒーをください。','Café, por favor.'],['ありがとうございます。','Muito obrigada.']]],['Na recepção',[['お名前は何ですか。','Qual é seu nome?'],['フラビアです。','Sou Flávia.'],['ここでお待ちください。','Por favor, aguarde aqui.']]]];
+const LEVELS={en:['Fundamentos · A1','Elementar · A2','Intermediário · B1–B2','Avançado · C1 (introdução)'],es:['Fundamentos · A1','Elementar · A2','Intermediário · B1–B2','Avançado · C1 (introdução)'],ko:['Fundamentos · Hangul e frases','Elementar · TOPIK I (orientativo)','Intermediário · TOPIK II (orientativo)','Avançado · estruturas selecionadas'],ja:['Fundamentos · Kana / N5 (orientativo)','Elementar · N4 (orientativo)','Intermediário · N3 (orientativo)','Avançado · N2/N1 (introdução)']};
+// level | title | explanation | formula | sample~translation~reading | sample~translation~reading | question~answer~wrong1~wrong2
+const COURSE_TEXT={
+en:`
+0|Verbo to be|Use am com I, is com he/she/it e are com you/we/they. Em perguntas, inverta o sujeito e o verbo. A negação usa not.|sujeito + am/is/are|I am ready.~Estou pronta.|Are you tired?~Você está cansada?|She ___ a student.~is~am~are
+0|Presente simples|Para hábitos e fatos, use a forma base; na terceira pessoa singular, geralmente acrescente -s. Para negar, use do not ou does not + verbo base.|I work / she works|I work every day.~Trabalho todos os dias.|She studies at night.~Ela estuda à noite.|Does she ___ English?~study~studies~studied
+0|Artigos e plurais|A/an acompanha substantivo contável singular não específico. A escolha depende do som seguinte. The identifica algo conhecido. Plurais geralmente terminam em -s.|a / an / the|An apple is on the table.~Uma maçã está sobre a mesa.|I have two books.~Tenho dois livros.|I need ___ umbrella.~an~a~some
+1|Presente contínuo e rotina|Be + verbo-ing descreve ação em andamento ou situação temporária. O presente simples é comum para hábitos.|am/is/are + -ing|I am studying now.~Estou estudando agora.|I usually study at night.~Geralmente estudo à noite.|They ___ working now.~are~is~am
+1|Passado simples|Use -ed nos verbos regulares e aprenda formas irregulares. Did em perguntas exige verbo base.|did + verbo base|I went home yesterday.~Fui para casa ontem.|Did you call her?~Você ligou para ela?|Did you ___ yesterday?~work~worked~working
+1|Futuro e intenção|Will pode expressar decisão, promessa ou previsão; be going to é comum para planos e previsões baseadas em evidência.|will + verbo / be going to + verbo|I will help you.~Vou ajudar você.|We are going to travel.~Vamos viajar.|She is going to ___ tomorrow.~study~studies~studying
+1|Comparações e modais|Comparativos expressam diferenças; can e should são seguidos do verbo base. Use more com muitos adjetivos longos.|more + adjetivo + than|This book is more useful than that one.~Este livro é mais útil que aquele.|You should rest.~Você deveria descansar.|You should ___ water.~drink~drinks~to drink
+2|Present perfect|Have/has + particípio liga passado ao presente. Para um período passado concluído como yesterday, normalmente use simple past.|have/has + particípio|I have visited London twice.~Visitei Londres duas vezes.|She has lived here since 2020.~Ela mora aqui desde 2020.|She has ___ her homework.~finished~finish~finishing
+2|Condicionais|First conditional descreve possibilidade futura real; second conditional descreve hipótese menos real ou imaginária.|if + past, would + base|If it rains, I will stay home.~Se chover, ficarei em casa.|If I had time, I would travel.~Se tivesse tempo, viajaria.|If I knew, I ___ tell you.~would~will~did
+2|Voz passiva e relativas|A voz passiva destaca o elemento afetado. Who/which/that podem introduzir orações relativas.|be + particípio|The letter was sent yesterday.~A carta foi enviada ontem.|The woman who called is my teacher.~A mulher que ligou é minha professora.|The window was ___.~broken~break~breaking
+3|Reported speech e registro|Ao relatar falas passadas, o tempo verbal pode recuar quando a situação exige; não é obrigatório se a informação continua válida. Ajuste pronomes e referências.|said that + oração|She said that she was tired.~Ela disse que estava cansada.|He explained that the meeting was cancelled.~Ele explicou que a reunião foi cancelada.|She said she ___ busy at that time.~was~were~be
+3|Concessão e argumentação|Although introduz concessão. Despite é seguido de nome ou forma -ing, não de oração finita; nevertheless articula contraste.|although + oração / despite + nome|Although it was difficult, I finished.~Embora fosse difícil, terminei.|Despite the rain, we left.~Apesar da chuva, saímos.|___ the delay, we arrived on time.~Despite~Although~Because
+`,
+es:`
+0|Ser, estar e hay|Ser expressa identidade e características; estar expressa estado ou localização. Hay apresenta existência de algo.|ser / estar / hay|Soy brasileña.~Sou brasileira.|Hay una farmacia cerca.~Há uma farmácia perto.|¿Dónde ___ el hospital?~está~es~hay
+0|Presente do indicativo|Verbos regulares variam por pessoa e terminação -ar, -er, -ir. O sujeito muitas vezes é omitido.|hablo / comes / vive|Trabajo en una clínica.~Trabalho em uma clínica.|Comemos en casa.~Comemos em casa.|Ella ___ español.~habla~hablo~hablas
+0|Artigos, gênero e número|Artigos e adjetivos concordam com o substantivo. Há exceções de gênero, como el problema e la mano.|el / la / los / las|La casa blanca.~A casa branca.|Los libros nuevos.~Os livros novos.|___ problema es difícil.~El~La~Los
+1|Gustar e pronomes|O verbo concorda com aquilo de que se gosta, não com a pessoa que gosta. O pronome indica quem sente.|me gusta + singular / gustan + plural|Me gusta el café.~Gosto de café.|Me gustan las películas.~Gosto de filmes.|Me ___ los libros.~gustan~gusta~gusto
+1|Pretérito indefinido e imperfeito|O indefinido apresenta ação concluída; o imperfeito descreve hábitos, contexto ou ação em curso no passado.|ayer fui / antes iba|Ayer fui al mercado.~Ontem fui ao mercado.|Cuando era niña, leía mucho.~Quando era criança, lia muito.|Ayer ___ una carta (escribir).~escribí~escribía siempre~escribo
+1|Futuro e planos|Ir a + infinitivo apresenta planos ou futuro próximo. O futuro simples também pode indicar probabilidade.|ir a + infinitivo|Mañana voy a estudiar.~Amanhã vou estudar.|Te llamaré más tarde.~Ligarei para você mais tarde.|Vamos a ___ español.~practicar~practicamos~practicando
+1|Por e para|Por pode indicar causa, percurso ou meio; para indica finalidade, destinatário ou prazo, entre outros usos.|por causa / para finalidade|Gracias por tu ayuda.~Obrigada pela sua ajuda.|Estudio para viajar.~Estudo para viajar.|Este regalo es ___ ti.~para~por~de
+2|Objeto direto e indireto|Lo/la/los/las retomam objetos diretos; le/les retomam indiretos. Antes de lo/la, le se torna se.|se + lo/la + verbo|Le di el libro a Ana.~Entreguei o livro a Ana.|Se lo di ayer.~Eu o entreguei a ela ontem.|A Ana, el libro ___ lo di ayer.~se~le~la
+2|Subjuntivo e desejo|Use subjuntivo após muitos verbos que expressam desejo, dúvida ou recomendação quando há oração subordinada.|quiero que + subjuntivo|Quiero que descanses.~Quero que você descanse.|Espero que todo salga bien.~Espero que tudo dê certo.|Espero que tú ___ bien.~estés~estás~estar
+2|Condicional e hipótese|Si + imperfeito do subjuntivo costuma combinar com o condicional para hipótese presente ou futura pouco real.|si + imperfecto subj. + condicional|Si tuviera tiempo, viajaría.~Se tivesse tempo, viajaria.|Me gustaría aprender más.~Gostaria de aprender mais.|Si pudiera, ___ mañana.~iría~iré~voy
+3|Concessão e nuance|Aunque admite indicativo para fato apresentado como conhecido e subjuntivo para hipótese ou informação não afirmada.|aunque + indicativo/subjuntivo|Aunque llueve, salgo.~Embora esteja chovendo, saio.|Aunque llueva mañana, saldré.~Mesmo que chova amanhã, sairei.|Aunque ___ difícil, lo intentaré (hipótese).~sea~es~ser
+3|Conectores e argumentação|Sin embargo contrasta ideias; por lo tanto indica conclusão; a pesar de introduz concessão.|conector + oração|Es difícil; sin embargo, vale la pena.~É difícil; contudo, vale a pena.|Estudié mucho; por lo tanto, aprobé.~Estudei muito; portanto, passei.|El plazo terminó; ___, no podemos aceptar cambios.~por lo tanto~a pesar de~aunque
+`,
+ko:`
+0|Hangul: sílabas e vogais|O hangul combina letras em blocos silábicos. ㅇ no início não tem som; no fim costuma representar ng. A leitura muda com contexto e regras fonéticas.|ㄱ + ㅏ = 가|가~sílaba ga~ga|물~água~mul|Qual bloco é ㄴ + ㅏ?~나~다~마
+0|Tópico, sujeito e objeto|은/는 marcam tópico; 이/가 marcam sujeito; 을/를 marcam objeto. A variante depende da consoante final.|저는 + objeto를 + verbo|저는 커피를 마셔요.~Eu bebo café.~jeoneun keopireul masyeoyo|비가 와요.~Está chovendo.~biga wayo|책___ 읽어요.~을~를~가
+0|Final educado e cópula|이에요 após consoante e 예요 após vogal na cópula afirmativa educada. Verbos e adjetivos usam terminações como 아요/어요.|명사 + 이에요/예요|저는 학생이에요.~Sou estudante.~jeoneun haksaengieyo|저는 의사예요.~Sou médica.~jeoneun uisayeyo|학생___.~이에요~예요~어요
+1|Localização e ação|에 marca destino, tempo ou localização com verbos como 있다; 에서 normalmente indica onde acontece uma ação.|장소 + 에/에서|학교에 가요.~Vou à escola.~hakgyoe gayo|학교에서 공부해요.~Estudo na escola.~hakgyoeseo gongbuhaeyo|학교___ 공부해요.~에서~에~를
+1|Passado e intenção|O passado educado usa 았/었/했어요; -(으)ㄹ 거예요 expressa futuro provável ou intenção.|어제 + 았/었어요|어제 공부했어요.~Estudei ontem.~eoje gongbuhaesseoyo|내일 갈 거예요.~Vou amanhã.~naeil gal geoyeyo|어제 커피를 ___.~마셨어요~마셔요~마실 거예요
+1|Negação e desejo|안 expressa negação; 못 indica impossibilidade ou incapacidade. -고 싶어요 indica desejo do falante.|안/못 + verbo; -고 싶어요|오늘 안 가요.~Hoje não vou.~oneul an gayo|한국어를 배우고 싶어요.~Quero aprender coreano.~hangugeoreul baeugo sipeoyo|Não consigo ir: ___ 가요.~못~더~잘
+1|Pedidos e honoríficos|-(으)세요 permite pedido educado; 주세요 pede que alguém dê ou faça algo. A forma depende do radical.|radical + (으)세요|여기 앉으세요.~Sente-se aqui, por favor.~yeogi anjeuseyo|물 주세요.~Água, por favor.~mul juseyo|여기 ___. (Sente-se.)~앉으세요~앉았어요~앉아요?
+2|Causa e contraste|아서/어서 liga causa a resultado; 지만 expressa contraste. Para instrução ou proposta motivada, -(으)니까 costuma ser mais adequado.|피곤해서 / 바쁘지만|피곤해서 쉬어요.~Descanso porque estou cansada.~pigonhaeseo swieoyo|바쁘지만 공부해요.~Estou ocupada, mas estudo.~bappeujiman gongbuhaeyo|바쁘___ 공부해요. (mas)~지만~아서~고 싶어요
+2|Condição e experiência|-(으)면 indica condição; -아/어 본 적이 있어요 indica experiência prévia.|radical + (으)면|시간이 있으면 공부해요.~Se tiver tempo, estudo.~sigani isseumyeon gongbuhaeyo|한국에 가 본 적이 있어요.~Já fui à Coreia.~hanguge ga bon jeogi isseoyo|시간이 있___ 만나요.~으면~지만~어서
+2|Orações relativas|Terminações adnominais vinculam uma descrição a um substantivo. Verbo de ação presente normalmente recebe -는.|verbo + 는 + nome|제가 읽는 책이에요.~É o livro que estou lendo.~jega ingneun chaegieyo|어제 본 영화예요.~É o filme que vi ontem.~eoje bon yeonghwayeyo|제가 읽___ 책이에요. (presente)~는~을~었어요
+3|Discurso indireto|Para afirmações com verbo de ação no presente, use -(ㄴ/는)다고 하다; adjetivos usam -다고 하다. Outras formas variam por tempo e tipo de frase.|간다고 해요|친구가 내일 간다고 해요.~Meu amigo diz que vai amanhã.~chinguga naeil gandago haeyo|친구가 바쁘다고 해요.~Meu amigo diz que está ocupado.~chinguga bappeudago haeyo|친구가 바쁘___ 해요.~다고~세요~지만
+3|Conectores avançados|-(으)ㄹ 뿐만 아니라 adiciona outra característica; -더라도 concede hipótese. Use-os para desenvolver argumentos e contrastar ideias.|뿐만 아니라 / 더라도|비싸더라도 살 거예요.~Mesmo que seja caro, vou comprar.~bissadeorado sal geoyeyo|맛있을 뿐만 아니라 건강에도 좋아요.~Além de saboroso, faz bem à saúde.~masisseul ppunman anira geongangedo joayo|비싸___ 살 거예요. (mesmo que)~더라도~고 싶어서~습니다
+`,
+ja:`
+0|Hiragana e katakana|Os dois silabários representam moras. Hiragana é a base das terminações e partículas; katakana é frequente em empréstimos. Veja as tabelas na biblioteca.|あ / ア · か / カ|あいうえお~a, i, u, e, o~a i u e o|コーヒー~café~koohii|Qual é o katakana de ka?~カ~か~キ
+0|Partículas は e が|は apresenta o tópico; が apresenta o sujeito ou informação focal. は é lido wa quando funciona como partícula.|tópico は / sujeito が|私は学生です。~Sou estudante.~watashi wa gakusei desu|雨が降っています。~Está chovendo.~ame ga futte imasu|雨___降っています。~が~を~で
+0|です, ます e pergunta か|です marca predicação educada; verbos usam ます. か pode fazer uma pergunta nesse registro. A ordem costuma deixar o verbo no final.|名詞 + です / verbo + ます|学生ですか。~É estudante?~gakusei desu ka|日本語を勉強します。~Estudo japonês.~nihongo o benkyou shimasu|学生です___。 (pergunta)~か~を~で
+0|Kanji de números e dias|Aprenda kanji dentro de palavras. Um caractere pode ter diferentes leituras conforme o vocabulário. 日 aparece em 日本 e 日曜日.|一 二 三 日 月|三人です。~São três pessoas.~sannin desu|月曜日です。~É segunda-feira.~getsuyoubi desu|Qual kanji significa três?~三~日~二
+1|Partículas を, に e で|を marca objeto; に marca destino ou tempo em muitos casos; で marca lugar de ação ou meio. A escolha depende do verbo.|水を飲む / 学校に行く|学校で勉強します。~Estudo na escola.~gakkou de benkyou shimasu|駅に行きます。~Vou à estação.~eki ni ikimasu|水___飲みます。~を~で~に
+1|Passado e negação|Na forma educada: ます → ました no passado afirmativo, ません no negativo e ませんでした no passado negativo.|ました / ません|昨日勉強しました。~Estudei ontem.~kinou benkyou shimashita|今日は行きません。~Hoje não vou.~kyou wa ikimasen|昨日勉強___。 (passado afirmativo)~しました~します~しません
+1|Forma て e pedidos|A forma て conecta ações e ocorre com ください para pedidos. A conjugação depende do grupo do verbo.|formação て + ください|ここで待ってください。~Espere aqui, por favor.~koko de matte kudasai|本を読んで寝ます。~Leio um livro e durmo.~hon o yonde nemasu|ここで待っ___ください。~て~た~ます
+1|Adjetivos e comparações|Adjetivos em い e な têm construções diferentes. より marca referência e ほうが destaca a alternativa comparada.|A より B のほうが…|この本はおもしろいです。~Este livro é interessante.~kono hon wa omoshiroi desu|電車よりバスのほうが安いです。~O ônibus é mais barato que o trem.~densha yori basu no hou ga yasui desu|静か___部屋。 (quarto tranquilo)~な~い~のは
+2|Condições e motivos|たら expressa condição ou sequência; ので explica motivo com frequência em registro cortês.|たら / ので|時間があったら勉強します。~Se tiver tempo, estudarei.~jikan ga attara benkyou shimasu|忙しいので行けません。~Não posso ir porque estou ocupada.~isogashii node ikemasen|忙しい___行けません。 (motivo)~ので~けど~を
+2|Experiência e intenção|たことがある expressa experiência; つもりです indica intenção definida. Aprenda o passado curto além do registro educado.|過去形 + ことがある|日本に行ったことがあります。~Já fui ao Japão.~nihon ni itta koto ga arimasu|明日勉強するつもりです。~Pretendo estudar amanhã.~ashita benkyou suru tsumori desu|日本に行った___があります。~こと~もの~ため
+2|Orações relativas|Uma oração descritiva em forma simples vem antes do substantivo. Não há pronome relativo obrigatório como em português.|oração + substantivo|昨日読んだ本です。~É o livro que li ontem.~kinou yonda hon desu|日本語を話す人です。~É uma pessoa que fala japonês.~nihongo o hanasu hito desu|昨日読んだ___です。 (livro)~本~読む~読みます
+3|Registro cortês e honorífico|Keigo inclui formas respeitosas e humildes. いらっしゃる é respeitosa para ir/vir/estar; 参る é humilde para ir/vir em contextos adequados.|尊敬語 / 謙譲語|先生はいらっしゃいますか。~O professor está aqui?~sensei wa irasshaimasu ka|明日参ります。~Irei amanhã (humilde).~ashita mairimasu|Qual verbo é respeitoso para いる?~いらっしゃる~参る~食べる
+3|Nuance e concessão|にもかかわらず expressa contraste forte; わけではない nega uma interpretação ou generalização.|にもかかわらず / わけではない|雨にもかかわらず出かけました。~Apesar da chuva, saí.~ame ni mo kakawarazu dekakemashita|嫌いなわけではありません。~Não quer dizer que eu não goste.~kirai na wake dewa arimasen|雨___出かけました。 (apesar da chuva)~にもかかわらず~という~まで
+`};
+const BASE_EXPLANATIONS={
+en:[['Saudações e registro','Use good morning para cumprimentar de manhã; good night costuma despedir à noite.'],['Apresentar-se','I am / My name is são formas de apresentação. A profissão pede artigo quando singular.'],['Números','Os números de 1 a 10 ajudam com preços e quantidades.'],['Possessivos','My indica posse e vem antes do substantivo, sem artigo.'],['Pedidos e estados','I want + objeto expressa desejo; I am hungry expressa estado.'],['Tempo e rotina','Today/tomorrow são advérbios temporais; what time pergunta horas.'],['Lugares e perguntas','Where + be pergunta localização. At indica um local de trabalho.'],['Loja e saúde','How much pergunta preço; need to + verbo expressa necessidade.']],
+es:[['Saudações','Buenos días e buenas noches usam substantivos no plural.'],['Apresentar-se','Me llamo e soy são formas de apresentação; ajuste a profissão e a origem.'],['Números','Aprenda os números e use ¿cuánto cuesta? ao perguntar preços.'],['Possessivos','Mi indica posse singular e mis acompanha plural.'],['Pedidos e estados','Tengo hambre (tenho fome) é expressão com tener.'],['Tempo','Hoy, mañana e ¿qué hora es? expressam tempo.'],['Lugares','¿Dónde está…? usa estar para localização.'],['Loja e saúde','Necesito + infinitivo expressa necessidade; me siento descreve como você está.']],
+ko:[['Saudações e registro','안녕하세요 é saudação educada; 감사합니다 é agradecimento formal.'],['Apresentar-se','저는 apresenta o tópico; 이에요/예요 liga identificação ao sujeito.'],['Números','Coreano possui números nativos e sino-coreanos, usados em situações diferentes.'],['Família','Termos de parentesco variam conforme idade, relação e gênero de quem fala.'],['Comida e pedidos','주세요 é uma forma educada de pedir algo.'],['Tempo','오늘 e 내일 marcam tempo; 시 indica horas.'],['Lugares','어디예요? pergunta localização; 에서 indica local de ação.'],['Loja e saúde','얼마예요? pergunta preço; 너무 intensifica.']],
+ja:[['Cumprimentos','Escolha おはようございます para manhã, こんにちは durante o dia e こんばんは à noite.'],['Apresentar-se','です ajuda a apresentar identidade; はじめまして é cumprimento em primeiro encontro.'],['Números e preços','Aprenda números junto com seus contadores; 円 indica ienes.'],['Família','母 e 父 geralmente se referem à própria mãe e ao próprio pai em conversa com terceiros.'],['Comida e pedidos','Substantivo + をください é uma maneira educada de pedir algo.'],['Tempo e rotina','今日 e 明日 identificam tempo; 時 expressa hora.'],['Lugares','どこですか pergunta localização; で marca onde ocorre uma ação.'],['Loja e saúde','これをください é um pedido; たいです expressa desejo de fazer algo.']]
+};
+const COURSE_META={};
+for(const lang of Object.keys(LANGS)){
+ const l=LANGS[lang];COURSE_META[lang]=l.lessons.map((les,i)=>({level:i<5?0:1,title:BASE_EXPLANATIONS[lang][i][0],exp:BASE_EXPLANATIONS[lang][i][1],formula:'Observe a construção nos exemplos.',q:null}));
+ COURSE_TEXT[lang].trim().split('\n').forEach(line=>{
+  const [lv,title,exp,formula,e1,e2,qs]=line.split('|'),samples=[e1,e2].map(x=>{const [foreign,pt,read]=x.split('~');return [foreign,read||'',pt,''];}),q=qs.split('~');
+  l.lessons.push({t:(l.lessons.length+1)+' · '+title,items:samples});
+  COURSE_META[lang].push({level:+lv,title,exp,formula,q:{prompt:q[0],answer:q[1],options:q.slice(1)}});
+ });
+}
+const KANA_ROWS=[['a','あいうえお','アイウエオ'],['k','かきくけこ','カキクケコ'],['s','さしすせそ','サシスセソ'],['t','たちつてと','タチツテト'],['n','なにぬねの','ナニヌネノ'],['h','はひふへほ','ハヒフヘホ'],['m','まみむめも','マミムメモ'],['y','や・ゆ・よ','ヤ・ユ・ヨ'],['r','らりるれろ','ラリルレロ'],['w','わ・・・を','ワ・・・ヲ'],['n','ん・・・・','ン・・・・']];
+const KANA_READING=[['a','i','u','e','o'],['ka','ki','ku','ke','ko'],['sa','shi','su','se','so'],['ta','chi','tsu','te','to'],['na','ni','nu','ne','no'],['ha','hi','fu','he','ho'],['ma','mi','mu','me','mo'],['ya','','yu','','yo'],['ra','ri','ru','re','ro'],['wa','','','','wo'],['n','','','','']];
+const JP_KANJI=[['一','ichi / hitotsu','um'],['二','ni / futatsu','dois'],['三','san / mittsu','três'],['日','nichi / hi','dia, sol'],['月','getsu / tsuki','mês, lua'],['人','jin / hito','pessoa'],['水','sui / mizu','água'],['山','san / yama','montanha'],['川','sen / kawa','rio'],['木','moku / ki','árvore'],['火','ka / hi','fogo'],['金','kin / kane','ouro, dinheiro']];
+
+/* Meus Idiomas 2.0 — curriculum, study routine, paper practice and account isolation */
+
+const LY=['en','ko','es','ja'], SECTION_NAMES={intro:'Explicação',words:'Vocabulário',speak:'Ouvir e falar',paper:'No papel',quiz:'Avaliação'};
+let courseStage='intro',courseFavOnly=false,courseSearch='',gramSearch='',grammarOpen=null,reviewMode='agenda',courseRun=null,tipOpen=null,tipEditing=false,tipSearch='',paperMode='guided',suppSearch='',suppOnlyFav=false;
+function nowEvents(){return Array.isArray(S.courseEvents)?S.courseEvents:[]}
+function lastEvent(pred){return nowEvents().filter(e=>e.lang===S.lang&&pred(e)).sort((a,b)=>b.ts-a.ts||b.id.localeCompare(a.id))[0]||null}
+function courseEvent(kind,props={}){const ts=Date.now();S.courseEvents=nowEvents();S.courseEvents.push({id:'mi-'+ts+'-'+Math.random().toString(36).slice(2,10),ts,day:hojeISO(),lang:S.lang,kind,...props});touchDay();save()}
+function courseFlag(kind,i){const e=lastEvent(x=>x.kind===kind&&x.lesson===i);return !!(e&&e.value)}
+function courseSetFlag(kind,i){courseEvent(kind,{lesson:i,value:!courseFlag(kind,i)});render()}
+function completeLesson(i){S.done[S.lang+i]=true;courseEvent('complete',{lesson:i,value:true});render()}
+function courseOrder(){return S.lang==='ja'?[8,0,1,2,3,4,9,10,11,5,6,7,...Array.from({length:L().lessons.length-12},(_,i)=>i+12)]:L().lessons.map((_,i)=>i)}
+function nextLessonIdx(){const e=lastEvent(x=>x.kind==='nav'&&!S.done[S.lang+x.lesson]&&L().lessons[x.lesson]);return e?e.lesson:(courseOrder().find(i=>!S.done[S.lang+i])??courseOrder()[0])}
+function openCourse(i,stage='resume'){if(!L().lessons[i])return;stopRecording();tab='aulas';lessonOpen=i;courseRun=null;quiz=null;const e=lastEvent(x=>x.kind==='nav'&&x.lesson===i);
+ courseStage=stage==='resume'?(e&&SECTION_NAMES[e.stage]?e.stage:'intro'):stage;courseEvent('nav',{lesson:i,stage:courseStage});render();window.scrollTo(0,0)}
+function chooseStage(stage){if(!SECTION_NAMES[stage])return;stopRecording();courseStage=stage;courseRun=null;courseEvent('nav',{lesson:lessonOpen,stage});render();window.scrollTo(0,0)}
+function lessonBack(){stopRecording();lessonOpen=null;courseRun=null;render();window.scrollTo(0,0)}
+function attr(s){return esc(s)}
+function call(fn,...args){return attr(fn+'('+args.map(a=>JSON.stringify(a)).join(',')+')')}
+function btn(label,fn,args=[],cls='ghost'){return '<button type="button" class="'+cls+'" onclick="'+call(fn,...args)+'">'+esc(label)+'</button>'}
+function jump(t,label,cls='ghost'){return btn(label,'goTab',[t],cls)}
+function section(title,body,open=false){return '<details class="card fold" '+(open?'open':'')+'><summary>'+title+'</summary><div class="fold-body">'+body+'</div></details>'}
+function listLink(t,title,desc){return '<button class="library-link" onclick="'+call('goTab',t)+'"><span><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span><span aria-hidden="true">›</span></button>'}
+function pageHeader(t,sub){return langPick()+'<div class="page-heading"><h2>'+esc(t)+'</h2>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'}
+function progress(n,d){return '<div class="bar" role="progressbar" aria-label="Progresso" aria-valuenow="'+n+'" aria-valuemin="0" aria-valuemax="'+Math.max(1,d)+'"><i style="width:'+(d?Math.round(100*n/d):0)+'%"></i></div>'}
+function speakBtns(s,record=false){return '<div class="row audio-buttons">'+btn('🔊 Ouvir','speak',[s,false],'s')+btn('Devagar','speak',[s,true])+(record?'<button class="ghost" onclick="toggleRec(this)">🎙️ Gravar minha voz</button><button class="ghost playrec" style="display:none" onclick="playRec()">▶ Minha voz</button>':'')+'</div>'}
+function readingEnabled(){const e=lastEvent(x=>x.kind==='reading');return !e||e.value}
+function toggleReading(){courseEvent('reading',{value:!readingEnabled()});render()}
+function phraseCard(p){return '<div class="word phrase-card"><div class="phrase">'+esc(p[0])+'</div>'+(p[1]&&readingEnabled()?'<div class="pron reading">'+esc(p[1])+'</div>':'')+'<p class="translation">'+esc(p[2])+'</p>'+(p[3]?'<p class="mu">'+esc(p[3])+'</p>':'')+speakBtns(p[0],true)+'</div>'}
+function examples(items,record=false){return items.map(p=>'<div class="word phrase-card"><div class="phrase">'+esc(p[0])+'</div>'+(p[1]&&readingEnabled()?'<div class="pron reading">'+esc(p[1])+'</div>':'')+'<p class="translation">'+esc(p[2])+'</p>'+(p[3]?'<p class="mu">'+esc(p[3])+'</p>':'')+speakBtns(p[0],record)+'</div>').join('')}
+function readingButton(){return btn(readingEnabled()?'Ocultar leitura auxiliar':'Mostrar leitura auxiliar','toggleReading')}
+function profileStatus(){return window.miAccountEmail?'Conta: '+window.miAccountEmail:'Modo visitante • progresso neste aparelho'}
+function vInicio(){const n=L().lessons.filter((_,i)=>S.done[S.lang+i]).length,i=nextLessonIdx(),tasks=dayTasks(),done=tasks.filter(x=>dailyDone(x[0])).length,w=wordOfDay();
+ return langPick()+celebrationCard()+'<div class="card hero"><div class="eyebrow">'+esc(L().flag+' '+L().name)+'</div><h2>'+esc(({en:'Hello!',es:'¡Hola!',ko:'안녕하세요!',ja:'こんにちは！'})[S.lang])+'</h2><p class="mu">Aprenda no seu ritmo, uma aula de cada vez.</p><div class="course-stats"><div><strong>'+n+'/'+L().lessons.length+'</strong><span>Aulas concluídas</span></div><div><strong>'+dueWords().length+'</strong><span>Palavras a revisar</span></div></div>'+progress(n,L().lessons.length)+'<div class="focus"><small>Continue de onde parou</small><b>'+esc(L().lessons[i].t)+'</b>'+btn('Continuar aula →','openCourse',[i,'resume'],'primary')+'</div></div>'+
+ '<div class="card"><h2>Estudo de hoje</h2><p class="mu">'+done+' de '+tasks.length+' atividades · '+planMinutes()+' min</p>'+progress(done,tasks.length)+'<div class="row top-gap">'+jump('estudos','Abrir plano do dia','primary')+jump('revisao','Revisar')+'</div></div>'+
+ '<div class="card"><h2>Palavra do dia</h2><div class="word"><div class="phrase">'+esc(w[0])+'</div><p class="mu">'+esc(w[2])+'</p>'+speakBtns(w[0])+'</div></div>'+
+ '<div class="card link-list">'+listLink('biblioteca','Biblioteca','Regrinhas, vocabulário, escrita e dicas')+listLink('boletim','Meu progresso','Aulas e resultados')+listLink('conta','Minha conta',profileStatus())+'</div>';
+}
+function lessonRow(i){const l=L().lessons[i],done=!!S.done[S.lang+i],fav=courseFlag('favorite',i),visited=lastEvent(e=>e.kind==='nav'&&e.lesson===i);return '<div class="lesson-row"><div><b>'+esc(l.t)+'</b><small>'+esc(done?'Concluída':visited?'Em andamento':'A iniciar')+' · '+l.items.length+' expressões</small></div><div class="row">'+btn(fav?'★':'☆','courseSetFlag',['favorite',i])+btn(done?'Rever':'Abrir','openCourse',[i,'resume'],'s')+'</div></div>'}
+function vAulas(){if(lessonOpen!==null&&L().lessons[lessonOpen])return courseLesson();const next=nextLessonIdx(),n=L().lessons.filter((_,i)=>S.done[S.lang+i]).length;
+ let h=pageHeader('Curso de '+L().name,'Aulas organizadas por etapas. Os níveis são referências didáticas, não certificação.')+'<div class="card"><p class="mu">'+n+' de '+L().lessons.length+' aulas concluídas</p>'+progress(n,L().lessons.length)+'<div class="focus"><small>Próxima aula</small><b>'+esc(L().lessons[next].t)+'</b>'+btn('Continuar aula','openCourse',[next,'resume'],'primary')+'</div><div class="row top-gap">'+btn(courseFavOnly?'Mostrar todas':'☆ Favoritas','toggleCourseFav',[],'s')+jump('estudos','Estudos')+'</div></div>';
+ LEVELS[S.lang].forEach((g,k)=>{const ids=courseOrder().filter(i=>COURSE_META[S.lang][i].level===k),shown=ids.filter(i=>!courseFavOnly||courseFlag('favorite',i));if(!shown.length)return;
+ const a=shown.filter(i=>!S.done[S.lang+i]),b=shown.filter(i=>S.done[S.lang+i]);h+=section(esc(g)+' <span class="count">'+ids.filter(i=>S.done[S.lang+i]).length+'/'+ids.length+'</span>',a.map(lessonRow).join('')+(b.length?'<details class="inner-fold"><summary>Concluídas · '+b.length+'</summary>'+b.map(lessonRow).join('')+'</details>':''),courseFavOnly||ids.includes(next));});
+ if(courseFavOnly&&!L().lessons.some((_,i)=>courseFlag('favorite',i)))h+='<div class="card">Nenhuma aula favoritada. Toque na estrela de uma aula.</div>';
+ return h;
+}
+function toggleCourseFav(){courseFavOnly=!courseFavOnly;render()}
+function lessonTabs(){return '<div class="stage-tabs" aria-label="Etapas da aula">'+Object.entries(SECTION_NAMES).map(([k,t])=>btn(t,'chooseStage',[k],k===courseStage?'primary':'ghost')).join('')+'</div>'}
+function courseLesson(){const i=lessonOpen,l=L().lessons[i],m=COURSE_META[S.lang][i];let h=langPick()+btn('← Aulas','lessonBack')+'<div class="card lesson-hero"><div class="eyebrow">'+esc(LEVELS[S.lang][m.level])+'</div><h2>'+esc(l.t)+'</h2><div class="row">'+btn(courseFlag('favorite',i)?'★ Favorita':'☆ Favoritar','courseSetFlag',['favorite',i])+btn(S.done[S.lang+i]?'✓ Concluída':'Marcar concluída','completeLesson',[i],'s')+'</div></div>'+lessonTabs();
+ if(courseStage==='intro')h+='<div class="card"><h2>Entenda</h2><p>'+esc(m.exp)+'</p><div class="formula">'+esc(m.formula)+'</div><h3>Exemplos em contexto</h3>'+examples(l.items)+'</div>'+btn('Próximo: vocabulário →','chooseStage',['words'],'primary');
+ if(courseStage==='words')h+='<div class="card"><div class="row split"><h2>Vocabulário da aula</h2>'+readingButton()+'</div>'+examples(l.items)+'</div>'+btn('Próximo: ouvir e falar →','chooseStage',['speak'],'primary');
+ if(courseStage==='speak')h+='<div class="card"><div class="row split"><h2>Ouvir e falar</h2>'+readingButton()+'</div><p class="mu">Ouça o modelo do aparelho e grave a sua voz para comparação. Não há nota automática de pronúncia.</p>'+examples(l.items,true)+btn(courseFlag('oral',i)?'✓ Prática oral realizada':'Marcar prática oral','courseSetFlag',['oral',i],'s')+'</div>'+btn('Próximo: no papel →','chooseStage',['paper'],'primary');
+ if(courseStage==='paper')h+=paperCard(l.items.map(x=>[x[0],x[1],x[2]]),false)+'<div class="row">'+btn(courseFlag('paper',i)?'✓ Escrita praticada':'Marcar prática no papel','courseSetFlag',['paper',i],'s')+btn('Próximo: avaliação →','chooseStage',['quiz'],'primary')+'</div>';
+ if(courseStage==='quiz'){if(courseRun&&courseRun.scope==='lesson')h+=courseQuizHTML();else{const e=lastEvent(x=>x.kind==='assessment'&&x.scope==='lesson'&&x.lesson===i);h+='<div class="card"><h2>Miniavaliação</h2><p>Tradução, gramática, escuta e escrita. Cada questão apresenta o resultado e uma explicação.</p>'+(e?'<p class="mu">Último resultado: '+e.score+'/'+e.total+'</p>':'')+btn('Começar avaliação','beginCourseQuiz',['lesson',i],'primary')+'</div>'}}
+ const order=courseOrder(),following=order[order.indexOf(i)+1];if(S.done[S.lang+i]&&following!==undefined)h+='<div class="card top-gap">'+btn('Próxima aula →','openCourse',[following,'intro'],'primary')+'</div>';if((S.lang==='ja'&&i===8)||(S.lang==='ko'&&i===8))h+='<div class="card top-gap">'+listLink('escrita','Consultar tabelas de escrita','Modelos e leitura básica')+'</div>';return h;
+}
+const PRINT_KOREAN=[['ㄱ','g','consoante'],['ㄴ','n','consoante'],['ㄷ','d','consoante'],['ㄹ','r/l','consoante'],['ㅁ','m','consoante'],['ㅂ','b','consoante'],['ㅅ','s','consoante'],['ㅇ','ng / mudo inicial','consoante'],['ㅈ','j','consoante'],['ㅊ','ch','consoante'],['ㅋ','k','consoante'],['ㅌ','t','consoante'],['ㅍ','p','consoante'],['ㅎ','h','consoante'],['ㅏ','a','vogal'],['ㅓ','eo','vogal'],['ㅗ','o','vogal'],['ㅜ','u','vogal'],['ㅡ','eu','vogal'],['ㅣ','i','vogal']];
+function paperSource(){return S.lang==='ja'&&paperSet==='hiragana'?KANA_ROWS.flatMap((r,i)=>Array.from(r[1]).map((x,j)=>[x,KANA_READING[i][j],'hiragana']).filter(x=>x[0]!=='・')):S.lang==='ja'&&paperSet==='katakana'?KANA_ROWS.flatMap((r,i)=>Array.from(r[2]).map((x,j)=>[x,KANA_READING[i][j],'katakana']).filter(x=>x[0]!=='・')):S.lang==='ja'&&paperSet==='kanji'?JP_KANJI:S.lang==='ko'&&paperSet==='hangul'?PRINT_KOREAN:L().lessons[nextLessonIdx()].items.map(p=>[p[0],p[1],p[2]])}
+let paperSet='lesson';
+function paperChoose(v){paperSet=v;render()}
+function paperModeSet(v){paperMode=v;render()}
+function paperCard(items,standalone){const title=standalone?'Caderno imprimível':'Escrita no papel';return '<div class="card"><h2>'+title+'</h2><p class="mu">Use lápis ou caneta. Copie o modelo, depois cubra e tente de memória. Folha A4 com espaço amplo; imprima ou salve como PDF pelo navegador.</p>'+(standalone?'<label for="paperSet">Material</label><select id="paperSet" onchange="paperChoose(this.value)"><option value="lesson">Vocabulário da próxima aula</option>'+(S.lang==='ja'?['hiragana','katakana','kanji'].map(v=>'<option value="'+v+'" '+(v===paperSet?'selected':'')+'>'+({hiragana:'Hiragana',katakana:'Katakana',kanji:'Kanji inicial'}[v])+'</option>').join(''):S.lang==='ko'?'<option value="hangul" '+(paperSet==='hangul'?'selected':'')+'>Hangul · letras básicas</option>':'')+'</select>':'')+'<label for="paperMode">Modelo de folha</label><select id="paperMode" onchange="paperModeSet(this.value)">'+[['guided','Guiado · copiar 3 modelos'],['practice','Prática · copiar 1 modelo'],['memory','Livre · repetir de memória']].map(([v,t])=>'<option value="'+v+'" '+(v===paperMode?'selected':'')+'>'+t+'</option>').join('')+'</select><div class="paper-preview">'+items.slice(0,5).map(p=>'<div><b>'+esc(p[0])+'</b><span>'+esc(p[2]||p[1])+'</span></div>').join('')+'</div>'+btn('Imprimir / salvar PDF','printPaper',[standalone],'primary')+'<p class="mu">A folha tem modelos de cópia, não correção automática ou ordem completa de traços.</p></div>'}
+function printPaper(standalone){const items=standalone?paperSource():L().lessons[lessonOpen].items.map(p=>[p[0],p[1],p[2]]),models=paperMode==='guided'?3:paperMode==='practice'?1:0,grid=['ja','ko'].includes(S.lang)&&items.every(p=>Array.from(p[0]).length===1);let h='<h1>Meus Idiomas · '+esc(L().name)+'</h1><p>Prática de escrita · Nome: ______________________ Data: __________</p><p>Leia, copie e tente escrever sem consultar o modelo.</p>';
+ items.forEach(p=>{h+='<div class="print-row"><div class="print-model"><b>'+esc(p[0])+'</b><span>'+esc([p[1],p[2]].filter(Boolean).join(' · '))+'</span></div>'+(grid?'<div class="print-grid">'+Array.from({length:7},(_,i)=>'<div class="print-cell">'+(i<models?'<span>'+esc(p[0])+'</span>':'')+'</div>').join('')+'</div>':'<div class="print-lines">'+Array.from({length:4},(_,i)=>'<div>'+ (i<models?esc(p[0]):'&nbsp;')+'</div>').join('')+'</div>')+'</div>'});
+ const el=document.getElementById('printArea');el.innerHTML=h;window.print();
+}
+function vPapel(){return pageHeader('Prática no papel','Caderno de escrita para levar ao estudo fora da tela.')+paperCard(paperSource(),true)}
+function kanaTable(k){return '<table class="kana-table"><thead><tr>'+['a','i','u','e','o'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+KANA_ROWS.map((r,i)=>'<tr>'+Array.from(r[k]).map((c,j)=>'<td>'+(c==='・'?'—':'<button class="ghost kana-key" onclick="'+call('speak',c)+'"><b>'+c+'</b><small>'+KANA_READING[i][j]+'</small></button>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function vEscrita(){let h=pageHeader(S.lang==='ja'?'Escrita japonesa':S.lang==='ko'?'Hangul':'Pronúncia e escrita','Estude os sons e pratique as formas escritas no papel.');
+ if(S.lang==='ja')h+=section('Hiragana · 46 básicos',kanaTable(1),true)+section('Katakana · 46 básicos',kanaTable(2))+section('Kanji introdutório',JP_KANJI.map(p=>'<div class="word row split"><div><b class="phrase">'+esc(p[0])+'</b><p class="mu">'+esc(p[1]+' · '+p[2])+'</p></div></div>').join(''))+'<div class="card"><h2>Primeiros traços</h2><p>一: horizontal da esquerda para a direita. 二 e 三: horizontais de cima para baixo. 十: horizontal e depois vertical de cima para baixo. 人: diagonal para a esquerda e depois para a direita.</p><p class="mu">Aprenda a ordem dos demais caracteres em uma referência especializada. Os silabários básicos não incluem todas as combinações, marcas de vozeamento ou sons contraídos.</p></div>';
+ else if(S.lang==='ko')h+=section('Consoantes e vogais básicas','<div class="hangul">'+PRINT_KOREAN.map(p=>'<div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>').join('')+'</div><p class="mu">As letras se agrupam em blocos; as romanizações são aproximadas e o som depende da posição.</p>',true);
+ else h+=section('Orientações de pronúncia',L().tips.map(t=>'<div class="word"><b>'+esc(t.t)+'</b><p>'+esc(t.body)+'</p>'+(t.say?speakBtns(t.say):'')+'</div>').join(''),true);
+ return h+'<div class="card">'+listLink('papel','Caderno imprimível','Modelos guiado, prática e livre')+'</div>';
+}
+function grammarPractice(idx){tab='gramatica';grammarOpen=idx;beginCourseQuiz('grammar',idx)}
+function ruleFilter(v){gramSearch=v;render();const e=$('#gramSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
+function vIdiomaGramatica(){if(courseRun&&courseRun.scope==='grammar')return langPick()+courseQuizHTML();
+ let h=pageHeader('Regrinhas · '+L().name,'Consulte por nível. Cada regra da trilha tem estrutura, contexto e prática.')+'<div class="card"><label for="gramSearch">Buscar regra</label><input id="gramSearch" value="'+esc(gramSearch)+'" oninput="ruleFilter(this.value)" placeholder="Ex.: perguntas, passado, partículas"></div>';const filter=t=>t.toLocaleLowerCase().includes(gramSearch.toLocaleLowerCase());
+ LEVELS[S.lang].forEach((g,k)=>{const rows=COURSE_META[S.lang].map((m,i)=>({m,i})).filter(x=>x.m.level===k&&filter(x.m.title+' '+x.m.exp));if(!rows.length)return;h+=section(esc(g)+' <span class="count">'+rows.length+'</span>',rows.map(({m,i})=>'<details class="inner-fold"><summary>'+esc(m.title)+'</summary><p>'+esc(m.exp)+'</p><div class="formula">'+esc(m.formula)+'</div>'+examples(L().lessons[i].items.slice(0,2))+btn('Praticar esta regra','grammarPractice',[i],'primary')+'</details>').join(''),!!gramSearch)});
+ const ref=(ID_GRAM[S.lang]||[]).flatMap(g=>g[1].filter(r=>filter(r[0]+' '+r[1])));if(ref.length)h+=section('Consulta complementar',ref.map(r=>'<details class="inner-fold"><summary>'+esc(r[0])+'</summary><p>'+esc(r[1])+'</p><p class="phrase">'+esc(r[2])+'</p>'+speakBtns(r[2])+'</details>').join(''));
+ return h;
+}
+function mkQuestion(i,kind,j=0){const l=L().lessons[i],m=COURSE_META[S.lang][i],p=l.items[j%l.items.length],qid=S.lang+'|'+i+'|'+kind+'|'+j;
+ if(kind==='grammar'&&m.q)return {qid,lesson:i,kind:'grammar',prompt:m.q.prompt,answer:m.q.answer,opts:idiomaShuffle(m.q.options),explain:m.exp};
+ const others=Array.from(new Set(L().lessons.flatMap(l=>l.items.map(x=>x[2])).filter(t=>t!==p[2])));
+ if(kind==='writing')return {qid,lesson:i,kind:'writing',prompt:'Escreva a expressão no idioma:',detail:p[2],answer:p[0],say:p[0],explain:p[2]+' · '+(p[3]||m.exp)};
+ return {qid,lesson:i,kind:kind==='listen'?'listen':'translation',prompt:kind==='listen'?'Escute e selecione o significado:':'Qual é o significado?',detail:kind==='listen'?'':p[0],say:p[0],answer:p[2],opts:idiomaShuffle([p[2],...idiomaShuffle(others).slice(0,3)]),explain:p[0]+' — '+p[2]+'. '+(p[3]||m.exp)};
+}
+function lessonQuestions(i){const arr=[mkQuestion(i,'translation',0),mkQuestion(i,'listen',1),mkQuestion(i,'writing',1)];if(COURSE_META[S.lang][i].q)arr.unshift(mkQuestion(i,'grammar'));return arr}
+function latestAnswers(){const m={};nowEvents().filter(e=>e.lang===S.lang&&e.kind==='answer').sort((a,b)=>a.ts-b.ts||a.id.localeCompare(b.id)).forEach(e=>m[e.qid]=e);return Object.values(m)}
+function courseMissed(){return latestAnswers().filter(e=>!e.ok&&e.question)}
+function weekKey(){const d=startOfDay(new Date());d.setDate(d.getDate()-(d.getDay()+6)%7);return isoDe(d)}
+function beginCourseQuiz(scope,i=null){let qs;if(scope==='lesson')qs=lessonQuestions(i);else if(scope==='grammar')qs=COURSE_META[S.lang][i].q?[mkQuestion(i,'grammar'),mkQuestion(i,'translation'),mkQuestion(i,'writing',1)]:lessonQuestions(i);else if(scope==='errors')qs=courseMissed().slice(0,10).map(e=>({...e.question,opts:e.question.opts?idiomaShuffle(e.question.opts):null}));else{let indices=L().lessons.map((_,i)=>i).filter(i=>S.done[S.lang+i]);if(!indices.length)indices=[0,1];qs=idiomaShuffle(indices.flatMap(lessonQuestions)).slice(0,10)}
+ if(!qs.length)return;courseRun={scope,lesson:i,questions:qs,index:0,score:0,answered:null,finished:false};quiz=null;render();window.scrollTo(0,0)}
+function courseAnswer(v){if(!courseRun||courseRun.answered||courseRun.finished)return;const q=courseRun.questions[courseRun.index],ok=idiomaNorm(v)===idiomaNorm(q.answer);courseRun.answered={v,ok};if(ok)courseRun.score++;courseEvent('answer',{qid:q.qid,skill:q.kind,question:q,ok});render()}
+function courseTextAnswer(){const e=$('#courseAnswer');if(e&&e.value.trim())courseAnswer(e.value)}
+function courseNext(){if(!courseRun||!courseRun.answered)return;courseRun.index++;courseRun.answered=null;if(courseRun.index>=courseRun.questions.length){courseRun.finished=true;courseEvent('assessment',{scope:courseRun.scope,lesson:courseRun.lesson,score:courseRun.score,total:courseRun.questions.length,week:weekKey()})}render();window.scrollTo(0,0)}
+function courseQuizHTML(){const r=courseRun;if(!r)return '';let h='<div class="card"><div class="row split"><h2>'+({lesson:'Miniavaliação',grammar:'Prática da regra',weekly:'Desafio semanal',errors:'Revisão de erros'}[r.scope])+'</h2>'+btn('Sair','exitCourseQuiz')+'</div>';
+ if(r.finished)return h+'<div class="score">'+r.score+' / '+r.questions.length+'</div><p>'+ (r.score===r.questions.length?'Excelente! Todas as respostas corretas.':'Reveja os erros no caderno de revisão.')+'</p>'+ (r.scope==='lesson'&&r.score/r.questions.length>=.7?btn('Concluir aula','finishCourseLesson',[],'primary'):btn('Voltar','exitCourseQuiz',[],'primary'))+'</div>';
+ const q=r.questions[r.index],a=r.answered;h+='<p class="mu">Questão '+(r.index+1)+' de '+r.questions.length+'</p>'+progress(r.index,r.questions.length)+'<h3>'+esc(q.prompt)+'</h3>'+(q.detail?'<p class="phrase">'+esc(q.detail)+'</p>':'')+(q.kind==='listen'?speakBtns(q.say):'');
+ if(q.opts)h+=q.opts.map(v=>'<button class="opt '+(a?(v===q.answer?'right':v===a.v?'wrong':''):'')+'" '+(a?'disabled':'')+' onclick="'+call('courseAnswer',v)+'">'+esc(v)+'</button>').join('');
+ else h+='<label for="courseAnswer">Sua resposta</label><input id="courseAnswer" autocomplete="off" '+(a?'disabled':'')+' value="'+esc(a?a.v:'')+'">'+(!a?btn('Conferir','courseTextAnswer',[],'primary'):'');
+ if(a)h+='<div class="feedback '+(a.ok?'ok':'retry')+'"><b>'+(a.ok?'Correto!':'Resposta: '+esc(q.answer))+'</b><p>'+esc(q.explain)+'</p></div>'+btn('Continuar →','courseNext',[],'primary');return h+'</div>';
+}
+function exitCourseQuiz(){courseRun=null;render()}
+function finishCourseLesson(){const i=courseRun.lesson;courseRun=null;completeLesson(i)}
+function planMinutes(){const e=lastEvent(x=>x.kind==='duration');return e&&[10,15,30].includes(e.value)?e.value:15}
+function setMinutes(v){courseEvent('duration',{value:v});render()}
+function dayTasks(){const m=planMinutes();return m===10?[['review','Revisar palavras e erros',3],['lesson','Continuar próxima aula',5],['listen','Ouvir e repetir',2]]:m===15?[['review','Revisar palavras e erros',3],['lesson','Continuar próxima aula',5],['listen','Ouvir e repetir',3],['paper','Praticar no papel',4]]:[['review','Revisar palavras e erros',5],['lesson','Estudar e fazer exercícios',10],['listen','Treinar escuta e fala',5],['paper','Praticar no papel',5],['dialogue','Simular uma conversa',3],['grammar','Praticar gramática',2]]}
+function dailyDone(k){const e=lastEvent(x=>x.kind==='daily'&&x.day===hojeISO()&&x.key===k);return !!(e&&e.value)}
+function dailyCheck(k,b){courseEvent('daily',{key:k,value:b});render()}
+function taskJump(k){if(k==='review')goTab('revisao');else if(k==='lesson')openCourse(nextLessonIdx());else if(k==='listen')openCourse(nextLessonIdx(),'speak');else if(k==='paper')openCourse(nextLessonIdx(),'paper');else if(k==='dialogue'){goTab('pratica');idiomaAbrir('dialogo')}else goTab('gramatica')}
+function development(){const a=latestAnswers();return [['translation','Vocabulário e compreensão'],['grammar','Gramática'],['listen','Escuta'],['writing','Escrita digital']].map(([k,t])=>{const r=a.filter(x=>x.skill===k),n=r.filter(x=>x.ok).length;return '<div class="word"><div class="row split"><b>'+t+'</b><span class="mu">'+(r.length?n+'/'+r.length:'Sem dados ainda')+'</span></div>'+progress(n,r.length)+'</div>'}).join('')+'<p class="mu">Prática oral: '+L().lessons.filter((_,i)=>courseFlag('oral',i)).length+' aulas · Papel: '+L().lessons.filter((_,i)=>courseFlag('paper',i)).length+' aulas. Marcações pessoais, sem nota automática.</p>'}
+function vEstudos(){if(courseRun&&courseRun.scope==='weekly')return langPick()+courseQuizHTML();
+ const tasks=dayTasks(),n=tasks.filter(t=>dailyDone(t[0])).length,w=lastEvent(e=>e.kind==='assessment'&&e.scope==='weekly'&&e.week===weekKey());
+ return pageHeader('Estudos','Plano diário de '+L().name+' · '+new Date().toLocaleDateString('pt-BR'))+'<div class="card"><h2>Seu estudo de hoje</h2><div class="stage-tabs">'+[10,15,30].map(v=>btn(v+' min','setMinutes',[v],planMinutes()===v?'primary':'ghost')).join('')+'</div><p class="mu">'+n+' de '+tasks.length+' atividades</p>'+progress(n,tasks.length)+tasks.map(t=>'<div class="task-row"><label><input type="checkbox" '+(dailyDone(t[0])?'checked':'')+' onchange="dailyCheck(\''+t[0]+'\',this.checked)"><span><b>'+t[1]+'</b><small>'+t[2]+' min</small></span></label>'+btn('Abrir','taskJump',[t[0]],'s')+'</div>').join('')+'</div>'+
+ '<div class="card"><h2>Desafio semanal</h2><p class="mu">'+(w?'Nesta semana: '+w.score+'/'+w.total+' respostas corretas.':'Uma avaliação curta das aulas concluídas ou das primeiras aulas.')+'</p>'+btn(w?'Refazer desafio':'Iniciar desafio','beginCourseQuiz',['weekly',null],'primary')+'</div><div class="card link-list">'+listLink('revisao','Revisão direcionada',courseMissed().length+' erros de aula · '+idiomaErros().length+' erros de prática')+listLink('pratica','Prática ativa','Diálogos, compreensão, ditado e montagem de frases')+'</div>'+section('Meu desenvolvimento',development())+section('Lapidação adaptativa',lapidacaoHTML());
+}
+function vBiblioteca(){return pageHeader('Biblioteca','Materiais de consulta de '+L().name)+'<div class="card link-list">'+listLink('gramatica','Regrinhas','Gramática por nível e prática direcionada')+listLink('dict','Dicionário','Palavras básicas, favoritos e domínio')+listLink('vocab','Vocabulário do curso','Expressões de todas as aulas, por tema')+listLink('escrita',S.lang==='ja'?'Hiragana, katakana e kanji':S.lang==='ko'?'Hangul e pronúncia':'Pronúncia e escrita','Sons, leitura e material de consulta')+listLink('papel','Caderno imprimível','Folhas A4 para escrever no papel')+listLink('dicas','Dicas e anotações','Consulte, edite e guarde suas observações')+listLink('pratica','Diálogos e prática','Converse em situações do dia a dia')+'</div><div class="card"><h2>Frases úteis</h2>'+examples(L().kit)+'</div>'}
+function setSupp(v){suppSearch=v;render();const e=$('#suppSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
+function suppFav(i,j){const k=S.lang+'-expr-'+i+'-'+j;S.fav[k]=!S.fav[k];save();render()}
+function vVocab(){let h=pageHeader('Vocabulário do curso','Todas as expressões das aulas; palavras marcadas aqui não alteram os critérios das provas antigas.')+'<div class="card"><input id="suppSearch" placeholder="Buscar idioma ou português" value="'+esc(suppSearch)+'" oninput="setSupp(this.value)">'+btn(suppOnlyFav?'Mostrar todas':'☆ Favoritas','toggleSupp')+'</div>';L().lessons.forEach((l,i)=>{const pp=l.items.map((p,j)=>({p,j})).filter(({p,j})=>(!suppOnlyFav||S.fav[S.lang+'-expr-'+i+'-'+j])&&p.join(' ').toLocaleLowerCase().includes(suppSearch.toLocaleLowerCase()));if(pp.length)h+=section(esc(l.t),pp.map(({p,j})=>'<div class="word">'+examples([p])+btn(S.fav[S.lang+'-expr-'+i+'-'+j]?'★ Favorita':'☆ Favoritar','suppFav',[i,j])+'</div>').join(''),!!suppSearch||suppOnlyFav)});return h}
+function toggleSupp(){suppOnlyFav=!suppOnlyFav;render()}
+function vRevisao(){if(courseRun&&courseRun.scope==='errors')return langPick()+courseQuizHTML();let h=pageHeader('Revisão','Reforce o que está aprendendo e o que ainda precisa praticar.')+'<div class="stage-tabs">'+[['agenda','Agenda'],['cards','Cartões'],['errors','Erros'],['exams','Avaliações']].map(([k,t])=>btn(t,'selectReview',[k],reviewMode===k?'primary':'ghost')).join('')+'</div>';
+ if(reviewMode==='agenda')return h+'<div class="card"><h2>Revisão de hoje</h2><p>'+dueWords().length+' palavras disponíveis · '+reviewedToday()+' revisadas hoje</p>'+btn('Abrir cartões','selectReview',['cards'],'primary')+'</div><div class="card"><h2>Erros para praticar</h2><p>'+(courseMissed().length+idiomaErros().length)+' pendentes</p>'+btn('Abrir caderno de erros','selectReview',['errors'],'s')+'</div>';
+ if(reviewMode==='cards'){if(reviewedToday()>=10)return h+'<div class="card"><h2>Meta de revisão concluída</h2><p>Você revisou 10 palavras hoje. Volte amanhã ou pratique as aulas.</p></div>';let raw=originalReview();const t=document.createElement('template');t.innerHTML=raw;t.content.querySelector('.langpick')?.remove();const cards=t.content.querySelectorAll('.card');if(cards.length>1)cards[cards.length-1].remove();return h+t.innerHTML}
+ if(reviewMode==='errors')return h+'<div class="card"><h2>Erros das aulas</h2><p class="mu">'+courseMissed().length+' questões para refazer.</p>'+(courseMissed().length?btn('Refazer questões','beginCourseQuiz',['errors',null],'primary'):'<p>Nenhuma questão pendente.</p>')+'</div><div class="card"><h2>Erros de prática</h2><p class="mu">'+idiomaErros().length+' pendentes de ditado, tradução, revisão ou montagem.</p>'+btn('Abrir caderno','openPracticeErrors',[],'s')+'</div>';
+ return h+examCalendarCard()+'<div class="card"><h2>Provas internas</h2><p class="mu">As provas e os critérios existentes por etapa continuam no seu boletim. A trilha de aulas é livre; o dicionário original mantém suas etapas.</p><div class="row">'+provaBotao(S.lang,'semanal',null,'Prova semanal')+provaBotao(S.lang,'mensal',null,'Prova mensal')+STAGES.filter(st=>isOpen(S.lang,st.n)).map(st=>provaBotao(S.lang,'final',st.n,'Final da etapa '+st.n)).join('')+'</div></div>'
+}
+function selectReview(v){reviewMode=v;courseRun=null;render()}
+function reviewedToday(){return nowEvents().filter(e=>e.lang===S.lang&&e.kind==='reviewed'&&e.day===hojeISO()).length}
+function answerSrs(word,ok){if(reviewedToday()>=10)return;const k=S.lang+word,cur=S.srs[k]||{step:-1},steps=[1,3,7,30],w=L().dict.find(x=>x[0]===word);cur.step=ok?Math.min((cur.step??-1)+1,3):0;cur.due=Date.now()+steps[cur.step]*864e5;cur.ts=Date.now();S.srs[k]=cur;if(w)idiomaEvento(S.lang,'Revisão',word,w[2],ok?w[2]:'Ainda não lembrei',ok);flashShow=false;courseEvent('reviewed',{word,ok});render()}
+function openPracticeErrors(){goTab('pratica');idiomaAbrir('erros')}
+function vIdiomaPratica(){if(extraMode==='menu')return pageHeader('Praticar','Escolha uma habilidade de '+L().name+'.')+'<div class="card link-list">'+[['dialogo','Conversação','Diálogos com escuta, tradução e gravação'],['ouvido','Compreensão auditiva','Ouça e reconheça o significado'],['ditado','Ditado','Escreva a frase que ouviu'],['montar','Montar frase','Organize os elementos da frase'],['nivel','Teste inicial','Reconhecimento de expressões'],['erros','Caderno de erros',idiomaErros().length+' pendentes']].filter(x=>x[0]!=='montar'||idiomaPool().some(p=>p[0].split(/\s+/).length>=2)).map(([k,t,d])=>'<button class="library-link" onclick="'+call('idiomaAbrir',k)+'"><span><b>'+esc(t)+'</b><small>'+esc(d)+'</small></span><span>›</span></button>').join('')+'</div>';
+ return originalPractice()};
+function vBoletim(){return pageHeader('Boletim do curso','Acompanhe suas habilidades e avaliações por idioma.')+'<div class="card"><h2>Meu desenvolvimento</h2>'+development()+'</div>'+section('Resultados das atividades',nowEvents().filter(e=>e.lang===S.lang&&e.kind==='assessment').sort((a,b)=>b.ts-a.ts).slice(0,30).map(e=>'<div class="word row split"><span>'+esc(({lesson:'Aula',grammar:'Gramática',weekly:'Desafio',errors:'Revisão'}[e.scope])+' · '+e.day)+'</span><b>'+e.score+'/'+e.total+'</b></div>').join('')||'<p class="mu">Nenhuma avaliação registrada.</p>')+section('Boletim das provas originais',(()=>{const t=document.createElement('template');t.innerHTML=originalBoletim();t.content.querySelector('.langpick')?.remove();return t.innerHTML})())}
+function stableTipKey(t){let h=2166136261;for(const c of [t.lang,t.t,t.body].join('|')){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function allTips(){return [...L().tips.map((t,i)=>({...t,id:'fixed-'+i,personal:false})),...S.myTips.map((t,i)=>({...t,id:'personal-'+stableTipKey(t),personal:true})).filter(t=>t.lang===S.lang)].map(t=>{const e=lastEvent(x=>x.kind==='tip'&&x.tip===t.id);return e?{...t,...e.patch}:t}).filter(t=>!t.deleted)}
+function vDicas(){let tips=allTips();if(tipOpen){const t=tips.find(x=>x.id===tipOpen);if(t){return pageHeader('Dica','')+btn('← Todas as dicas','tipBack')+'<div class="card top-gap">'+(tipEditing?'<label for="editTitle">Título</label><input id="editTitle" value="'+esc(t.t)+'"><label for="editBody">Texto</label><textarea id="editBody" rows="6">'+esc(t.body)+'</textarea><div class="row">'+btn('Salvar','tipSave',[t.id],'primary')+btn('Cancelar','tipEdit',[false])+'</div>':'<h2>'+esc(t.t)+'</h2><p style="white-space:pre-wrap">'+esc(t.body)+'</p>'+(t.say?speakBtns(t.say):'')+'<div class="row">'+btn('Editar','tipEdit',[true])+btn('Excluir','tipDelete',[t.id])+'</div>')+'</div>'}}
+ return pageHeader('Dicas e anotações','Abra somente a dica que deseja ler.')+'<div class="card link-list">'+tips.map(t=>'<button class="library-link" onclick="'+call('tipSelect',t.id)+'"><span><b>'+esc(t.t)+'</b><small>'+(t.personal?'Minha anotação':'Dica de estudo')+'</small></span><span>›</span></button>').join('')+'</div><div class="card"><h2>Nova anotação</h2><label for="tipTitle">Título</label><input id="tipTitle" placeholder="Título"><label for="tipBody">Anotação</label><textarea id="tipBody" rows="4" placeholder="Escreva aqui"></textarea>'+btn('Guardar dica','addTip',[],'primary')+'</div>'}
+function tipSelect(id){tipOpen=id;tipEditing=false;render();window.scrollTo(0,0)}
+function tipBack(){tipOpen=null;tipEditing=false;render()}
+function tipEdit(b){tipEditing=b;render()}
+function tipSave(id){const t=$('#editTitle').value.trim(),body=$('#editBody').value.trim();if(!t||!body)return;const old=allTips().find(x=>x.id===id);courseEvent('tip',{tip:id,patch:{t,body,say:body===old.body?old.say:null}});tipEditing=false;render()}
+function tipDelete(id){if(confirm('Excluir esta dica da sua lista?')){courseEvent('tip',{tip:id,patch:{deleted:true}});tipBack()}}
+function vConta(){return '<div class="page-heading"><h2>Minha conta</h2><p>Escolha seu perfil para manter seu progresso separado.</p></div><div class="card"><div id="fbBox">'+(window.miAuthUnavailable?'<h2>Login indisponível</h2><p class="mu">A autenticação não carregou. Conecte-se à internet e tente novamente.</p>'+btn('Tentar novamente','retryAuth')+jump('inicio','Continuar como visitante'):'<p class="mu">Carregando autenticação…</p><p class="mu">Você pode continuar como visitante, mesmo offline.</p>')+'</div></div><div class="card"><h2>Uso compartilhado</h2><p class="mu">Cada conta tem seu próprio progresso, idioma, anotações, favoritas e avaliações. Saia da conta antes de entregar o aparelho a outra pessoa. O modo visitante permanece separado.</p><p class="mu">Em um dispositivo compartilhado, os dados em cache do navegador não substituem a segurança de uma conta pessoal do sistema.</p>'+btn('Instalar aplicativo','installApp',[],'s')+'<p id="installMsg" class="mu"></p></div>'}
+function stopRecording(){if(rec&&rec.state!=='inactive')try{rec.stop()}catch(e){}}
+const originalSetLang=setLang;
+setLang=function(l){stopRecording();courseRun=null;tipOpen=null;tipEditing=false;courseStage='intro';courseFavOnly=false;paperSet='lesson';dictStage=0;dictQ='';gramSearch='';suppSearch='';flashShow=false;reviewMode='agenda';originalSetLang(l)};
+goTab=function(t){stopRecording();if(tab!==t){lessonOpen=null;courseRun=null;tipOpen=null;tipEditing=false;paperSet='lesson'}tab=t;quiz=null;extraMode='menu';extraQ=null;closeMenu();render();window.scrollTo(0,0)};
+function resetUI(){stopRecording();if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}tab='inicio';lessonOpen=null;courseRun=null;extraMode='menu';extraQ=null;quiz=null;dictQ='';dictStage=0;flashIdx=0;flashShow=false;tipOpen=null;tipEditing=false;paperSet='lesson';reviewMode='agenda';courseFavOnly=false;gramSearch='';suppSearch='';suppOnlyFav=false}
+const TAB_LABELS=[['inicio','Início'],['aulas','Aulas'],['estudos','Estudos'],['revisao','Revisão'],['biblioteca','Biblioteca'],['boletim','Boletim'],['conta','Minha conta']];
+const TAB_ICONS={inicio:'⌂',aulas:'▤',estudos:'◎',revisao:'↻',biblioteca:'▣',boletim:'▥',conta:'♙'};
+const SUBTABS=['dict','gramatica','pratica','dicas','escrita','papel','vocab'];
+const BOTTOM_TABS=TAB_LABELS.slice(0,5);
+render=function(){checkUnlocks();const active=SUBTABS.includes(tab)?'biblioteca':tab;
+ $('#drawerItems').innerHTML=TAB_LABELS.map(([t,label])=>'<button type="button" class="drawer-item '+(active===t?'on':'')+'" '+(active===t?'aria-current="page"':'')+' onclick="'+call('goTab',t)+'"><span aria-hidden="true">'+TAB_ICONS[t]+'</span>'+label+'</button>').join('');
+ const views={inicio:vInicio,aulas:vAulas,estudos:vEstudos,dict:vDict,revisao:vRevisao,dicas:vDicas,gramatica:vIdiomaGramatica,pratica:vIdiomaPratica,boletim:vBoletim,biblioteca:vBiblioteca,vocab:vVocab,escrita:vEscrita,papel:vPapel,conta:vConta};
+ $('#app').innerHTML=quiz?originalQuiz():(views[tab]||vInicio)();
+ $('#bottomNav').innerHTML=BOTTOM_TABS.map(([t,label])=>'<button '+(active===t?'class="active" aria-current="page"':'')+' onclick="'+call('goTab',t)+'"><span aria-hidden="true">'+TAB_ICONS[t]+'</span>'+label+'</button>').join('');
+ if(tab==='conta'&&window.fbRender)window.fbRender();
+};
+setTimeout(()=>{if(!window.fbRender){window.miAuthUnavailable=true;const e=document.getElementById('fbBox');if(e)e.innerHTML='<h2>Login indisponível</h2><p class="mu">A autenticação precisa de internet para carregar. Você pode continuar como visitante e tentar novamente quando houver conexão.</p>'+btn('Tentar novamente','retryAuth',[],'s')+jump('inicio','Continuar como visitante')}},8000);
+function retryAuth(){location.reload()}
+
+function vDict(){const q=dictQ.toLowerCase(),pool=L().dict.filter(w=>isOpen(S.lang,wordStage(w))),list=pool.map(w=>({w,i:L().dict.indexOf(w)})).filter(({w})=>(!dictStage||wordStage(w)===dictStage)&&(!q||w.join(' ').toLowerCase().includes(q)));return pageHeader('Dicionário · '+L().name,'Vocabulário fundamental. Os critérios anteriores de prova e desbloqueio permanecem.')+'<div class="card"><div class="row">'+btn('Todas abertas','dictSwitch',[0],dictStage===0?'s':'ghost')+STAGES.map(st=>isOpen(S.lang,st.n)?btn('Etapa '+st.n,'dictSwitch',[st.n],dictStage===st.n?'s':'ghost'):'<button class="ghost" disabled>🔒 Etapa '+st.n+'</button>').join('')+'</div><input id="dictSearch" value="'+esc(dictQ)+'" placeholder="Buscar palavra, tradução ou leitura" oninput="dictFilter(this.value)">'+list.map(({w,i})=>'<div class="word"><div class="phrase">'+esc(w[0])+'</div><div class="pron reading">'+esc(w[1])+'</div><p>'+esc(w[2])+'</p>'+(w[3]?'<p class="mu">'+esc(w[3])+'</p>':'')+speakBtns(w[0])+'<div class="row">'+btn(S.fav[S.lang+w[0]]?'★ Favorita':'☆ Favoritar','dictFlag',['fav',i])+btn(S.known[S.lang+w[0]]?'✓ Já sei':'Marcar já sei','dictFlag',['known',i],'s')+'</div></div>').join('')+(list.length?'':'<p class="mu">Nenhum resultado.</p>')+'</div>'+section('Critérios de desbloqueio',STAGES.filter(st=>!isOpen(S.lang,st.n)).map(st=>lockedStageCard(S.lang,st)).join('')||'<p>Todas as etapas estão abertas.</p>');}
+function dictSwitch(n){dictStage=n;render()}
+function dictFilter(v){dictQ=v;render();const e=$('#dictSearch');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
+function dictFlag(k,i){const w=L().dict[i];if(!w)return;S[k][S.lang+w[0]]=!S[k][S.lang+w[0]];touchDay();save();render()}
+
 render();
 function atualizarAvisoOffline(){var e=document.getElementById('avisoOffline');if(e)e.style.display=navigator.onLine?'none':'block'}
 window.addEventListener('online',function(){atualizarAvisoOffline();if(window.fbSync)window.fbSync();else if(window.fbSave)window.fbSave(S)});
@@ -520,33 +814,70 @@ atualizarAvisoOffline();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script>
-window.applyCloudState=function(cloud){S=garantirCampos(window.unirEstados(S,cloud));localStorage.setItem('meus-idiomas-v1',JSON.stringify(S));render();return S};
+window.miReadCurrent=function(){return unirClonar(S)};
+window.miMerge=function(local,remote){const merged=unirEstados(local,remote);if(local.lang)merged.lang=local.lang;return garantirCampos(merged)};
+window.applyCloudState=function(cloud){
+ const next=window.miMerge(S,cloud);const changed=JSON.stringify(S)!==JSON.stringify(next);
+ S=next;localStorage.setItem(profileKey,JSON.stringify(S));if(changed)render();return S;
+};
+window.miSwitchProfile=function(uid){
+ const key=uid?'meus-idiomas-account-'+uid:GUEST_KEY;
+ if(key===profileKey){render();return;}
+ localStorage.setItem(profileKey,JSON.stringify(S));
+ const wasAccount=tab==='conta';profileKey=key;S=garantirCampos(readProfile(profileKey));resetUI();
+ // Preserve the guest and account as entirely distinct stores.
+ tab=uid&&wasAccount?'conta':'inicio';render();
+};
+window.miImportGuest=function(){if(profileKey===GUEST_KEY)return;S=window.miMerge(S,readProfile(GUEST_KEY));save();render()};
 </script>
 <script type="module">
+// This module uses the existing Firebase project and Firestore document path.
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const firebaseConfig={apiKey:"AIzaSyC1LC72HxyFa3RTHy1D8IzL_hfCCd7a6us",authDomain:"meu-projeto-de-saude.firebaseapp.com",projectId:"meu-projeto-de-saude",storageBucket:"meu-projeto-de-saude.firebasestorage.app",messagingSenderId:"638848839267",appId:"1:638848839267:web:3eb054f47b772bffa55256"};
-const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
-let uid=null,saveTimer=null,userEmail=null;
-let syncing=false;
-async function syncNow(){if(!uid||syncing)return;syncing=true;
- try{var snap=await getDoc(doc(db,'users',uid,'idiomas','data'));
-  var merged=snap.exists()&&snap.data().state?window.applyCloudState(JSON.parse(snap.data().state)):JSON.parse(localStorage.getItem('meus-idiomas-v1')||'{}');
-  await setDoc(doc(db,'users',uid,'idiomas','data'),{state:JSON.stringify(merged),t:Date.now()});
- }catch(e){}syncing=false}
-window.fbSync=syncNow;
-window.fbSave=function(state){if(!uid)return;clearTimeout(saveTimer);saveTimer=setTimeout(syncNow,800)};
-window.fbIn=async function(){var e=document.getElementById('fbEmail').value.trim(),p=document.getElementById('fbPass').value;var m=document.getElementById('fbMsg');try{await signInWithEmailAndPassword(auth,e,p)}catch(err){m.textContent='E-mail ou senha incorretos.'}};
-window.fbReset=async function(){var e=document.getElementById('fbEmail').value.trim();var m=document.getElementById('fbMsg');if(!e){m.textContent='Escreva seu e-mail primeiro.';return}try{await sendPasswordResetEmail(auth,e);m.textContent='Enviamos um link para redefinir a senha.'}catch(err){m.textContent='Não foi possível enviar agora.'}};
-window.fbOut=function(){signOut(auth)};
-window.fbRender=function(){var box=document.getElementById('fbBox');if(!box)return;
- if(userEmail){box.innerHTML='<p>✅ Entrada feita como <b>'+userEmail+'</b>. Suas coisas salvam na nuvem.</p><button class="s" onclick="fbOut()">Sair</button>'}
- else{box.innerHTML='<input id="fbEmail" type="email" placeholder="Seu e-mail"><input id="fbPass" type="password" placeholder="Sua senha"><div class="row"><button onclick="fbIn()">Entrar</button><button class="ghost" onclick="fbReset()">Esqueci a senha</button></div><p class="mu" id="fbMsg"></p>'}};
-onAuthStateChanged(auth,async function(user){
- uid=user?user.uid:null;userEmail=user?user.email:null;window.fbRender();
- if(user){syncNow()}
-});
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let uid=null,userEmail=null,mode='login',saveTimer=null,syncing=false,dirty=false,generation=0,status='Conectando…',busy=false;
+window.miAccountEmail=null;
+function sayStatus(msg){status=msg;const el=document.getElementById('fbStatus');if(el)el.textContent=msg}
+function schedule(){if(!uid)return;dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(syncNow,650)}
+async function syncNow(){
+ if(!uid||!navigator.onLine){if(uid)sayStatus('Offline · progresso salvo no aparelho');return}
+ if(syncing){dirty=true;return}
+ const id=uid,gen=generation;syncing=true;dirty=false;sayStatus('Sincronizando…');
+ try{
+  const local=window.miReadCurrent(),ref=doc(db,'users',id,'idiomas','data');
+  const merged=await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);
+   if(gen!==generation||id!==uid)throw new Error('profile changed');
+   const remote=snap.exists()&&snap.data().state?JSON.parse(snap.data().state):{};
+   const result=window.miMerge(local,remote);
+   tx.set(ref,{state:JSON.stringify(result),t:Date.now()});
+   return result;
+  });
+  if(gen===generation&&id===uid){window.applyCloudState(merged);sayStatus('Sincronizado com a nuvem');}
+ }catch(err){if(gen===generation&&id===uid)sayStatus('Progresso salvo no aparelho · nuvem indisponível no momento');}
+ finally{syncing=false;if(dirty&&uid)schedule()}
+}
+window.fbSync=syncNow;window.fbSave=schedule;
+function msg(text){const e=document.getElementById('fbMsg');if(e)e.textContent=text}
+function translateError(e){const code=e?.code||'';if(code.includes('email-already-in-use'))return 'Já existe uma conta com esse e-mail. Entre ou recupere sua senha.';if(code.includes('weak-password'))return 'Escolha uma senha mais forte (no mínimo 6 caracteres).';if(code.includes('invalid-email'))return 'Informe um e-mail válido.';if(code.includes('network'))return 'Sem conexão. Tente novamente quando estiver online.';if(code.includes('operation-not-allowed'))return 'Cadastro por e-mail não está habilitado no Firebase. Peça ao responsável para ativar.';if(code.includes('too-many-requests'))return 'Muitas tentativas. Aguarde um pouco.';return 'Não foi possível entrar. Confira os dados ou recupere sua senha.'}
+window.fbMode=function(v){mode=v;window.fbRender()};
+window.fbIn=async function(e){e?.preventDefault();if(busy)return;const email=document.getElementById('fbEmail')?.value.trim(),pass=document.getElementById('fbPass')?.value;if(!email||!pass){msg('Preencha e-mail e senha.');return}if(mode==='register'&&pass.length<6){msg('A senha deve ter pelo menos 6 caracteres.');return}busy=true;msg(mode==='register'?'Criando conta…':'Entrando…');try{if(mode==='register')await createUserWithEmailAndPassword(auth,email,pass);else await signInWithEmailAndPassword(auth,email,pass)}catch(err){msg(translateError(err))}finally{busy=false}};
+window.fbReset=async function(){const email=document.getElementById('fbEmail')?.value.trim();if(!email){msg('Digite o e-mail da sua conta.');return}try{await sendPasswordResetEmail(auth,email);msg('Se houver uma conta para este e-mail, você receberá um link para redefinir a senha.')}catch(err){msg(translateError(err))}};
+window.fbOut=async function(){clearTimeout(saveTimer);try{await signOut(auth)}catch(e){msg('Não foi possível sair. Tente novamente.')}};
+window.fbImport=function(){if(!uid)return;if(!confirm('Copiar e unir o progresso do visitante a esta conta? Faça isso apenas se os dados do visitante forem seus. Não serão apagados os dados já existentes da conta.'))return;window.miImportGuest();schedule();window.fbRender();msg('Progresso do visitante importado para a sua conta.')};
+window.fbRender=function(){const box=document.getElementById('fbBox');if(!box)return;
+ if(userEmail){box.innerHTML='<h2>Conta individual</h2><p>Conectado como <b>'+escapeHtml(userEmail)+'</b></p><p class="mu" id="fbStatus" role="status">'+escapeHtml(status)+'</p><div class="row"><button class="s" onclick="fbSync()">Sincronizar agora</button><button class="ghost" onclick="fbOut()">Sair da conta</button></div><details class="inner-fold"><summary>Importar progresso do visitante</summary><p class="mu">Se você estudava neste aparelho sem login, poderá copiar seu progresso antigo. Nunca há mistura automática entre os perfis.</p><button class="ghost" onclick="fbImport()">Importar meus dados antigos</button></details><p id="fbMsg" role="status" class="mu"></p>'}
+ else {box.innerHTML='<h2>'+(mode==='register'?'Criar conta':'Entrar')+'</h2><p class="mu">Use seu e-mail e senha. Se já usa seus outros apps com uma conta Firebase, tente o mesmo login.</p><form onsubmit="fbIn(event)"><label for="fbEmail">E-mail</label><input id="fbEmail" type="email" autocomplete="email" required placeholder="seu@email.com"><label for="fbPass">Senha</label><input id="fbPass" type="password" autocomplete="'+(mode==='register'?'new-password':'current-password')+'" '+(mode==='register'?'minlength="6"':'')+' required placeholder="Sua senha"><button type="submit" class="primary">'+(mode==='register'?'Criar minha conta':'Entrar')+'</button></form><div class="row top-gap"><button class="ghost" onclick="fbMode(\''+(mode==='register'?'login':'register')+'\')">'+(mode==='register'?'Já tenho conta':'Criar uma conta')+'</button><button class="ghost" onclick="fbReset()">Esqueci a senha</button></div><p class="mu" id="fbMsg" role="status"></p><button class="s" onclick="goTab(\'inicio\')">Continuar como visitante</button>'}
+};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+onAuthStateChanged(auth,user=>{
+ clearTimeout(saveTimer);generation++;dirty=false;uid=user?.uid||null;userEmail=user?.email||null;window.miAccountEmail=userEmail;mode='login';status=uid?'Progresso salvo neste aparelho':'Modo visitante';
+ window.miSwitchProfile(uid);window.fbRender();if(uid)syncNow();
+},()=>{sayStatus('Não foi possível consultar a conta. Você pode usar como visitante.');});
+
 </script>
 </body>
 </html>
+
