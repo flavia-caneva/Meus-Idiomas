@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="2.3">
+<meta name="app-version" content="2.4">
 <meta name="theme-color" content="#f8faf9">
 <meta name="description" content="Meus Idiomas — cursos de inglês, coreano, espanhol e japonês">
 <meta name="mobile-web-app-capable" content="yes">
@@ -160,6 +160,33 @@ input:not([type=checkbox]),select,textarea{font-size:16px;border-radius:12px;bor
 @media(hover:hover){button.primary:hover{filter:brightness(.96)}button.s:hover,button.ghost:hover,#btnSettings:hover{background:#dcebe4;color:#153b3f}.dashboard-hero button.primary:hover{background:#dcefe3}#bottomNav button:hover .nav-icon{background:#edf4f0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{body{padding:0;background:white;color:#111}main,.app-header,#bottomNav{display:none!important}}
+</style>
+<style id="desktop-layout">
+/* Layout de notebook: usa os mesmos botões e telas do aplicativo móvel. */
+@media screen and (min-width:1024px){
+  :root{--mi-desktop-nav:224px;--mi-desktop-header:73px}
+  html{scroll-padding-top:88px;scroll-padding-bottom:24px}
+  body{min-height:100vh;padding-left:var(--mi-desktop-nav);padding-bottom:24px}
+  body>.app-header{width:calc(100% + var(--mi-desktop-nav));margin-left:calc(-1 * var(--mi-desktop-nav));height:var(--mi-desktop-header);padding:0 28px;box-sizing:border-box}
+  .app-header .header-inner{max-width:none;width:100%;min-height:72px}
+  #bottomNav{top:var(--mi-desktop-header);right:auto;bottom:0;width:var(--mi-desktop-nav);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:21px 12px 24px;background:var(--card);border-top:0;border-right:1px solid var(--line);box-shadow:none;overflow-y:auto;overscroll-behavior:contain;z-index:19}
+  #bottomNav button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex:0 0 auto;width:100%;max-width:none;min-width:0;min-height:52px;padding:9px 13px;border-radius:10px;text-align:left;font-size:15px;font-weight:650;line-height:1.3}
+  #bottomNav button .nav-icon{width:34px;height:34px;flex:0 0 34px}
+  #bottomNav button .nav-label{font-size:15px;white-space:normal;text-align:left;letter-spacing:0}
+  #bottomNav button.active{background:#e4f0e9;color:var(--blue2);font-weight:750;box-shadow:inset 3px 0 0 var(--blue)}
+  #bottomNav button.active .nav-icon{background:transparent}
+  #bottomNav button:hover{background:#edf4f0;color:var(--blue2)}
+  #app{width:100%;max-width:980px;padding:30px 30px 35px;margin:0 auto;min-width:0}
+  #app:has(>.home-grid),#app:has(>.course-gate){max-width:1200px}
+  #app .home-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  #app .home-grid>.card{min-width:0}
+  #app .dashboard-hero{padding:30px;min-height:270px}
+  #app .dashboard-hero h2{font-size:clamp(27px,2.6vw,35px)}
+  #app .today-card,#app .word-card{padding:22px}
+  #app .course-gate{max-width:760px}
+  #app .page-heading h2,#app .welcome-heading h2{font-size:32px}
+  #app .card,#app details{min-width:0}
+}
 </style>
 </head>
 <body>
