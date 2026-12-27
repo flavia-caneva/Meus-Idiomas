@@ -1,0 +1,59 @@
+PASS syntax and initial render
+[
+  {
+    lang: 'en',
+    lessons: 23,
+    words: 48,
+    expressions: 79,
+    meta: 23,
+    bad: 0
+  },
+  {
+    lang: 'ko',
+    lessons: 23,
+    words: 44,
+    expressions: 80,
+    meta: 23,
+    bad: 0
+  },
+  {
+    lang: 'es',
+    lessons: 23,
+    words: 55,
+    expressions: 77,
+    meta: 23,
+    bad: 0
+  },
+  {
+    lang: 'ja',
+    lessons: 24,
+    words: 48,
+    expressions: 81,
+    meta: 24,
+    bad: 0
+  }
+]
+PASS four curricula and answer keys
+PASS en course activation, assessment and completion
+PASS en 13 render strings
+PASS en all questions structurally valid
+PASS ko course activation, assessment and completion
+PASS ko 13 render strings
+PASS ko all questions structurally valid
+PASS es course activation, assessment and completion
+PASS es 13 render strings
+PASS es all questions structurally valid
+PASS ja course activation, assessment and completion
+PASS ja 13 render strings
+PASS ja all questions structurally valid
+PASS profile isolation and persistence
+PASS last-write-wins favorite unmark
+PASS dedup events and distinct exam cycles
+PASS backup same owner validation and merge
+PASS backup controls render
+PASS final exam recovery delay enforced
+PASS prototype pollution protection
+PASS service worker syntax and manifest
+PASS actual backup serialization and restore function (stub DOM/storage)
+PASS actual wrong-owner restore rejection
+All isolated checks passed. No live authentication, browser, audio, service worker lifecycle or Firestore test is represented by this output.
