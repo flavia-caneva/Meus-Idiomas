@@ -11,7 +11,7 @@ page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:8921/');
 await page.getByRole('button',{name:'Iniciar curso',exact:true}).waitFor();
 for(const lang of ['en','ko','es','ja']){
- await page.evaluate(l=>setLang(l),lang);
+ await page.evaluate(l=>{setLang(l);goTab('inicio')},lang);
  await page.getByRole('button',{name:'Iniciar curso',exact:true}).click();
  await page.evaluate(()=>{openCourse(courseOrder()[0]);chooseStage('quiz')});
  await page.getByRole('button',{name:'Começar avaliação'}).click();
@@ -28,6 +28,31 @@ for(const lang of ['en','ko','es','ja']){
    assert((await page.locator('#app').innerText()).length>10);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),lang+' '+tab+' overflow');
  }
+
+ await page.evaluate(()=>openCourse(EXPANSION_START[S.lang],'intro'));
+ await page.getByText('Erro comum',{exact:true}).waitFor();
+ await page.evaluate(()=>chooseStage('quiz'));
+ await page.getByRole('button',{name:'Começar avaliação'}).click();
+ assert.equal(await page.evaluate(()=>courseRun.questions.length),8);
+ while(await page.evaluate(()=>!courseRun.finished)){
+  const q=await page.evaluate(()=>courseRun.questions[courseRun.index]);
+  if(q.opts)await page.getByRole('button',{name:q.answer,exact:true}).click();
+  else{await page.locator('#courseAnswer').fill(q.answer);await page.getByRole('button',{name:'Conferir',exact:true}).click()}
+  await page.getByRole('button',{name:'Continuar →',exact:true}).click();
+ }
+ await page.getByRole('button',{name:'Concluir aula',exact:true}).click();
+ await page.evaluate(()=>goTab('dict'));
+ const term=await page.evaluate(()=>GLOSSARY_26[S.lang][0][0]);
+ await page.locator('#dictSearch').fill(term);
+ assert(await page.locator('details[open]').getByText(term,{exact:true}).isVisible());
+ await page.evaluate(()=>{goTab('pratica');idiomaAbrir('dialogo')});
+ await page.locator('#app select').selectOption({label:'Resolver uma compra'});
+ await page.getByRole('button',{name:'Mostrar tradução',exact:true}).click();
+ assert(await page.getByText('Com licença',{exact:false}).isVisible());
+ await page.evaluate(()=>goTab('boletim'));
+ await page.getByText('Evolução dos últimos 30 dias',{exact:true}).click();
+ assert(await page.getByText('Revisão prioritária',{exact:true}).isVisible());
+ console.log('PASS expansion browser',lang);
  console.log('PASS mobile',lang);
 }
 await page.setViewportSize({width:1280,height:800});

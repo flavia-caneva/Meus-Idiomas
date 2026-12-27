@@ -25,6 +25,36 @@ check('backup controls render',()=>{run("goTab('conta')");assert.match(document.
 check('final exam recovery delay enforced',()=>{assert(run("S.examCycles.en1={ciclo:2,desde:'2099-01-01'};provaInfo('en','final',1).repete"))});
 check('prototype pollution protection',()=>{assert.equal(run("unirEstados({},JSON.parse('{\"__proto__\":{\"polluted\":true}}'));({}).polluted"),undefined)});
 check('service worker syntax and manifest',()=>{new vm.Script(fs.readFileSync('sw.js','utf8'));const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));assert.equal(m.display,'standalone');assert.equal(m.icons.length,2)});
+
+check('2.5 immutable curriculum, dictionary and dialog records',()=>{
+ const old=run("JSON.stringify(Object.entries(LANGS).map(([k,l])=>[k,l.lessons.slice(0,EXPANSION_START[k]),l.dict,COURSE_META[k].slice(0,EXPANSION_START[k]),ID_DIALOGOS[k].slice(0,3)]))");
+ assert.equal(require('node:crypto').createHash('sha256').update(old).digest('hex'),'f7f847e9caf246e7aecb321d60eed0496a5a56beca0f479694f0b9cadee9edfc');
+});
+for(const lang of ['en','es','ko','ja']){
+ check(lang+' expansion: five lessons, 40 question instances, 10 terms and two dialogues',()=>{
+  run(`setLang('${lang}');startLanguage('${lang}')`);
+  assert.equal(run('L().lessons.length-EXPANSION_START[S.lang]'),5);
+  assert.equal(run('GLOSSARY_26[S.lang].length'),10);
+  assert.equal(run('ID_DIALOGOS[S.lang].length'),5);
+  assert(run('courseOrder().every((i,j,a)=>j===0||COURSE_META[S.lang][i].level>=COURSE_META[S.lang][a[j-1]].level)'));
+  assert(run('L().lessons.slice(EXPANSION_START[S.lang]).every((l,j)=>l.items.length===4&&lessonQuestions(j+EXPANSION_START[S.lang]).length===8)'));
+  run('openCourse(EXPANSION_START[S.lang],"intro")');assert.match(document.querySelector('#app').innerHTML,/Erro comum/);
+  run('chooseStage("quiz");beginCourseQuiz("lesson",EXPANSION_START[S.lang]);while(!courseRun.finished){courseAnswer(courseRun.questions[courseRun.index].answer);courseNext()}');
+  assert.equal(run('courseRun.score'),8);run('finishCourseLesson()');
+  run('goTab("dict");dictQ=GLOSSARY_26[S.lang][0][0];render()');assert.match(document.querySelector('#app').innerHTML,/Vocabulário complementar · [1-9]/);
+  run('goTab("pratica");idiomaAbrir("dialogo");idiomaDialogoMudar(4);extraShow=true;render()');assert.match(document.querySelector('#app').innerHTML,/Resolver uma compra/);
+  run('goTab("boletim")');assert.match(document.querySelector('#app').innerHTML,/Evolução dos últimos 30 dias/);
+  assert(run('(()=>{let qs=balancedChallenge([EXPANSION_START[S.lang],EXPANSION_START[S.lang]+4]);return qs.length===10&&new Set(qs.map(q=>q.qid)).size===10&&["grammar","reading","translation","listen","writing"].every(k=>qs.some(q=>q.kind===k))})()'));
+ });
+}
+check('repeated mistakes first; resolved error drops from queue',()=>{
+ run("setLang('en');var qA=mkQuestion(EXPANSION_START.en,'translation',0),qB=mkQuestion(EXPANSION_START.en,'translation',1);var tm=Date.now()+1000;S.courseEvents.push(...[qA,qA,qB].map((q,j)=>({id:'priority-'+j,ts:tm+j,day:hojeISO(),lang:'en',kind:'answer',qid:q.qid,skill:q.kind,question:q,ok:false})))");
+ assert.equal(run('courseMissed()[0].qid'),run('qA.qid'));
+ run("S.courseEvents.push({id:'priority-correct',ts:tm+4,day:hojeISO(),lang:'en',kind:'answer',qid:qA.qid,skill:qA.kind,question:qA,ok:true})");
+ assert(run('!courseMissed().some(e=>e.qid===qA.qid)'));
+});
+check('glossary search without Portuguese accents',()=>{run("setLang('en');dictQ='consulta'");assert(run("glossaryRows().some(w=>w[0]==='appointment')"))});
+
 (async()=>{
  run("miSwitchProfile('test-a');goTab('conta');exportBackup()");
  assert(exported instanceof Blob);
