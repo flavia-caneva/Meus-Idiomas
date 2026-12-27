@@ -14,7 +14,11 @@ async function login(page,c,signup=false,atForm=false){
  await page.locator('#fbEmail').fill(c.email);
  await page.locator('#fbPass').fill(c.password);
  await page.locator('form button[type=submit]').click();
- await page.getByText('Conta individual',{exact:true}).waitFor({timeout:30000});console.log('Authenticated UI ready');
+ try{
+  await page.waitForFunction(()=>!!window.miAccountEmail||(/Não foi possível|Sem conexão|Muitas tentativas|Já existe/.test(document.querySelector('#fbMsg')?.textContent||'')),{},{timeout:35000});
+ }catch{const state=await page.evaluate(()=>({emailFilled:!!document.querySelector('#fbEmail')?.value,passwordFilled:!!document.querySelector('#fbPass')?.value,message:document.querySelector('#fbMsg')?.textContent||'',tab}));throw Error('Auth timed out: '+JSON.stringify(state))}
+ if(!await page.evaluate(()=>!!window.miAccountEmail))throw Error('Auth rejected: '+await page.locator('#fbMsg').textContent());
+ await page.getByRole('heading',{name:'Conta individual',exact:true}).waitFor({timeout:30000});console.log('Authenticated UI ready');
  await page.waitForFunction(()=>document.querySelector('#fbStatus')?.textContent.includes('Sincronizado com a nuvem'),{},{timeout:30000});
 }
 async function cloud(page){

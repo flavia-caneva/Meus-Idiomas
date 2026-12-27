@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus Idiomas</title>
-<meta name="app-version" content="2.5-rc1">
+<meta name="app-version" content="2.5">
 <meta name="theme-color" content="#f8faf9">
 <meta name="description" content="Meus Idiomas — cursos de inglês, coreano, espanhol e japonês">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1310,7 +1310,7 @@ window.applyCloudState=function(cloud){
 };
 window.miSwitchProfile=function(uid){
  const key=uid?'meus-idiomas-account-'+uid:GUEST_KEY;
- if(key===profileKey){render();return;}
+ if(key===profileKey){return;}
  try{localStorage.setItem(profileKey,JSON.stringify(S))}catch(e){alert('Não foi possível salvar o perfil anterior no aparelho.');}
  const wasAccount=tab==='conta';profileKey=key;S=reconcileFlags(garantirCampos(readProfile(profileKey)));resetUI();
  // Preserve the guest and account as entirely distinct stores.
@@ -1325,7 +1325,7 @@ import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOu
 import {getFirestore,doc,runTransaction} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const firebaseConfig={apiKey:"AIzaSyC1LC72HxyFa3RTHy1D8IzL_hfCCd7a6us",authDomain:"meu-projeto-de-saude.firebaseapp.com",projectId:"meu-projeto-de-saude",storageBucket:"meu-projeto-de-saude.firebasestorage.app",messagingSenderId:"638848839267",appId:"1:638848839267:web:3eb054f47b772bffa55256"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let uid=null,userEmail=null,mode='login',saveTimer=null,syncing=false,dirty=false,generation=0,status='Conectando…',busy=false,retryCount=0;
+let uid=null,userEmail=null,mode='login',saveTimer=null,syncing=false,dirty=false,generation=0,status='Conectando…',busy=false,retryCount=0,authReady=false,authError=false;
 window.miAccountEmail=null;
 function sayStatus(msg){status=msg;const el=document.getElementById('fbStatus');if(el)el.textContent=msg}
 function schedule(){if(!uid)return;dirty=true;retryCount=0;clearTimeout(saveTimer);saveTimer=setTimeout(syncNow,650)}
@@ -1350,20 +1350,22 @@ async function syncNow(){
 window.fbSync=syncNow;window.fbSave=schedule;
 function msg(text){const e=document.getElementById('fbMsg');if(e)e.textContent=text}
 function translateError(e){const code=e?.code||'';if(code.includes('email-already-in-use'))return 'Já existe uma conta com esse e-mail. Entre ou recupere sua senha.';if(code.includes('weak-password'))return 'Escolha uma senha mais forte (no mínimo 6 caracteres).';if(code.includes('invalid-email'))return 'Informe um e-mail válido.';if(code.includes('network'))return 'Sem conexão. Tente novamente quando estiver online.';if(code.includes('operation-not-allowed'))return 'Cadastro por e-mail não está habilitado no Firebase. Peça ao responsável para ativar.';if(code.includes('too-many-requests'))return 'Muitas tentativas. Aguarde um pouco.';return 'Não foi possível entrar. Confira os dados ou recupere sua senha.'}
-window.fbMode=function(v){mode=v;window.fbRender()};
-window.fbIn=async function(e){e?.preventDefault();if(busy)return;const email=document.getElementById('fbEmail')?.value.trim(),pass=document.getElementById('fbPass')?.value;if(!email||!pass){msg('Preencha e-mail e senha.');return}if(mode==='register'&&pass.length<6){msg('A senha deve ter pelo menos 6 caracteres.');return}busy=true;msg(mode==='register'?'Criando conta…':'Entrando…');try{if(mode==='register')await createUserWithEmailAndPassword(auth,email,pass);else await signInWithEmailAndPassword(auth,email,pass)}catch(err){msg(translateError(err))}finally{busy=false}};
+window.fbMode=function(v){if(busy)return;mode=v;window.fbRender()};
+window.fbIn=async function(e){e?.preventDefault();if(busy||!authReady)return;const email=document.getElementById('fbEmail')?.value.trim(),pass=document.getElementById('fbPass')?.value;if(!email||!pass){msg('Preencha e-mail e senha.');return}if(mode==='register'&&pass.length<6){msg('A senha deve ter pelo menos 6 caracteres.');return}busy=true;msg(mode==='register'?'Criando conta…':'Entrando…');try{if(mode==='register')await createUserWithEmailAndPassword(auth,email,pass);else await signInWithEmailAndPassword(auth,email,pass)}catch(err){msg(translateError(err))}finally{busy=false}};
 window.fbReset=async function(){const email=document.getElementById('fbEmail')?.value.trim();if(!email){msg('Digite o e-mail da sua conta.');return}try{await sendPasswordResetEmail(auth,email);msg('Se houver uma conta para este e-mail, você receberá um link para redefinir a senha.')}catch(err){msg(translateError(err))}};
 window.fbOut=async function(){clearTimeout(saveTimer);try{await signOut(auth)}catch(e){msg('Não foi possível sair. Tente novamente.')}};
 window.fbImport=function(){if(!uid)return;if(!confirm('Copiar e unir o progresso do visitante a esta conta? Faça isso apenas se os dados do visitante forem seus. Não serão apagados os dados já existentes da conta.'))return;window.miImportGuest();schedule();window.fbRender();msg('Progresso do visitante importado para a sua conta.')};
 window.fbRender=function(){const box=document.getElementById('fbBox');if(!box)return;
+ if(!authReady){box.innerHTML='<h2>Conta individual</h2><p class="mu" role="status">'+(authError?'Não foi possível iniciar a autenticação.':'Consultando a conta…')+'</p><button class="s" onclick="retryAuth()">Tentar novamente</button><button class="ghost" onclick="goTab(\'inicio\')">Continuar como visitante</button>';return;}
+ if(!userEmail&&box.querySelector('#fbEmail')&&box.dataset.authMode===mode)return;box.dataset.authMode=mode;
  if(userEmail){box.innerHTML='<h2>Conta individual</h2><p>Conectado como <b>'+escapeHtml(userEmail)+'</b></p><p class="mu" id="fbStatus" role="status">'+escapeHtml(status)+'</p><div class="row"><button class="s" onclick="fbSync()">Sincronizar agora</button><button class="ghost" onclick="fbOut()">Sair da conta</button></div><details class="inner-fold"><summary>Importar progresso do visitante</summary><p class="mu">Se você estudava neste aparelho sem login, poderá copiar seu progresso antigo. Nunca há mistura automática entre os perfis.</p><button class="ghost" onclick="fbImport()">Importar meus dados antigos</button></details><p id="fbMsg" role="status" class="mu"></p>'}
  else {box.innerHTML='<h2>'+(mode==='register'?'Criar conta':'Entrar')+'</h2><p class="mu">Use seu e-mail e senha. Se já usa seus outros apps com uma conta Firebase, tente o mesmo login.</p><form onsubmit="fbIn(event)"><label for="fbEmail">E-mail</label><input id="fbEmail" type="email" autocomplete="email" required placeholder="seu@email.com"><label for="fbPass">Senha</label><input id="fbPass" type="password" autocomplete="'+(mode==='register'?'new-password':'current-password')+'" '+(mode==='register'?'minlength="6"':'')+' required placeholder="Sua senha"><button type="submit" class="primary">'+(mode==='register'?'Criar minha conta':'Entrar')+'</button></form><div class="row top-gap"><button class="ghost" onclick="fbMode(\''+(mode==='register'?'login':'register')+'\')">'+(mode==='register'?'Já tenho conta':'Criar uma conta')+'</button><button class="ghost" onclick="fbReset()">Esqueci a senha</button></div><p class="mu" id="fbMsg" role="status"></p><button class="s" onclick="goTab(\'inicio\')">Continuar como visitante</button>'}
 };
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 onAuthStateChanged(auth,user=>{
- clearTimeout(saveTimer);generation++;dirty=false;retryCount=0;uid=user?.uid||null;userEmail=user?.email||null;window.miAccountEmail=userEmail;mode='login';status=uid?'Progresso salvo neste aparelho':'Modo visitante';
+ authReady=true;authError=false;clearTimeout(saveTimer);generation++;dirty=false;retryCount=0;uid=user?.uid||null;userEmail=user?.email||null;window.miAccountEmail=userEmail;mode='login';status=uid?'Progresso salvo neste aparelho':'Modo visitante';
  window.miSwitchProfile(uid);window.fbRender();if(uid)syncNow();
-},()=>{sayStatus('Não foi possível consultar a conta. Você pode usar como visitante.');});
+},()=>{authError=true;authReady=false;window.fbRender();sayStatus('Não foi possível consultar a conta. Você pode usar como visitante.');});
 
 </script>
 </body>
