@@ -1,0 +1,39 @@
+/* Run with node test-audit.cjs. Pure JS and render-string regression tests;
+   DOM, storage and browser APIs are isolated stubs, not live Firebase. */
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8'),store=new Map(),nodes=new Map();
+function element(){return {innerHTML:'',textContent:'',style:{},classList:{toggle(){}},setAttribute(){},removeAttribute(){},content:{querySelector(){return null},querySelectorAll(){return []}},click(){},focus(){}}}
+let exported;const document={querySelector(s){if(!nodes.has(s))nodes.set(s,element());return nodes.get(s)},getElementById(s){return this.querySelector('#'+s)},createElement(tag){const e=element();if(tag==='a')e.click=()=>{exported=require('node:buffer').resolveObjectURL(e.href)};return e}};
+const c=vm.createContext({console,document,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},navigator:{onLine:true},setTimeout(){},clearTimeout(){},confirm:()=>true,alert(){},Blob,URL,Intl,addEventListener(){},scrollTo(){}});
+c.window=c;
+const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
+for(const [,attrs,src] of scripts){if(attrs.includes('module')){new vm.Script(src.replace(/^import .*;$/gm,''));continue;}new vm.Script(src).runInContext(c)}
+const run=s=>vm.runInContext(s,c);
+const check=(name,fn)=>{fn();console.log('PASS',name)};
+check('syntax and initial render',()=>assert.match(document.querySelector('#app').innerHTML,/Iniciar curso/));
+check('four curricula and answer keys',()=>{const stats=JSON.parse(run('JSON.stringify(Object.entries(LANGS).map(([k,l])=>({lang:k,lessons:l.lessons.length,words:l.dict.length,expressions:l.lessons.reduce((s,x)=>s+x.items.length,0),meta:COURSE_META[k].length,bad:COURSE_META[k].filter(m=>m.q&&(!m.q.options.includes(m.q.answer)||new Set(m.q.options).size!==m.q.options.length)).length})))'));console.log(stats);assert(stats.every(r=>r.lessons===r.meta&&r.bad===0))});
+for(const lang of ['en','ko','es','ja']){
+ check(lang+' course activation, assessment and completion',()=>{run(`setLang('${lang}');startLanguage('${lang}');openCourse(courseOrder()[0]);chooseStage('quiz');beginCourseQuiz('lesson',courseOrder()[0]);while(!courseRun.finished){courseAnswer(courseRun.questions[courseRun.index].answer);courseNext()}finishCourseLesson()`);assert(run(`S.done['${lang}'+courseOrder()[0]]`))});
+ check(lang+' 13 render strings',()=>{for(const tab of ['inicio','aulas','estudos','revisao','biblioteca','boletim','dict','gramatica','pratica','dicas','escrita','papel','vocab']){run(`goTab('${tab}')`);assert(document.querySelector('#app').innerHTML.length>10)}});
+ check(lang+' all questions structurally valid',()=>{assert(run("L().lessons.every((_,i)=>lessonQuestions(i).every(q=>typeof q.answer==='string'&&q.answer.length&&(!q.opts||q.opts.includes(q.answer))))"))});
+}
+check('profile isolation and persistence',()=>{run("miSwitchProfile('test-a');startLanguage('en');S.done.en0=true;save();miSwitchProfile('test-b')");assert.equal(run('!!S.done.en0'),false);run("miSwitchProfile('test-a')");assert(run('S.done.en0'))});
+check('last-write-wins favorite unmark',()=>{assert.equal(run("markFlag('fav','enhello',true);var remote=miReadCurrent();markFlag('fav','enhello',false);applyCloudState(remote);S.fav.enhello"),false)});
+check('dedup events and distinct exam cycles',()=>{assert.equal(run("unirArrays([{id:'x',ts:1}],[{id:'x',ts:1},{id:'y',ts:2}],'courseEvents').length"),2);assert.equal(run("unirArrays([{lang:'en',ciclo:1,tentativa:1,nota:5}],[{lang:'en',ciclo:2,tentativa:1,nota:5}],'quiz').length"),2)});
+check('backup same owner validation and merge',()=>{assert(run("var bk={format:'meus-idiomas-backup',version:1,owner:backupOwner(),state:miReadCurrent()};validateBackup(bk,backupOwner()).done.en0"));assert.throws(()=>run("validateBackup(bk,'other-profile')"),/outro perfil/);assert.throws(()=>run("validateBackup({...bk,state:{done:[]}},backupOwner())"),/inválida/)});
+check('backup controls render',()=>{run("goTab('conta')");assert.match(document.querySelector('#app').innerHTML,/Exportar backup/);assert.match(document.querySelector('#app').innerHTML,/backupInput/)});
+check('final exam recovery delay enforced',()=>{assert(run("S.examCycles.en1={ciclo:2,desde:'2099-01-01'};provaInfo('en','final',1).repete"))});
+check('prototype pollution protection',()=>{assert.equal(run("unirEstados({},JSON.parse('{\"__proto__\":{\"polluted\":true}}'));({}).polluted"),undefined)});
+check('service worker syntax and manifest',()=>{new vm.Script(fs.readFileSync('sw.js','utf8'));const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));assert.equal(m.display,'standalone');assert.equal(m.icons.length,2)});
+(async()=>{
+ run("miSwitchProfile('test-a');goTab('conta');exportBackup()");
+ assert(exported instanceof Blob);
+ const blobText=await exported.text();assert.equal(JSON.parse(blobText).owner,'test-a');
+ run("S.done.en0=false;save()");
+ c.backupInput={files:[new Blob([blobText])],value:'file'};
+ await run('restoreBackup(backupInput)');
+ assert(run('S.done.en0'));console.log('PASS actual backup serialization and restore function (stub DOM/storage)');
+ run("miSwitchProfile('test-b');goTab('conta')");
+ await run('restoreBackup(backupInput)');assert.match(document.querySelector('#backupStatus').textContent,/outro perfil/);console.log('PASS actual wrong-owner restore rejection');
+ console.log('All isolated checks passed. No live authentication, browser, audio, service worker lifecycle or Firestore test is represented by this output.');
+})().catch(err=>{console.error(err);process.exitCode=1});
