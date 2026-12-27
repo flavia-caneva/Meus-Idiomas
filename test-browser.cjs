@@ -11,7 +11,7 @@ page.on('pageerror',e=>errors.push(e.message));
 await page.goto('http://127.0.0.1:8921/');
 await page.getByRole('button',{name:'Iniciar curso',exact:true}).waitFor();
 for(const lang of ['en','ko','es','ja']){
- await page.evaluate(l=>setLang(l),lang);
+ await page.evaluate(l=>{setLang(l);goTab('inicio')},lang);
  await page.getByRole('button',{name:'Iniciar curso',exact:true}).click();
  await page.evaluate(()=>{openCourse(courseOrder()[0]);chooseStage('quiz')});
  await page.getByRole('button',{name:'Começar avaliação'}).click();
