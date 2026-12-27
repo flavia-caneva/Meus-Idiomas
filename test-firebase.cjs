@@ -43,19 +43,19 @@ async function cleanup(page,expected){
   await login(a,credentials[0],true);cleanA=a;
   await login(b,credentials[1],true);
   const uidA=await cloud(a),uidB=await cloud(b);assert(uidA&&uidB&&uidA!==uidB);console.log('PASS real signup and independent authenticated accounts');
-  await a.evaluate(async()=>{startLanguage('en');S.done.en0=true;save();await window.fbSync()});
+  await a.evaluate(async()=>{startLanguage('en');S.done.en0=true;roadmapToggle(0,0);save();await window.fbSync()});
   await a.waitForFunction(()=>S.done.en0);
-  assert.equal(await b.evaluate(()=>!!S.done.en0),false);
+  assert.equal(await b.evaluate(()=>!!S.done.en0||roadmapDone(0,0)),false);
   const forbidden=await b.evaluate(async uid=>{
    const {getFirestore,doc,getDocFromServer,setDoc}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
    const ref=doc(getFirestore(),'users',uid,'idiomas','data');let read=false,write=false;try{await getDocFromServer(ref)}catch(e){read=e.code==='permission-denied'}try{await setDoc(ref,{state:'{}',t:Date.now()})}catch(e){write=e.code==='permission-denied'}return read&&write
   },uidA);assert(forbidden);console.log('PASS cross-account real Firestore read/write denied');
   await login(a2,credentials[0]);cleanA=a2;
-  await a2.waitForFunction(()=>S.done.en0===true,{},{timeout:30000});
+  await a2.waitForFunction(()=>S.done.en0===true&&roadmapDone(0,0),{},{timeout:30000});
   assert.equal(await b.evaluate(()=>!!S.done.en0),false);console.log('PASS real sync across two isolated browser contexts');
   await a2.evaluate(()=>goTab('conta'));await a2.getByRole('button',{name:'Sair da conta',exact:true}).click();
   await a2.waitForFunction(()=>profileKey===GUEST_KEY,{},{timeout:20000});
-  assert.equal(await a2.evaluate(()=>!!S.done.en0),false);
+  assert.equal(await a2.evaluate(()=>!!S.done.en0||roadmapDone(0,0)),false);
   await a2.getByRole('button',{name:'Configurações',exact:true}).click();await a2.locator('#fbEmail').waitFor({timeout:20000});console.log('PASS logout does not expose account progress');
   await login(a2,credentials[0],false,true);await a2.waitForFunction(()=>S.done.en0===true,{},{timeout:30000});console.log('PASS login after logout retains progress');
  }finally{if(!await cleanup(cleanA||a,credentials[0])&&cleanA!==a)await cleanup(a,credentials[0]);await cleanup(b,credentials[1]);await browser.close()}

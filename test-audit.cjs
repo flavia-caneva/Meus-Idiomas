@@ -33,11 +33,11 @@ check('2.5 immutable curriculum, dictionary and dialog records',()=>{
 for(const lang of ['en','es','ko','ja']){
  check(lang+' expansion: five lessons, 40 question instances, 10 terms and two dialogues',()=>{
   run(`setLang('${lang}');startLanguage('${lang}')`);
-  assert.equal(run('L().lessons.length-EXPANSION_START[S.lang]'),5);
+  assert.equal(run('CURRICULUM_START[S.lang]-EXPANSION_START[S.lang]'),5);
   assert.equal(run('GLOSSARY_26[S.lang].length'),10);
   assert.equal(run('ID_DIALOGOS[S.lang].length'),5);
   assert(run('courseOrder().every((i,j,a)=>j===0||COURSE_META[S.lang][i].level>=COURSE_META[S.lang][a[j-1]].level)'));
-  assert(run('L().lessons.slice(EXPANSION_START[S.lang]).every((l,j)=>l.items.length===4&&lessonQuestions(j+EXPANSION_START[S.lang]).length===8)'));
+  assert(run('L().lessons.slice(EXPANSION_START[S.lang],CURRICULUM_START[S.lang]).every((l,j)=>l.items.length===4&&lessonQuestions(j+EXPANSION_START[S.lang]).length===8)'));
   run('openCourse(EXPANSION_START[S.lang],"intro")');assert.match(document.querySelector('#app').innerHTML,/Erro comum/);
   run('chooseStage("quiz");beginCourseQuiz("lesson",EXPANSION_START[S.lang]);while(!courseRun.finished){courseAnswer(courseRun.questions[courseRun.index].answer);courseNext()}');
   assert.equal(run('courseRun.score'),8);run('finishCourseLesson()');
@@ -54,6 +54,31 @@ check('repeated mistakes first; resolved error drops from queue',()=>{
  assert(run('!courseMissed().some(e=>e.qid===qA.qid)'));
 });
 check('glossary search without Portuguese accents',()=>{run("setLang('en');dictQ='consulta'");assert(run("glossaryRows().some(w=>w[0]==='appointment')"))});
+
+
+check('2.6 immutable curriculum, original dictionary and dialogues',()=>{
+ const old=run("JSON.stringify(Object.entries(LANGS).map(([k,l])=>[k,l.lessons.slice(0,CURRICULUM_START[k]),l.dict,COURSE_META[k].slice(0,CURRICULUM_START[k]),ID_DIALOGOS[k]]))");
+ assert.equal(require('node:crypto').createHash('sha256').update(old).digest('hex'),'88a597c9e61ea1011c08c13934658398741176cbf7c74bc7409207458b5ccbbf');
+});
+for(const lang of ['en','es','ko','ja'])check(lang+' six curriculum bands, portfolio, and new assessments',()=>{
+ run(`setLang('${lang}');startLanguage('${lang}');goTab('aulas')`);
+ assert.equal(run('L().lessons.length-CURRICULUM_START[S.lang]'),12);
+ assert(run('ROADMAP_27[S.lang].length===6&&ROADMAP_27[S.lang].every(r=>r.length===7&&r.every(Boolean))'));
+ assert(run('Array.from({length:6},(_,b)=>COURSE_META[S.lang].filter(m=>m.band===b).length).every(n=>n===2)'));
+ assert(run('courseOrder().every((i,j,a)=>j===0||curriculumBand(S.lang,i)>=curriculumBand(S.lang,a[j-1]))'));
+ assert(run('L().lessons.slice(CURRICULUM_START[S.lang]).every((l,j)=>l.items.length===4&&lessonQuestions(j+CURRICULUM_START[S.lang]).length===8)'));
+ assert.match(document.querySelector('#app').innerHTML,/Portfólio de comunicação/);
+ for(let band=0;band<6;band++){run(`roadmapToggle(${band},0)`);assert(run(`roadmapDone(${band},0)`));}
+ run('roadmapToggle(5,0)');assert(!run('roadmapDone(5,0)'));
+ run('openCourse(CURRICULUM_START[S.lang]+11,"quiz");beginCourseQuiz("lesson",CURRICULUM_START[S.lang]+11);while(!courseRun.finished){courseAnswer(courseRun.questions[courseRun.index].answer);courseNext()}');
+ assert.equal(run('courseRun.score'),8);run('finishCourseLesson()');
+ run('goTab("boletim")');assert.match(document.querySelector('#app').innerHTML,/Trilha de competências por etapa/);
+});
+check('curriculum portfolio is account-scoped and persists',()=>{
+ run("miSwitchProfile('roadmap-a');startLanguage('en');roadmapToggle(0,0);miSwitchProfile('roadmap-b')");
+ assert(!run('roadmapDone(0,0)'));run("miSwitchProfile('roadmap-a')");assert(run('roadmapDone(0,0)'));
+ run("miSwitchProfile('test-a')");
+});
 
 (async()=>{
  run("miSwitchProfile('test-a');goTab('conta');exportBackup()");
