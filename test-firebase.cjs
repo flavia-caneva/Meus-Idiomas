@@ -51,8 +51,9 @@ async function cleanup(page,expected){
   await a2.waitForFunction(()=>S.done.en0===true,{},{timeout:30000});
   assert.equal(await b.evaluate(()=>!!S.done.en0),false);console.log('PASS real sync across two isolated browser contexts');
   await a2.evaluate(()=>goTab('conta'));await a2.getByRole('button',{name:'Sair da conta',exact:true}).click();
-  await a2.locator('#fbEmail').waitFor({timeout:20000});
-  assert.equal(await a2.evaluate(()=>!!S.done.en0),false);console.log('PASS logout does not expose account progress');
+  await a2.waitForFunction(()=>profileKey===GUEST_KEY,{},{timeout:20000});
+  assert.equal(await a2.evaluate(()=>!!S.done.en0),false);
+  await a2.getByRole('button',{name:'Configurações',exact:true}).click();await a2.locator('#fbEmail').waitFor({timeout:20000});console.log('PASS logout does not expose account progress');
   await login(a2,credentials[0]);await a2.waitForFunction(()=>S.done.en0===true,{},{timeout:30000});console.log('PASS login after logout retains progress');
  }finally{await cleanup(cleanA||a,credentials[0]);await cleanup(b,credentials[1]);await browser.close()}
 })().catch(()=>{console.error('FAIL live Firebase E2E; inspect failing step without exposing test credentials.');process.exitCode=1});
