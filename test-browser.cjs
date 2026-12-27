@@ -53,6 +53,28 @@ for(const lang of ['en','ko','es','ja']){
  await page.getByText('Evolução dos últimos 30 dias',{exact:true}).click();
  assert(await page.getByText('Revisão prioritária',{exact:true}).isVisible());
  console.log('PASS expansion browser',lang);
+
+ await page.evaluate(()=>{goTab('aulas');roadmapOpen=5;render()});
+ await page.getByRole('button',{name:'Registrar prática',exact:true}).first().click();
+ assert(await page.evaluate(()=>roadmapDone(5,0)));
+ await page.getByRole('button',{name:'✓ Prática registrada',exact:true}).click();
+ assert(!(await page.evaluate(()=>roadmapDone(5,0))));
+ await page.evaluate(()=>{openCourse(CURRICULUM_START[S.lang]+11,'intro')});
+ await page.getByText('Erro comum',{exact:true}).waitFor();
+ await page.evaluate(()=>{chooseStage('quiz');beginCourseQuiz('lesson',CURRICULUM_START[S.lang]+11)});
+ assert.equal(await page.evaluate(()=>courseRun.questions.length),8);
+ while(await page.evaluate(()=>!courseRun.finished)){
+  const q=await page.evaluate(()=>courseRun.questions[courseRun.index]);
+  if(q.opts)await page.getByRole('button',{name:q.answer,exact:true}).click();
+  else{await page.locator('#courseAnswer').fill(q.answer);await page.getByRole('button',{name:'Conferir',exact:true}).click()}
+  await page.getByRole('button',{name:'Continuar →',exact:true}).click();
+ }
+ await page.getByRole('button',{name:'Concluir aula',exact:true}).click();
+ await page.evaluate(()=>goTab('boletim'));
+ await page.getByText('Trilha de competências por etapa',{exact:true}).click();
+ assert(await page.getByText('Aulas concluídas e práticas registradas',{exact:false}).isVisible());
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ console.log('PASS curriculum browser',lang);
  console.log('PASS mobile',lang);
 }
 await page.setViewportSize({width:1280,height:800});
