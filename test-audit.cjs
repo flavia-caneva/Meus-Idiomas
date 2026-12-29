@@ -3,7 +3,7 @@
 const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
 const html=fs.readFileSync('index.html','utf8'),store=new Map(),nodes=new Map();
 function element(){return {innerHTML:'',textContent:'',style:{},classList:{toggle(){}},setAttribute(){},removeAttribute(){},content:{querySelector(){return null},querySelectorAll(){return []}},click(){},focus(){}}}
-let exported;const document={querySelector(s){if(!nodes.has(s))nodes.set(s,element());return nodes.get(s)},getElementById(s){return this.querySelector('#'+s)},createElement(tag){const e=element();if(tag==='a')e.click=()=>{exported=require('node:buffer').resolveObjectURL(e.href)};return e}};
+let exported;const document={documentElement:{dataset:{}},querySelector(s){if(!nodes.has(s))nodes.set(s,element());return nodes.get(s)},getElementById(s){return this.querySelector('#'+s)},createElement(tag){const e=element();if(tag==='a')e.click=()=>{exported=require('node:buffer').resolveObjectURL(e.href)};return e}};
 const c=vm.createContext({console,document,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},navigator:{onLine:true},setTimeout(){},clearTimeout(){},confirm:()=>true,alert(){},Blob,URL,Intl,addEventListener(){},scrollTo(){}});
 c.window=c;
 const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
